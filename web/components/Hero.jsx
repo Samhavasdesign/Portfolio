@@ -473,7 +473,7 @@ export default function Hero() {
           </div>
           <div className="relative z-10 space-y-5 md:space-y-6">
             <p data-hero-reveal className="hero-eyebrow">
-              <span className="hero-eyebrow-accent">IC PRODUCT DESIGNER · AI-NATIVE</span>
+              <span className="hero-eyebrow-accent">SENIOR PRODUCT DESIGNER · AI-NATIVE</span>
             </p>
             <h1 data-hero-reveal className="hero-display">
               <span className="block">0 → 1 products.</span>
@@ -483,7 +483,7 @@ export default function Hero() {
               </span>
             </h1>
             <p data-hero-reveal className="hero-intro max-w-[56ch]">
-              I design and ship AI products for early-stage teams — from idea to live in days.
+              I take consumer apps, marketplaces, and enterprise tools from research to shipped code, using AI to prototype and build faster.
             </p>
             <div data-hero-reveal className="flex flex-col gap-y-[calc(1rem+18px)] md:gap-y-[calc(1rem+12px)]">
               <div className="flex flex-wrap gap-2">

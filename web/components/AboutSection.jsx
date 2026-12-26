@@ -84,35 +84,38 @@ export default function AboutSection() {
           <h2 className="section-heading">About my design process</h2>
 
           <div className="about-body mt-6" data-about-reveal>
-            <p>I design and ship products—usually faster than people expect.</p>
-
             <p>
-              I keep the process lightweight and focused. Rather than spending weeks polishing a
-              deck, I like to turn ideas into something tangible, put it in front of people, and
-              learn from what happens. Early concepts often become usable prototypes in days, helping
-              teams test assumptions and make better decisions sooner.
+              I’m a product designer who likes to build things, move quickly, and figure things out
+              as I go.
             </p>
 
             <p>
-              I use AI throughout the process—not just to generate, but to explore, think, prototype,
-              and evaluate. It helps me consider more directions without losing sight of the people
-              I&apos;m designing for.
+              I keep my process pretty lightweight. I talk to users, get ideas out of my head and
+              into something people can actually interact with, and iterate from there. These days,
+              that often means going from an idea to a working prototype in a matter of days, and
+              sometimes taking it all the way to production.
             </p>
 
             <p>
-              And I design for real people, not ideal users. People are distracted, emotional, and
-              rarely paying as much attention as we imagine. When something technically works but
-              feels confusing or frustrating, they notice—and they leave. I care about making
-              products that are intuitive, useful, and genuinely good to use.
+              AI has become a big part of how I work. I use it across research, design, prototyping,
+              and development. It lets me explore more ideas, work more independently, and spend
+              more time solving the problems that actually matter.
             </p>
 
             <p>
-              I&apos;m most at home in 0→1 work, where the problem is still taking shape and the path
-              forward isn&apos;t obvious.
+              I’m also fascinated by how people think and behave. Real people are distracted,
+              impatient, and unpredictable. Just because something makes sense to us as designers
+              doesn’t mean it makes sense to everyone else. I care about making complicated things
+              feel simple and building products people actually enjoy using.
             </p>
 
-            <p>Between New York and Rhode Island. Usually remote. Often elsewhere.</p>
-            <p>Available for select projects.</p>
+            <p>
+              I tend to do my best work when there’s no obvious path forward, whether that’s
+              building something from scratch or untangling a complicated existing product.
+            </p>
+
+            <p>Based between Rhode Island and New York. Remote by default, often elsewhere.</p>
+            <p>Open to full-time and contract opportunities.</p>
           </div>
         </div>
 
