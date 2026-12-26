@@ -5,6 +5,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  /* URLs from the previous version of the site that still get visits. */
+  async redirects() {
+    return [
+      { source: "/sesameapp", destination: "/work/sesame", permanent: true },
+      { source: "/homerapp", destination: "/work/homer", permanent: true },
+      { source: "/learn-grow-app-redesign", destination: "/work/homer", permanent: true },
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/homepage", destination: "/", permanent: true },
+      /* No matching page today, so temporary: browsers won't cache these if one is added later. */
+      { source: "/stacklabranding", destination: "/#work", permanent: false },
+      { source: "/contact", destination: "/", permanent: false },
+    ];
+  },
   images: {
     /* Serve portfolio assets at full resolution — do not generate smaller variants. */
     unoptimized: true,
