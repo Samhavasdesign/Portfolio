@@ -13,22 +13,27 @@ const REVEALS = {
   portrait: { from: { scale: 0.94 }, duration: 0.92, start: "top 86%" },
 };
 
-const COUNTABLE = /^([\d.]+)(\D*)$/;
+const COUNTABLE = /^([\d.,]+)(\D*)$/;
 
-/** Counts "26.9%" or "2M+" up from zero, then puts the original text back. */
+/** Counts "26.9%", "2M+" or "500,000+" up from zero, then puts the original text back. */
 function countUp(el, delay) {
   const text = el.dataset.count;
   const [, number, suffix] = text.match(COUNTABLE);
-  const target = Number(number);
+  const target = Number(number.replaceAll(",", ""));
   // Small numbers get a decimal on the way up, or "2M+" would only have two steps
   const decimals = number.split(".")[1]?.length ?? (target < 10 ? 1 : 0);
+  const format = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+    useGrouping: number.includes(","),
+  });
   const count = { value: 0 };
   return gsap.to(count, {
     value: target,
     duration: 1.4,
     delay,
     ease: "power2.out",
-    onUpdate: () => { el.textContent = count.value.toFixed(decimals) + suffix; },
+    onUpdate: () => { el.textContent = format.format(count.value) + suffix; },
     onComplete: () => { el.textContent = text; },
   });
 }
