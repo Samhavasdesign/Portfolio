@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { CHAT_LIMITS } from "@/lib/chatLimits";
 import { trapFocus } from "@/lib/trapFocus";
@@ -18,8 +18,9 @@ const TARGET_MAX_CHARS = 600;
 const SOFT_MAX_CHARS = 900;
 const ABSOLUTE_MAX_CHARS = 1200;
 
+/** A sentence ends at punctuation followed by a space, so "26.9%" and email addresses stay whole. */
 function splitSentences(text) {
-  const matches = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g);
+  const matches = text.match(/\S[\s\S]*?(?:[.!?]+["'”’)]*(?=\s|$)|$)/g);
   if (!matches) return [];
   return matches.map((item) => item.trim()).filter(Boolean);
 }
@@ -133,18 +134,29 @@ export default function Chatbot() {
   const [inputValue, setInputValue] = useState("");
   const [conversationHistory, setConversationHistory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isBrowsing, setIsBrowsing] = useState(false); // back on the suggested questions mid-chat
   const messagesContainerRef = useRef(null);
   const inputRef = useRef(null);
   const openerRef = useRef(null);
   const panelRef = useRef(null);
 
-  const isConversationEmpty = useMemo(() => conversationHistory.length === 0, [conversationHistory.length]);
+  const hasChat = conversationHistory.length > 0;
+  const showPrompts = !hasChat || isBrowsing;
 
   useEffect(() => {
-    if (!isOpen) return;
-    if (!messagesContainerRef.current) return;
-    messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
-  }, [conversationHistory, isLoading, isOpen]);
+    if (!isOpen || showPrompts) return;
+    const list = messagesContainerRef.current;
+    if (!list) return;
+    if (conversationHistory.at(-1)?.role !== "assistant") {
+      list.scrollTop = list.scrollHeight;
+      return;
+    }
+    // Show a new answer from its start, under the question when that is short enough to fit too
+    const answer = list.children[conversationHistory.length - 1];
+    const question = answer.previousElementSibling;
+    const start = question && question.offsetHeight < list.clientHeight / 3 ? question : answer;
+    list.scrollTop += start.getBoundingClientRect().top - list.getBoundingClientRect().top - 16;
+  }, [conversationHistory, isLoading, isOpen, showPrompts]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -181,6 +193,7 @@ export default function Chatbot() {
     const nextHistory = [...conversationHistory, { role: "user", content: text }];
     setConversationHistory(nextHistory);
     setInputValue("");
+    setIsBrowsing(false);
     setIsLoading(true);
 
     try {
@@ -254,7 +267,20 @@ export default function Chatbot() {
               <h2 className="t-card">
                 Ask Sam <span className="t-label">Beta</span>
               </h2>
-              <p className="t-small">Ask about my work or availability.</p>
+              {hasChat ? (
+                <button
+                  type="button"
+                  className="chatbot-switch"
+                  disabled={isLoading}
+                  onClick={() => setIsBrowsing(!isBrowsing)}
+                >
+                  {!isBrowsing && <Arrow className="arrow--back" />}
+                  {isBrowsing ? "Back to chat" : "Suggested questions"}
+                  {isBrowsing && <Arrow />}
+                </button>
+              ) : (
+                <p className="t-small">Ask about my work or availability.</p>
+              )}
             </div>
             <button
               type="button"
@@ -268,14 +294,18 @@ export default function Chatbot() {
             </button>
           </div>
 
-          {isConversationEmpty && (
+          {showPrompts && (
             <div className="chatbot-prompts">
               {SUGGESTED_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   className="chatbot-prompt-btn"
-                  onClick={() => sendMessage(prompt)}
+                  onClick={() => {
+                    sendMessage(prompt);
+                    // The question list goes away, so keep the keyboard inside the chat
+                    requestAnimationFrame(() => messagesContainerRef.current?.focus());
+                  }}
                 >
                   {prompt}
                   <Arrow />
@@ -284,7 +314,7 @@ export default function Chatbot() {
             </div>
           )}
 
-          <div ref={messagesContainerRef} className="chatbot-messages" role="log" hidden={isConversationEmpty}>
+          <div ref={messagesContainerRef} className="chatbot-messages" role="log" tabIndex={-1} hidden={showPrompts}>
             {conversationHistory.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}

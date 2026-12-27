@@ -859,6 +859,23 @@ a:hover .text-link { color: var(--c-lime-hover); }
 .chatbot-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px; }
 .chatbot-header h2 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
 .chatbot-close { flex: none; }
+/* Sits where the intro line was; the negative margin keeps a 44px tap area without adding height */
+.chatbot-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -10px 0;
+  font: 400 15px / 1.6 var(--font-sans);
+  color: var(--c-lime);
+  cursor: pointer;
+  transition: color var(--duration-base);
+}
+.chatbot-switch:hover { color: var(--c-lime-hover); }
+.chatbot-switch:disabled { color: var(--c-text-2); cursor: default; }
+.chatbot-switch > .arrow { margin: 0; }
+.chatbot-switch > .arrow--back { transform: rotate(180deg); }
+.chatbot-messages:focus { outline: none; }
 
 .chatbot-prompts { display: grid; gap: 10px; padding: 0 24px 24px; }
 .chatbot-prompt-btn {
