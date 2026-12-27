@@ -53,7 +53,7 @@ export default function AngiUgc() {
       <StorySection
         id="outcome"
         label="Outcome"
-        heading="63% increase in engagement. Stronger SEO stability. Lower bounce rates across content pages."
+        heading="Engagement up 63%, with steadier SEO and lower bounce rates."
       >
         <Body>
           Ask a Pro Q&A increased engagement by 63% and demonstrated stronger SEO stability than the control — experiencing less volatility in search performance, which was one of the primary goals of the initiative.

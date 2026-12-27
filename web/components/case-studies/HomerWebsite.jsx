@@ -119,7 +119,7 @@ export default function HomerWebsite() {
       <StorySection
         id="outcome"
         label="Outcome"
-        heading="A stronger digital presence that directly supported HOMER’s next growth chapter"
+        heading="A stronger digital presence for HOMER’s next growth chapter."
       >
         <Body>
           After three months, the redesigned site reflected HOMER’s updated branding and full product offering — creating the foundation for subscription plan launches that drove increased Convert to Pay and Annual plan adoptions. The modular component system empowered both design and marketing teams to iterate quickly, launch campaigns, and maintain brand consistency as the product and content continued to evolve.

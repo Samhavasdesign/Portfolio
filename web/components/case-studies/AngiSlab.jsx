@@ -159,14 +159,14 @@ export default function AngiSlab() {
       <StorySection
         id="outcome"
         label="Outcome"
-        heading="37% increase in conversion. 36% increase in funnel entry. 17.5% decrease in bounce rate."
+        heading="Conversion up 37%, funnel entry up 36%, bounce rate down 17.5%."
       >
         <Stack>
           <Body>
             The migration launched across Angi’s highest-traffic SEO landing pages and fundamentally changed how quickly teams could ship, test, and iterate.
           </Body>
           <Body>
-            That time was reinvested into faster experimentation cycles and higher shipping velocity across growth teams.
+            The 20% saved on handoff time was reinvested into faster experimentation cycles and higher shipping velocity across growth teams.
           </Body>
         </Stack>
       </StorySection>
