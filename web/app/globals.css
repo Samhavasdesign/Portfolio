@@ -520,16 +520,19 @@ a:hover .text-link { color: var(--c-lime-hover); }
 
 .info-card > svg { flex: none; color: var(--c-purple); }
 
-/* Wrap a group of cards in .glow-group to put the glow behind them */
+/* Wrap a group in .glow-group to put the glow behind it: a purple and a blue oval that overlap
+   and ease out to nothing, so no edge shows. Its section needs overflow-x: clip */
 .glow-group { position: relative; }
 .glow-group > * { position: relative; }
 .glow-group::before {
   content: "";
   position: absolute;
-  inset: -16px -20px -16px 14px;
+  inset: -110px -130px;
   pointer-events: none;
-  background: linear-gradient(100deg, rgba(var(--glow-purple), 0.24), rgba(var(--glow-blue), 0.24));
-  filter: blur(58px);
+  background:
+    radial-gradient(ellipse 38% 46% at 38% 47%, rgba(var(--glow-purple), 0.2), rgba(var(--glow-purple), 0.155) 28%, rgba(var(--glow-purple), 0.08) 54%, rgba(var(--glow-purple), 0.022) 78%, transparent),
+    radial-gradient(ellipse 38% 46% at 62% 53%, rgba(var(--glow-blue), 0.2), rgba(var(--glow-blue), 0.155) 28%, rgba(var(--glow-blue), 0.08) 54%, rgba(var(--glow-blue), 0.022) 78%, transparent);
+  filter: blur(24px);
 }
 
 /* ── Shared section layout ───────────────────────────────────────── */
@@ -567,13 +570,11 @@ a:hover .text-link { color: var(--c-lime-hover); }
 /* Cards lift on hover. Uses translate, so it never fights the scroll-in animation's transform */
 @media (prefers-reduced-motion: no-preference) {
   .project-card,
-  .info-card,
-  .about-portrait { transition: border-color var(--duration-base), background var(--duration-base), translate 0.3s cubic-bezier(0.3, 1.3, 0.5, 1), scale 0.3s cubic-bezier(0.3, 1.3, 0.5, 1); }
+  .info-card { transition: border-color var(--duration-base), background var(--duration-base), translate 0.3s cubic-bezier(0.3, 1.3, 0.5, 1), scale 0.3s cubic-bezier(0.3, 1.3, 0.5, 1); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .project-card:hover,
   .info-card:hover { translate: 0 -6px; }
-  .about-portrait:hover { translate: 0 -4px; scale: 1.01; }
 }
 .project-card:hover { background: var(--c-bg-surface); border-color: var(--c-lime-border); }
 .project-card:focus-visible { outline: 2px solid var(--c-lime); outline-offset: 3px; }
@@ -638,6 +639,7 @@ a:hover .text-link { color: var(--c-lime-hover); }
   gap: 40px 64px;
   padding-top: 104px;
   padding-bottom: 96px;
+  overflow-x: clip;
   border-top: 1px solid var(--c-border);
 }
 .work-section + .split-section { margin-top: 72px; }
@@ -680,19 +682,21 @@ a:hover .text-link { color: var(--c-lime-hover); }
   .info-card--reveal:is(:hover, :focus-visible) .info-card-more { transition: opacity 0.3s 0.1s; }
 }
 
-/* The photo is a round portrait on gray: crop it to 6:5 and fade its edge into a matching gray */
-.about-portrait { position: relative; aspect-ratio: 6 / 5; overflow: hidden; background: linear-gradient(90deg, rgb(87, 87, 87), rgb(94, 94, 94)); }
-.about-portrait img {
-  position: absolute;
-  left: -10.71%;
-  top: -2.86%;
-  width: 119.05%;
-  max-width: none;
-  height: auto;
-  filter: grayscale(100%);
-  mask-image: radial-gradient(closest-side, #000 96.5%, transparent 99.5%);
-}
 .about-contact { margin-top: 32px; }
+
+/* The text comes first in the page, so phones and screen readers get it before the photos and deck */
+.about-section { display: grid; grid-template-columns: minmax(0, 573px); justify-content: start; gap: 56px; }
+.about-extras { display: flex; flex-direction: column; align-items: center; gap: 40px; min-width: 0; }
+@media (min-width: 600px) {
+  .about-extras { flex-direction: row; justify-content: space-between; gap: 24px; }
+}
+@media (min-width: 1000px) {
+  .about-section { grid-template-columns: 460px minmax(0, 573px); justify-content: space-between; align-items: center; gap: 48px; }
+  .about-extras { order: -1; }
+}
+@media (min-width: 1200px) {
+  .about-section { grid-template-columns: repeat(2, minmax(0, 573px)); gap: 64px; }
+}
 
 .site-footer { padding: 72px var(--grid-margin) 40px; border-top: 1px solid var(--c-border); }
 .site-footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-bottom: 28px; padding-bottom: 40px; border-bottom: 1px solid var(--c-border); }

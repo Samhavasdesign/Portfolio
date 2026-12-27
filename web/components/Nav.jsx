@@ -10,7 +10,7 @@ import ContactModal from "@/components/ContactModal";
 const NAV_LINKS = ["AI lab", "Case studies", "About", "Resume"];
 const RESUME_PATH = "/SamanthaHavas_SeniorProductDesigner_Resume.pdf";
 
-/** Home page section ids. Fragments must match those `id`s exactly. About starts at How I work, which leads into About me. */
+/** Home page section ids. Fragments must match those `id`s exactly. About starts at How I work, which leads into the About section. */
 const SECTION_FRAGMENT = {
   "AI lab": "Lab",
   "Case studies": "work",

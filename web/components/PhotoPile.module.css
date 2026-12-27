@@ -1,0 +1,27 @@
+/* Loose photo prints, tilted at about the same angles as the cards under the tarot deck */
+.pile { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+
+.photo {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  background-color: #1c1c1c;
+  box-shadow: 0 8px 20px #0007;
+}
+.photo img { object-fit: cover; object-position: var(--x) var(--y); transform: scale(var(--zoom)); transform-origin: var(--x) var(--y); }
+
+/* The middle print sits under the other two */
+.photo:nth-child(1) { z-index: 2; transform: translate(6px, 0) rotate(-6deg) scale(1.08); }
+.photo:nth-child(2) { transform: translate(0, 12px) rotate(4deg) scale(1.08); }
+.photo:nth-child(3) { z-index: 3; transform: translate(-6px, -2px) rotate(-4deg) scale(1.08); }
+
+@media (min-width: 600px) {
+  .pile { flex: 0 1 220px; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+  .photo { aspect-ratio: 220 / 164; }
+  .photo:nth-child(1) { transform: translate(-8px, 14px) rotate(-6deg); }
+  .photo:nth-child(2) { transform: translate(22px, 0) rotate(5deg); }
+  .photo:nth-child(3) { transform: translate(-6px, -14px) rotate(-4deg); }
+}

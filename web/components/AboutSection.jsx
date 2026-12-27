@@ -1,21 +1,12 @@
-import Image from "next/image";
 import Arrow from "@/components/ui/Arrow";
+import PhotoPile from "@/components/PhotoPile";
+import TarotDeck from "@/components/TarotDeck";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="home-section split-section" aria-labelledby="about-heading">
-      <div className="split-col about-portrait" data-reveal="portrait">
-        <Image
-          src="/images/about-portrait.png"
-          alt="Samantha Havas portrait"
-          width={949}
-          height={949}
-          sizes="(max-width: 720px) 100vw, 45vw"
-        />
-      </div>
-
-      <div className="split-col" data-reveal="header">
-        <h2 id="about-heading" className="t-section">About me</h2>
+    <section id="about" className="home-section split-section about-section" aria-labelledby="about-heading">
+      <div id="about-copy" data-reveal="header">
+        <h2 id="about-heading" className="t-section">Get to know me</h2>
         <div className="split-copy">
           <p className="t-body">
             Hi, I’m Samantha, but most people call me Sam. I’ve spent over 13 years in design,
@@ -39,6 +30,11 @@ export default function AboutSection() {
           Get in touch
           <Arrow />
         </a>
+      </div>
+
+      <div className="about-extras glow-group" data-reveal="portrait">
+        <PhotoPile />
+        <TarotDeck clearOf="about-copy" />
       </div>
     </section>
   );
