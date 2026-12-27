@@ -2,26 +2,26 @@ import AskSamButton from "@/components/AskSamButton";
 
 const STRENGTHS = [
   {
+    title: "Product strategy",
+    body: "Defining the right problems to solve through research, business goals, and experimentation.",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9.5" />
+        <circle cx="12" cy="12" r="5.75" />
+        <circle cx="12" cy="12" r="2" />
+      </>
+    ),
+  },
+  {
     title: "Design systems",
-    body: "Tokens, components, and documentation that scale with the product and engineering.",
+    body: "Building scalable components and patterns that help teams move faster.",
     icon: (
       <path d="M12 2.5l3.2 3.2L12 8.9 8.8 5.7zM5.7 8.8l3.2 3.2-3.2 3.2L2.5 12zM18.3 8.8l3.2 3.2-3.2 3.2-3.2-3.2zM12 15.1l3.2 3.2-3.2 3.2-3.2-3.2z" />
     ),
   },
   {
-    title: "AI-native workflows",
-    body: "Research, exploration, and prototyping that pair craft with automation.",
-    icon: (
-      <>
-        <rect x="3" y="3" width="8" height="8" rx="1.5" />
-        <rect x="13" y="13" width="8" height="8" rx="1.5" />
-        <path d="M7 11v4a2 2 0 0 0 2 2h4" />
-      </>
-    ),
-  },
-  {
-    title: "Production-ready code",
-    body: "I build the UI in code with Claude Code and take it to production, with accessible patterns and a polished finish.",
+    title: "Design to production",
+    body: "Using AI-assisted workflows to take ideas from early prototypes to production-ready code.",
     icon: <path d="M7.5 6.5L2 12l5.5 5.5M16.5 6.5L22 12l-5.5 5.5M14 4l-4 16" />,
   },
 ];

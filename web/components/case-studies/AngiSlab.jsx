@@ -13,7 +13,7 @@ export default function AngiSlab() {
           <Note label="The context">
             {[
               "The existing system had fractured across brands, teams, and tooling. Pages were rebuilt from scratch repeatedly, components lacked consistency, and even small growth experiments required engineering support.",
-              "Two distinct brand expressions — Angi (consumer-facing and pro-facing) and HomeAdvisor — needed to run on the same underlying component architecture, each with its own visual language but sharing the same structural foundation. Instapro, Angi’s brand in Italy, was later brought onto the system.",
+              "Two distinct brand expressions — Angi (consumer-facing and pro-facing) and HomeAdvisor — needed to run on the same underlying component architecture, each with its own visual language but sharing the same structural foundation. Instapro Group, Angi’s family of European brands, was later brought onto the system.",
             ]}
           </Note>
           <Note label="My role">
@@ -75,18 +75,18 @@ export default function AngiSlab() {
         heading="Designing the system beneath the UI"
       >
         <Body>
-          The goal was a single token layer that both brands — Angi and HomeAdvisor — could run on. Each brand had its own visual language, but semantic tokens meant brand-specific values lived in one place rather than being hardcoded into every component. Swap the token set, the brand changes. The components stay the same. When Instapro joined later, this architecture made it straightforward to support a third brand without rebuilding from scratch.
+          The goal was a single token layer that both brands — Angi and HomeAdvisor — could run on. Each brand had its own visual language, but semantic tokens meant brand-specific values lived in one place rather than being hardcoded into every component. Swap the token set, the brand changes. The components stay the same. When Instapro Group joined later, this architecture made it straightforward to support its European brands without rebuilding from scratch.
         </Body>
 
         <Grid>
           <ZoomFigure
             src="/images/work/Brand-tokens-1-light.webp"
-            alt="Token layer for Angi, HomeAdvisor and Instapro"
+            alt="Token layer for Angi consumer, Angi pro and HomeAdvisor"
             width={3840}
             height={4274}
             ratio="1 / 1"
             position="top"
-            caption="One token layer for three brands"
+            caption="One token layer for Angi consumer, Angi pro and HomeAdvisor"
           />
           <ZoomFigure
             src="/images/work/Brand-tokens-2-light.webp"
