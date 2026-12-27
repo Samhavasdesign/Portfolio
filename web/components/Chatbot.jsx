@@ -4,9 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { CHAT_LIMITS } from "@/lib/chatLimits";
 import { trapFocus } from "@/lib/trapFocus";
+import Arrow from "@/components/ui/Arrow";
 
 const SUGGESTED_PROMPTS = [
-  "What's your most impactful project?",
+  "What’s your most impactful project?",
   "What does working with you look like?",
   "What kind of problems do you love solving?",
   "What have you built in your Lab?",
@@ -116,6 +117,15 @@ function finalizeAssistantReply(rawReply, userText, previousAssistantText) {
   }
 
   return reply;
+}
+
+const EMAIL = "samhavasdesign@gmail.com";
+
+/** Turns the email address into a link wherever an answer mentions it. */
+function withEmailLink(text) {
+  return text.split(EMAIL).flatMap((part, index) =>
+    index === 0 ? [part] : [<a key={index} href={`mailto:${EMAIL}`}>{EMAIL}</a>, part]
+  );
 }
 
 export default function Chatbot() {
@@ -228,13 +238,6 @@ export default function Chatbot() {
 
   return (
     <>
-      <style>{`
-        @keyframes chatDotPulse {
-          0%, 100% { opacity: 0.4; }
-          50% { opacity: 1; }
-        }
-      `}</style>
-
       {isOpen && (
         <div
           role="presentation"
@@ -247,8 +250,12 @@ export default function Chatbot() {
       {isOpen && (
         <div ref={panelRef} className="chatbot-panel" role="dialog" aria-modal="true" aria-label="Ask Sam chatbot">
           <div className="chatbot-header">
-            <span className="chatbot-header-title">ASK SAM (BETA)</span>
-            <span className="chatbot-header-sub">PORTFOLIO ASSISTANT</span>
+            <div>
+              <h2 className="t-card">
+                Ask Sam <span className="t-label">Beta</span>
+              </h2>
+              <p className="t-small">Ask about my work or availability.</p>
+            </div>
             <button
               type="button"
               className="btn btn--icon chatbot-close"
@@ -271,30 +278,28 @@ export default function Chatbot() {
                   onClick={() => sendMessage(prompt)}
                 >
                   {prompt}
+                  <Arrow />
                 </button>
               ))}
             </div>
           )}
 
-          <div ref={messagesContainerRef} className="chatbot-messages">
+          <div ref={messagesContainerRef} className="chatbot-messages" role="log" hidden={isConversationEmpty}>
             {conversationHistory.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
                 className={message.role === "user" ? "chatbot-msg-user" : "chatbot-msg-assistant"}
               >
-                {message.content}
+                {message.role === "assistant" ? withEmailLink(message.content) : message.content}
               </div>
             ))}
 
             {isLoading && (
-              <div className="flex gap-1 self-start">
-                {[0, 1, 2].map((dot) => (
-                  <span
-                    key={dot}
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-[#333]"
-                    style={{ animation: `chatDotPulse 400ms ${dot * 120}ms infinite` }}
-                  />
-                ))}
+              <div className="chatbot-typing">
+                <span className="sr-only">Writing an answer</span>
+                <i />
+                <i />
+                <i />
               </div>
             )}
           </div>
@@ -312,8 +317,13 @@ export default function Chatbot() {
               }}
               placeholder="Ask me anything..."
             />
-            <button type="button" className="chatbot-send-btn" aria-label="Send" onClick={() => sendMessage(inputValue)}>
-              →
+            <button
+              type="button"
+              className="btn btn--icon chatbot-send-btn"
+              aria-label="Send"
+              onClick={() => sendMessage(inputValue)}
+            >
+              <Arrow />
             </button>
           </div>
         </div>
