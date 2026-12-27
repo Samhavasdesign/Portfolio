@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Samantha Havas — SR Product Designer",
-  description: "Senior product designer. Design × Code × AI. Available for staff roles and freelance.",
+  description: "Senior product designer. Strategy × Design × Code. Open to full-time roles, contract work, and collaborations.",
 };
 
 export default function RootLayout({ children }) {

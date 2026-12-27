@@ -40,7 +40,7 @@ function ClientLogoStrip() {
           height={logo.height ?? 32}
           className={`client-logo-marquee-logo${logoModifierClass(logo.src)}`}
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
       ))}
@@ -51,6 +51,7 @@ function ClientLogoStrip() {
 export default function ClientLogoMarquee() {
   return (
     <section className="client-logo-marquee" aria-label="Client logos">
+      <p className="sr-only">{CLIENT_LOGOS.map((logo) => logo.name).join(", ")}</p>
       <div className="client-logo-marquee-inner">
         <div className="client-logo-marquee-track" aria-hidden="true">
           <ClientLogoStrip />

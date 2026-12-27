@@ -9,8 +9,7 @@ export const labProjects: CaseStudy[] = [
     tags: ["Productivity App", "AI Sorting", "PWA", "Solo Build", "Personal Project"],
     metric: "",
     metricLabel: "",
-    summary:
-      "A calm capture tool for a brain that loses things — text in, AI sorts it, and the app hands it back on its own schedule instead of asking you to manage it.",
+    summary: "An AI-powered task manager that reduces cognitive load and helps you stay organized.",
     thumbnail: "/images/lab/purrsist-hero.jpg",
     readTime: "",
     protected: false,
@@ -19,14 +18,13 @@ export const labProjects: CaseStudy[] = [
   },
   {
     slug: "rethink-wallet",
-    company: "Digital Experience for Rethink",
+    company: "Rethink Donor Wallet",
     role: "Claude Code · Cursor",
     year: "2026",
     tags: ["Nonprofit", "Prototype", "Dashboard"],
     metric: "",
     metricLabel: "",
-    summary:
-      "A donor wallet prototype that makes impact tangible — balance, giving history, and where support goes.",
+    summary: "A digital wallet that helps donors visualize and track their impact.",
     thumbnail: "/images/lab/rethink-wallet-hero.webp",
     readTime: "",
     protected: false,
@@ -41,8 +39,7 @@ export const labProjects: CaseStudy[] = [
     tags: ["SaaS Tool", "AI Evaluation", "API Integration", "Workflow Optimization", "Personal Project"],
     metric: "",
     metricLabel: "",
-    summary:
-      "A Claude-powered evaluation toolkit that scores AI generated designs against the original prompt — aesthetics, usability, and adherence in one pass.",
+    summary: "An AI-powered tool for evaluating design quality, usability, and prompt adherence.",
     thumbnail: "/images/lab/design-eval-toolkit-hero.webp",
     readTime: "",
     protected: false,

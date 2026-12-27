@@ -51,7 +51,7 @@ export default function AngiSem() {
           </div>
         </TwoCol>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           The final design
         </div>
 
@@ -100,21 +100,21 @@ export default function AngiSem() {
           Leadership needed to see movement fast. Before we had a chance to do SEM-specific research, we were already in testing.
         </P>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           The plan
         </div>
         <P>
           Working with our PM and stakeholders, we aligned on a clear plan of attack: optimize the SEM landing page through a series of A/B tests against the control using component-based design. The goal was to engage users earlier in the funnel and give them enough context to move forward           — without overwhelming them into bouncing.
         </P>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           Hypothesis
         </div>
         <P>
           If the SEM page becomes more visually engaging, clearly communicates value, and incorporates known trust builders, then user engagement will increase and bounce rate will decrease.
         </P>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           Success metrics
         </div>
         <P>
@@ -161,14 +161,14 @@ export default function AngiSem() {
           intrinsicHeight={1080}
         />
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           What we learned
         </div>
         <P>
           Neither variant won. Variant B added value props and trust builders below the fold — it actually increased bounce rate by 16.8% and hurt SR submits. Variant C stripped everything down to a hero image and headline — it was flat against control.
         </P>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           The insight
         </div>
         <P>
@@ -189,7 +189,7 @@ export default function AngiSem() {
           intrinsicHeight={3240}
         />
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           Key insights
         </div>
         <P>
@@ -236,7 +236,7 @@ export default function AngiSem() {
           intrinsicHeight={1080}
         />
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px', marginTop: '40px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px', marginTop: '40px' }}>
           What we learned
         </div>
         <P>
@@ -248,21 +248,21 @@ export default function AngiSem() {
           The isolated tests stalling forced a harder question. We weren&apos;t going to optimize our way out of this. The real problem was structural: the page only gave users one way to engage — enter a ZIP and start a service request. That worked for users ready to hire. It did nothing for the other half.
         </P>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           The problem
         </div>
         <P>
           Research revealed that 50% of users landing on the SEM page were ready to convert. The other 50% were in a browsing mindset — researching costs, comparing options, not ready to hire. The existing page served only one of those users. Until we designed for both, we couldn&apos;t win.
         </P>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           New hypothesis
         </div>
         <P>
           If we leverage content tailored to a specific job to support users at varying levels of readiness, then we will reduce bounce rates and achieve higher 42-day conversion compared to the standard SR path.
         </P>
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           Success metrics
         </div>
         <P>
@@ -316,7 +316,7 @@ export default function AngiSem() {
 
         <AngiSemCarousel />
 
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           What we learned
         </div>
         <P>

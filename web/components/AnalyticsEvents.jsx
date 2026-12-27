@@ -14,12 +14,6 @@ export default function AnalyticsEvents() {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
-      const toggle = target.closest(".chatbot-toggle");
-      if (toggle) {
-        track("chat_toggle");
-        return;
-      }
-
       const button = target.closest("button");
       if (button && /^let.s talk/i.test(button.textContent.trim())) {
         track("contact_open");

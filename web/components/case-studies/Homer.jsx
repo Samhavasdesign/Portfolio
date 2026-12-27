@@ -97,7 +97,7 @@ function HomerLegacyBeforeRedesign({
                 fontFamily: 'var(--font-mono)',
                 fontSize: 'var(--fs-xs)',
                 letterSpacing: 'var(--ls-wide)',
-                color: 'var(--c-green)',
+                color: 'var(--c-purple)',
                 textTransform: 'uppercase',
                 marginBottom: '10px',
               }}
@@ -180,7 +180,7 @@ export default function Homer() {
             font-family: var(--font-mono);
             font-size: var(--fs-xs);
             letter-spacing: var(--ls-wide);
-            color: var(--c-green);
+            color: var(--c-purple);
             text-transform: uppercase;
             margin-bottom: 10px;
           }
@@ -332,7 +332,7 @@ export default function Homer() {
           },
         ].map(({ num, title, body }) => (
           <div key={num} style={{ padding: '40px 0', borderBottom: '0.5px solid var(--c-border)' }}>
-            <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '12px' }}>
+            <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '12px' }}>
               Objective {num}
             </div>
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--fs-heading-3)', fontWeight: 400, color: 'var(--c-text)', marginBottom: '20px', letterSpacing: '-0.01em' }}>

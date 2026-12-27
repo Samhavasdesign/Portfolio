@@ -26,7 +26,7 @@ const keyInsightWrap = {
   paddingTop: '20px',
   paddingBottom: '20px',
   paddingLeft: '24px',
-  borderLeft: '3px solid var(--c-green)',
+  borderLeft: '3px solid var(--c-purple)',
 };
 
 const keyInsightQuote = {

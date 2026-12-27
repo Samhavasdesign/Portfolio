@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
+import { trapFocus } from "@/lib/trapFocus";
 
 const INQUIRY_OPTIONS = [
   "Job opportunity",
@@ -12,7 +13,7 @@ const INQUIRY_OPTIONS = [
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function ContactModal({ triggerClassName = "", triggerLabel = "Let's talk →", onOpen }) {
+export default function ContactModal({ triggerClassName = "", triggerLabel = "Let's talk →", onOpen, onClose }) {
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -26,6 +27,7 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
   const [submitError, setSubmitError] = useState("");
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const inquiryRef = useRef(null);
+  const dialogRef = useRef(null);
 
   const messageCount = form.message.length;
 
@@ -43,6 +45,7 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
 
   const closeModal = () => {
     setOpen(false);
+    onClose?.();
     resetFormState();
   };
 
@@ -51,11 +54,14 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const opener = document.activeElement;
+    dialogRef.current?.focus();
 
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         closeModal();
       }
+      trapFocus(event, dialogRef.current);
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -63,6 +69,7 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      opener?.focus?.();
     };
   }, [open]);
 
@@ -161,7 +168,8 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
         {triggerLabel}
       </button>
 
-      <div className={`fixed inset-0 z-[9999] transition-opacity duration-300 ease-out ${modalStateClass}`}>
+      {/* inert keeps the closed form out of the Tab order */}
+      <div inert={!open} className={`visible fixed inset-0 z-[9999] transition-opacity duration-300 ease-out ${modalStateClass}`}>
         <div
           role="presentation"
           className="absolute inset-0 z-0 bg-[rgba(5,5,5,0.55)]"
@@ -174,10 +182,12 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
           role="presentation"
         >
           <section
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label="Contact Samantha"
-            className={`relative h-[100dvh] w-screen border border-[var(--c-border-mid)] bg-[var(--c-bg-chat)] transition-all duration-300 ease-out md:h-auto md:w-full md:max-w-[480px] md:rounded-xl ${panelStateClass}`}
+            className={`relative h-[100dvh] w-screen outline-none border border-[var(--c-border-mid)] bg-[var(--c-bg-chat)] transition-all duration-300 ease-out md:h-auto md:w-full md:max-w-[480px] md:rounded-xl ${panelStateClass}`}
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[var(--c-border)] px-5 py-4 md:px-6">
@@ -188,7 +198,7 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
               <button
                 type="button"
                 onClick={closeModal}
-                className="h-11 w-11 rounded border border-[var(--c-green-border)] bg-transparent text-[22px] leading-none text-[var(--c-green)] transition-colors duration-200 hover:border-[var(--c-green)] hover:text-[var(--c-green-live)]"
+                className="h-11 w-11 rounded border border-[var(--c-lime-border)] bg-transparent text-[22px] leading-none text-[var(--c-lime)] transition-colors duration-200 hover:border-[var(--c-lime)] hover:text-[var(--c-lime-hover)]"
                 aria-label="Close"
               >
                 ×
@@ -274,7 +284,7 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
                             }}
                             className={`flex w-full items-center gap-2 rounded px-2 py-2 text-left font-mono text-[14px] transition-colors duration-150 ${
                               selected
-                                ? "bg-[rgba(221,177,230,0.14)] text-[var(--c-purple-hover)]"
+                                ? "bg-[rgba(199,160,223,0.14)] text-[var(--c-purple-hover)]"
                                 : "text-[var(--c-text-2)] hover:bg-[var(--c-border)] hover:text-[var(--c-text)]"
                             }`}
                           >
@@ -308,7 +318,7 @@ export default function ContactModal({ triggerClassName = "", triggerLabel = "Le
               <button
                 type="submit"
                 disabled={isFormDisabled}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded bg-[var(--c-green)] px-4 py-3 font-mono text-[13px] uppercase tracking-[0.1em] text-[var(--c-bg)] transition-all duration-250 ease-out hover:bg-[var(--c-green-live)] disabled:cursor-not-allowed disabled:opacity-80"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded bg-[var(--c-lime)] px-4 py-3 font-mono text-[13px] uppercase tracking-[0.1em] text-[var(--c-bg)] transition-all duration-250 ease-out hover:bg-[var(--c-lime-hover)] disabled:cursor-not-allowed disabled:opacity-80"
               >
                 {isSubmitting ? (
                   <>

@@ -1,19 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
+import Arrow from "@/components/ui/Arrow";
 import ContactModal from "@/components/ContactModal";
 
-const NAV_LINKS = ["Work", "AI Lab", "Resume", "About"];
+const NAV_LINKS = ["AI lab", "Case studies", "About", "Resume"];
 const RESUME_PATH = "/SamanthaHavas_SeniorProductDesigner_Resume.pdf";
 
-/** Home page section ids (see `app/page.js` — WorkGrid ids and AboutSection). Fragments must match those `id`s exactly. */
+/** Home page section ids. Fragments must match those `id`s exactly. About starts at How I work, which leads into About me. */
 const SECTION_FRAGMENT = {
-  Work: "work",
-  "AI Lab": "Lab",
-  About: "about",
+  "AI lab": "Lab",
+  "Case studies": "work",
+  About: "process",
 };
 
 function isHomePath(pathname) {
@@ -40,6 +41,7 @@ export default function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 50);
@@ -65,31 +67,29 @@ export default function Nav() {
   return (
     <nav className="nav-root" data-scrolled={isScrolled ? "true" : "false"}>
       <div className="nav-inner">
-        <a href="/" className="inline-flex shrink-0 items-center" aria-label="Samantha Havas home">
+        <a href="/" className="nav-home inline-flex shrink-0 items-center" aria-label="Samantha Havas home">
           <Image
             src="/samantha-havas-logo.png"
             alt="Samantha Havas logo"
             width={240}
             height={44}
-            className="block h-10 w-auto max-w-[200px] object-contain object-left md:h-11 md:max-w-[240px]"
+            className="nav-logo block h-10 w-auto max-w-[200px] object-contain object-left md:h-11 md:max-w-[240px]"
             decoding="async"
           />
         </a>
 
-        <div className="hidden md:flex items-center gap-6">
-          {NAV_LINKS.map((label, i) => (
-            <span key={label} className="contents">
-              {i > 0 && <span className="nav-separator" aria-hidden>·</span>}
-              <a {...getNavLinkProps(label, pathname)} className="nav-link">{label}</a>
-            </span>
+        <div className="nav-links hidden md:flex items-center">
+          {NAV_LINKS.map((label) => (
+            <a key={label} {...getNavLinkProps(label, pathname)} className="nav-link">{label}</a>
           ))}
         </div>
 
-        <ContactModal triggerClassName="nav-cta hidden md:inline-flex" triggerLabel="Let's talk →" />
+        <ContactModal triggerClassName="btn nav-cta" triggerLabel={<>Let&apos;s talk<Arrow /></>} />
 
         <button
+          ref={toggleRef}
           type="button"
-          className="flex md:hidden items-center justify-center p-1"
+          className="nav-toggle flex md:hidden items-center justify-center p-1"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((o) => !o)}
@@ -102,7 +102,8 @@ export default function Nav() {
       <div
         className="nav-mobile-panel flex md:hidden"
         style={{
-          maxHeight: mobileOpen ? "300px" : "0px",
+          maxHeight: mobileOpen ? "360px" : "0px",
+          visibility: mobileOpen ? "visible" : "hidden",
           borderTop: mobileOpen ? "0.5px solid var(--c-border)" : "none",
         }}
       >
@@ -118,9 +119,10 @@ export default function Nav() {
         ))}
         <div className="nav-mobile-cta-wrap">
           <ContactModal
-            triggerClassName="nav-cta"
-            triggerLabel="Let's talk →"
+            triggerClassName="btn nav-cta"
+            triggerLabel={<>Let&apos;s talk<Arrow /></>}
             onOpen={() => setMobileOpen(false)}
+            onClose={() => toggleRef.current?.focus()}
           />
         </div>
       </div>

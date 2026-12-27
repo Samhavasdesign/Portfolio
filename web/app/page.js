@@ -3,11 +3,12 @@ import HomeHashScroll from "@/components/HomeHashScroll";
 import Nav from "@/components/Nav";
 import Chatbot from "@/components/Chatbot";
 import AboutSection from "@/components/AboutSection";
+import CaseStudiesSection from "@/components/CaseStudiesSection";
 import ClientLogoMarquee from "@/components/ClientLogoMarquee";
 import Footer from "@/components/Footer";
-import WorkGrid from "@/components/WorkGrid";
-import { visibleLabProjects } from "@/lib/lab";
-import { caseStudies } from "@/lib/work";
+import LabSection from "@/components/LabSection";
+import ProcessSection from "@/components/ProcessSection";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
   return (
@@ -16,18 +17,12 @@ export default function Home() {
       <Nav />
       <Hero />
       <ClientLogoMarquee />
-      <WorkGrid
-        title="AI builds"
-        meta={`${visibleLabProjects.length} BUILDS · 2026`}
-        description="Working prototypes I designed and coded end to end — from idea to live product."
-        projects={visibleLabProjects}
-        id="Lab"
-        linkPrefix="/lab"
-        className="section-container--tight-bottom"
-      />
-      <WorkGrid projects={caseStudies} className="section-container--tight-top" />
+      <LabSection />
+      <CaseStudiesSection />
+      <ProcessSection />
       <AboutSection />
       <Footer />
+      <ScrollReveal />
       <Chatbot />
     </div>
   );

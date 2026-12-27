@@ -65,7 +65,7 @@ export function StatGrid({ items }) {
     <div className="case-study-stat-grid">
       {items.map(({ stat, label }) => (
         <div key={label} style={{ background: 'var(--c-bg-raised)', padding: '24px', border: '0.5px solid var(--c-border)' }}>
-          <div className="card-metric-value" style={{ fontSize: 'var(--fs-heading-2)', color: 'var(--c-green)', marginBottom: '8px' }}>{stat}</div>
+          <div className="card-metric-value data-gradient-text" style={{ fontSize: 'var(--fs-heading-2)', marginBottom: '8px' }}>{stat}</div>
           <div className="card-metric-label">{label}</div>
         </div>
       ))}
@@ -84,7 +84,7 @@ export function KeyInsight({ quote, sub, eyebrow = 'Key insight', children }) {
       marginBottom: '40px',
     }}>
       {eyebrow ? (
-        <div className="section-eyebrow" style={{ color: 'var(--c-green)', marginBottom: '16px' }}>
+        <div className="section-eyebrow" style={{ color: 'var(--c-purple)', marginBottom: '16px' }}>
           {eyebrow}
         </div>
       ) : null}
@@ -118,7 +118,7 @@ export function KeyInsight({ quote, sub, eyebrow = 'Key insight', children }) {
 export function VersionLabel({ children, type }) {
   return (
     <div className="section-eyebrow" style={{
-      color: type === 'fail' ? 'var(--c-error)' : 'var(--c-green)',
+      color: type === 'fail' ? 'var(--c-error)' : 'var(--c-purple)',
       marginBottom: '8px',
       marginTop: '32px',
     }}>
@@ -139,7 +139,7 @@ export function ImgBlock({ id, label, caption, aspect = '16/9', cols = 1, src, s
             fontFamily: 'var(--font-mono)',
             fontSize: 'var(--fs-xs)',
             letterSpacing: 'var(--ls-wide)',
-            color: 'var(--c-green)',
+            color: 'var(--c-purple)',
             textTransform: 'uppercase',
             marginBottom: '10px',
           }}
@@ -210,10 +210,10 @@ export function ImgBlock({ id, label, caption, aspect = '16/9', cols = 1, src, s
                   left: '12px',
                   fontFamily: 'var(--font-mono)',
                   fontSize: 'var(--fs-xs)',
-                  color: 'var(--c-green)',
+                  color: 'var(--c-purple)',
                   letterSpacing: 'var(--ls-wide)',
                   background: 'var(--c-bg)',
-                  border: '0.5px solid var(--c-green-border)',
+                  border: '0.5px solid var(--c-purple-border)',
                   padding: '2px 8px',
                 }}>
                   IMG {id}{cols > 1 ? ` ${i + 1}/${cols}` : ''}

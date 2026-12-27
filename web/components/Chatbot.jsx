@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
+import { trapFocus } from "@/lib/trapFocus";
 
 const SYSTEM_PROMPT = `
 FORMATTING RULES:
@@ -369,6 +370,9 @@ export default function Chatbot() {
   const [conversationHistory, setConversationHistory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesContainerRef = useRef(null);
+  const inputRef = useRef(null);
+  const openerRef = useRef(null);
+  const panelRef = useRef(null);
 
   const isConversationEmpty = useMemo(() => conversationHistory.length === 0, [conversationHistory.length]);
 
@@ -382,16 +386,28 @@ export default function Chatbot() {
     if (!isOpen) return;
     const onKeyDown = (e) => {
       if (e.key === "Escape") setIsOpen(false);
+      trapFocus(e, panelRef.current);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
   useEffect(() => {
-    const onOpen = () => setIsOpen(true);
+    const onOpen = () => {
+      openerRef.current = document.activeElement;
+      setIsOpen(true);
+      track("chat_toggle");
+    };
     window.addEventListener("open-ask-sam", onOpen);
     return () => window.removeEventListener("open-ask-sam", onOpen);
   }, []);
+
+  // Move focus into the chat when it opens, and back to the button that opened it when it closes.
+  useEffect(() => {
+    if (!isOpen) return;
+    inputRef.current?.focus();
+    return () => openerRef.current?.focus?.();
+  }, [isOpen]);
 
   const sendMessage = async (rawText) => {
     const text = rawText.trim();
@@ -463,10 +479,20 @@ export default function Chatbot() {
       )}
 
       {isOpen && (
-        <div className="chatbot-panel">
+        <div ref={panelRef} className="chatbot-panel" role="dialog" aria-modal="true" aria-label="Ask Sam chatbot">
           <div className="chatbot-header">
             <span className="chatbot-header-title">ASK SAM (BETA)</span>
             <span className="chatbot-header-sub">PORTFOLIO ASSISTANT</span>
+            <button
+              type="button"
+              className="btn btn--icon chatbot-close"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close chat"
+            >
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+              </svg>
+            </button>
           </div>
 
           {isConversationEmpty && (
@@ -509,7 +535,9 @@ export default function Chatbot() {
 
           <div className="chatbot-input-row">
             <input
+              ref={inputRef}
               className="chatbot-text-input"
+              aria-label="Your question"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={(e) => {
@@ -517,33 +545,12 @@ export default function Chatbot() {
               }}
               placeholder="Ask me anything..."
             />
-            <button type="button" className="chatbot-send-btn" onClick={() => sendMessage(inputValue)}>
+            <button type="button" className="chatbot-send-btn" aria-label="Send" onClick={() => sendMessage(inputValue)}>
               →
             </button>
           </div>
         </div>
       )}
-
-      <button
-        type="button"
-        className="chatbot-toggle"
-        onClick={() => setIsOpen((prev) => !prev)}
-        style={{
-          borderRadius: isOpen ? "999px" : "100px",
-          padding: isOpen ? "0" : "12px 20px",
-          width: isOpen ? "48px" : "auto",
-          height: isOpen ? "48px" : "auto",
-        }}
-      >
-        {isOpen ? (
-          <span style={{ fontFamily: "var(--font-mono)", color: "var(--c-bg)", fontSize: "16px" }}>✕</span>
-        ) : (
-          <>
-            <span className="chatbot-toggle-dot" />
-            <span className="chatbot-toggle-label">ASK SAM (BETA)</span>
-          </>
-        )}
-      </button>
     </>
   );
 }
