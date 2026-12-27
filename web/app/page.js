@@ -17,8 +17,8 @@ export default function Home() {
       <Nav />
       <Hero />
       <ClientLogoMarquee />
-      <LabSection />
       <CaseStudiesSection />
+      <LabSection />
       <ProcessSection />
       <AboutSection />
       <Footer />

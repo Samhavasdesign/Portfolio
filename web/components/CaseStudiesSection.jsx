@@ -76,7 +76,7 @@ export default function CaseStudiesSection() {
         <span />
       </div>
 
-      <div className="home-section-header" data-reveal="header">
+      <div className="home-section-header" data-reveal="peek">
         <div>
           <h2 id="work-heading" className="t-section">Case studies</h2>
           <p className="t-subhead">Product design I’ve shipped for {clients}.</p>

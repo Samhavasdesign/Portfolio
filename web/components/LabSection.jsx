@@ -5,7 +5,7 @@ import { visibleLabProjects } from "@/lib/lab";
 export default function LabSection() {
   return (
     <section id="Lab" className="home-section lab-section" aria-labelledby="lab-heading">
-      <div className="home-section-header" data-reveal="peek">
+      <div className="home-section-header" data-reveal="header">
         <div>
           <h2 id="lab-heading" className="t-section">AI lab</h2>
           <p className="t-subhead">
