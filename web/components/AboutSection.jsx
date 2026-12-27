@@ -1,4 +1,5 @@
 import Arrow from "@/components/ui/Arrow";
+import ContactModal from "@/components/ContactModal";
 import PhotoPile from "@/components/PhotoPile";
 import TarotDeck from "@/components/TarotDeck";
 
@@ -26,10 +27,7 @@ export default function AboutSection() {
             to remote roles, contract work, and creative collaborations!
           </p>
         </div>
-        <a href="mailto:samhavasdesign@gmail.com" className="btn about-contact">
-          Get in touch
-          <Arrow />
-        </a>
+        <ContactModal triggerClassName="btn about-contact" triggerLabel={<>Get in touch<Arrow /></>} />
       </div>
 
       <div className="about-extras glow-group" data-reveal="portrait">

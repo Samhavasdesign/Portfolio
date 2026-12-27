@@ -7,7 +7,7 @@ import styles from "./ContactModal.module.css";
 
 const EMAIL = "samhavasdesign@gmail.com";
 
-/** "Let's talk" button and the pop-up it opens: email address, copy button and a link to the visitor's email app. */
+/** A contact button ("Let's talk", "Get in touch") and the pop-up it opens: email address, copy button and a link to the visitor's email app. */
 export default function ContactModal({ triggerClassName = "", triggerLabel, onOpen, onClose }) {
   const dialogRef = useRef(null);
   const copyRef = useRef(null);

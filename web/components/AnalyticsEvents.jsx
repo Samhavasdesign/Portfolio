@@ -15,7 +15,7 @@ export default function AnalyticsEvents() {
       if (!(target instanceof Element)) return;
 
       const button = target.closest("button");
-      if (button && /^let.s talk/i.test(button.textContent.trim())) {
+      if (button && /^(let.s talk|get in touch)/i.test(button.textContent.trim())) {
         track("contact_open");
         return;
       }
