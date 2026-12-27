@@ -1,3 +1,5 @@
+import Arrow from "@/components/ui/Arrow";
+
 function LinkedInIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
@@ -69,7 +71,13 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <p className="t-small">© 2026 Samantha Havas</p>
+      <div className="site-footer-bottom">
+        <p className="t-small">© 2026 Samantha Havas</p>
+        <a href="#top" className="text-link">
+          Back to top
+          <Arrow />
+        </a>
+      </div>
     </footer>
   );
 }

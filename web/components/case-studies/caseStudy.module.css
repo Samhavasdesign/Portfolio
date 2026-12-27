@@ -29,9 +29,9 @@
 .story { min-width: 0; }
 .section { display: flex; flex-direction: column; gap: 32px; padding: 64px 0; border-top: 1px solid var(--c-border); scroll-margin-top: 126px; outline: none; }
 .sectionLabel { margin-bottom: 14px; }
-.heading { max-width: 760px; font-size: clamp(28px, 3vw, 36px); line-height: 1.14; text-wrap: balance; }
+.heading { font-size: clamp(28px, 3vw, 36px); line-height: 1.14; text-wrap: pretty; }
 .lede { font: 400 clamp(22px, 2.3vw, 28px) / 1.36 var(--font-serif); letter-spacing: -0.01em; }
-.body { max-width: 760px; }
+.body { text-wrap: pretty; }
 
 .menu { position: sticky; top: 78px; z-index: 2; margin: 0 calc(-1 * var(--grid-margin)); background: var(--c-bg); border-block: 1px solid var(--c-border); }
 .readTime { display: none; }
@@ -47,7 +47,6 @@
 .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .stack > .slot { margin-top: auto; }
 .note { display: flex; flex-direction: column; gap: 12px; }
-.note > p { max-width: 760px; }
 .card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 24px; background: var(--c-bg-raised); border: 1px solid var(--c-border-mid); }
 .insight { padding: clamp(24px, 3vw, 40px); background: var(--c-bg); border: 1px solid var(--c-border-bright); }
 .quote { margin-top: 16px; font: 400 clamp(21px, 2.2vw, 28px) / 1.4 var(--font-serif); letter-spacing: -0.01em; }

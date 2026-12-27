@@ -36,6 +36,9 @@ export default function AnalyticsEvents() {
         track("resume_click");
       } else if (url.origin !== window.location.origin) {
         track("outbound_click", { host: url.hostname.replace(/^www\./, "") });
+      } else if (url.hash && url.pathname === window.location.pathname) {
+        // A jump within the page, like the section menu or "Back to top"
+        track("nav_click", { target: url.hash.slice(1).toLowerCase() });
       } else if (url.pathname.startsWith("/work/")) {
         track("case_study_click", { slug: url.pathname.split("/")[2] });
       } else if (url.pathname.startsWith("/lab/")) {

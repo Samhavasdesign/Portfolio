@@ -1,6 +1,5 @@
 import {
   Body,
-  Goals,
   Grid,
   Insight,
   LinkButtons,
@@ -35,10 +34,10 @@ export default function Homer() {
       >
         <Grid min={300}>
           <Note label="The context">
-            HOMER Learning had built a strong product in HOMER Reading — an app proven to increase early reading scores by 74% with just 15 minutes a day. But the company’s ambition had grown. The goal was to merge HOMER Reading and HOMER Stories into a single unified platform spanning reading, math, social-emotional learning, creativity, and thinking skills. That meant throwing out the old architecture entirely and starting from scratch.
+            HOMER Reading was proven to increase early reading scores by 74% with just 15 minutes a day. The goal now was to merge it with HOMER Stories into one platform spanning reading, math, social-emotional learning, creativity, and thinking skills. That meant starting the architecture from scratch.
           </Note>
           <Note label="My role">
-            I joined as a product designer partnering with the design lead on what was effectively a zero-to-one rebuild of HOMER’s core product. The scope covered end-to-end UX — information architecture, interaction design, design system, and final UI — across iOS and Android. I worked within an agile sprint process alongside a product manager, user researchers, engineers, curriculum experts, illustrators, animators, and a marketing team.
+            I was a product designer partnering with the design lead on a zero-to-one rebuild, across information architecture, interaction design, design system, and final UI for iOS and Android.
           </Note>
         </Grid>
 
@@ -84,7 +83,7 @@ export default function Homer() {
         </Stack>
 
         <Body>
-          Before touching screens, I spent significant time with HOMER’s learning and curriculum experts and immersed myself in research on child psychology and developing motor skills. Children ages 2–8 have an extremely low tolerance for frustration, limited literacy, and no patience for hierarchy. Every assumption I brought in from adult product design had to be pressure-tested against that reality.
+          I started with HOMER’s curriculum experts and research on child psychology and motor skills. Children ages 2–8 have little tolerance for frustration, limited literacy, and no patience for hierarchy.
         </Body>
 
         <Insight>
@@ -100,22 +99,8 @@ export default function Homer() {
         />
 
         <Body>
-          We also inherited a specific challenge from the previous app: HOMER Reading had used a centralized learning pathway model that worked well for a single subject but couldn’t scale to a multi-subject platform. We needed a new architecture from the ground up.
+          HOMER Reading’s single learning pathway worked well for one subject but couldn’t scale to several, so we needed a new architecture.
         </Body>
-      </StorySection>
-
-      <StorySection
-        id="objectives"
-        label="Objectives"
-        heading="Three goals. Each tied to something measurable."
-      >
-        <Goals
-          goals={[
-            ["Make content discovery work without reading", "The new platform had hundreds of pieces of content across five subject areas. Kids couldn’t rely on labels or categories. Navigation had to work through visual recognition, age-appropriate iconography, and a shallow hierarchy that kept the main menu always within a few taps."],
-            ["Design for two audiences in one app", "HOMER Learn & Grow had to serve children independently while giving parents visibility and control. Parent-facing screens, settings, and alerts needed to coexist without confusing young users — using age gates, muted visual hierarchy for adult UI, and clear exit paths if a child accidentally triggered a parent screen."],
-            ["Build in delight that earns its place", "Moments of joy — Lottie animations, in-app transitions, sound design — are what make children come back. They’re also the first things cut when timelines compress. Advocating for these wasn’t just a design preference; it was a retention argument."],
-          ]}
-        />
       </StorySection>
 
       <StorySection
@@ -124,7 +109,7 @@ export default function Homer() {
         heading="A shallow architecture, a flexible grid, and a design system built to grow."
       >
         <Body>
-          The core navigation decision was a deliberately shallow information hierarchy — a flexible grid of content categories on the main menu, organized by age and emotional scheduling needs, so that kids were never more than a few taps from anything. Button placement on the main menu adapts based on the child’s age, making the experience feel personalized without requiring any input from the child.
+          The main menu became a flexible grid of content categories, so kids were never more than a few taps from anything. Button placement adapts to the child’s age, which makes the app feel personal without asking the child for anything.
         </Body>
 
         <ZoomFigure
@@ -139,10 +124,10 @@ export default function Homer() {
         <Stack>
           <h3 className="t-card">From concept to foundation</h3>
           <Body>
-            We built the design system from scratch — streamlining button styles, states, and positioning to create consistent UI patterns that supported intuitive navigation. Every button and illustration was tested with real children to ensure they were communicating clearly before going into production.
+            We built the design system from scratch, and tested every button and illustration with real children before it went into production.
           </Body>
           <Body>
-            For the parent experience, we used age gates and visually subordinate UI to keep parent-facing screens accessible but unobtrusive — always pairing them with voice-over instruction and easy exit paths for kids who wandered in accidentally.
+            Parent screens sit behind age gates in a quieter visual style, with voice-over instruction and an easy way out for kids who wander in.
           </Body>
         </Stack>
 
@@ -157,7 +142,7 @@ export default function Homer() {
         <Stack>
           <h3 className="t-card">Using motion to create delight and engagement</h3>
           <Body>
-            The delight layer — Lottie animations, in-app transitions, sound effects — was designed in close collaboration with the illustration and animation team, and advocated for at every roadmap review. These moments aren’t decoration; they’re what make a children’s app feel alive and keep young learners coming back.
+            Lottie animations, transitions, and sound are what keep young learners coming back, and they’re the first things cut when timelines compress. I worked closely with the illustration and animation team and advocated for them at every roadmap review.
           </Body>
         </Stack>
 
@@ -237,14 +222,9 @@ export default function Homer() {
         label="Process"
         heading="Zero-to-one in sprints — systems, specialists, and constant kid testing."
       >
-        <Grid min={300}>
-          <Note label="How the team worked">
-            We ran in agile sprints with tight feedback loops between design, product, research, and engineering — and we treated curriculum experts as design partners, not reviewers at the end. That rhythm let us kill dead-ends early and keep the IA decisions tied to real child behavior.
-          </Note>
-          <Note label="What stayed non-negotiable">
-            Child sessions stayed on the calendar even when timelines compressed. The shallow architecture, parent gates, and design system foundations were the scaffolding everything else hung on — so we protected testing and system consistency the same way we protected launch scope.
-          </Note>
-        </Grid>
+        <Body>
+          We ran in agile sprints and treated curriculum experts as design partners, not reviewers at the end. Child testing sessions stayed on the calendar even when timelines compressed, which let us drop dead ends early and keep decisions tied to how kids really behave.
+        </Body>
       </StorySection>
 
       <StorySection
@@ -254,13 +234,10 @@ export default function Homer() {
       >
         <Stack>
           <Body>
-            HOMER Learn & Grow shipped as a full platform replacement — not an update, a complete reimagination — and was covered by Business Wire at launch. The redesigned navigation and optimized core app flows drove a 25% increase in child engagement across the 2–6 age range, validated through playtesting and iterative UX improvements.
+            HOMER Learn & Grow replaced both apps and was covered by Business Wire at launch. The redesigned navigation and core flows drove a 25% increase in child engagement across the 2–6 age range, validated through playtesting.
           </Body>
           <Body>
-            The platform replaced both HOMER Reading and HOMER Stories while preserving existing users’ reading pathways, expanding the curriculum to five subject areas, and earning KidSAFE certification. It remains HOMER’s core product today.
-          </Body>
-          <Body>
-            The shallow architecture proved its worth immediately — children could navigate independently, which was the product’s central promise to parents: guilt-free, educational screen time, any time, anywhere.
+            It kept existing users’ reading pathways, expanded the curriculum to five subject areas, and earned KidSAFE certification.
           </Body>
         </Stack>
       </StorySection>
@@ -271,7 +248,7 @@ export default function Homer() {
         heading="The website had to catch up with the app."
       >
         <Body>
-          HOMER had grown from a reading app into a full early learning platform, and its marketing site didn’t show it. With a fellow designer, under a design director, I turned a new brand direction into a component system and a full site redesign that reached over 2 million families. We built the system before the pages, so the marketing team could update content and run A/B tests without engineering.
+          HOMER had become a full early learning platform, but its marketing site didn’t show it. With a fellow designer, under a design director, I turned a new brand direction into a component system and a full redesign that reached over 2 million families. Building the system first let marketing update content and run A/B tests without engineering.
         </Body>
 
         <PagePicker pages={WEBSITE_PAGES} />
@@ -285,14 +262,8 @@ export default function Homer() {
 
       <StorySection id="reflection" label="Reflection" heading="Looking back">
         <Reflection
-          differently={[
-            "I’d push harder for delight from the start of the roadmap conversation, not at the end. Lottie animations and sound design were consistently the first things cut under timeline pressure — but they’re also what makes a children’s app actually sticky. Making the retention case for those moments earlier, with data, would have protected more of them.",
-            "I’d also advocate for more structured testing with the youngest users — ages 2–3 — where our signal was weakest and assumptions were most likely to break down.",
-          ]}
-          protect={[
-            "The decision to design the system from scratch rather than retrofit the old architecture. Starting with a clean design system meant consistent patterns, faster iteration, and a product that felt cohesive from day one.",
-            "And the relationships with curriculum and learning experts. Designing for children without deep subject matter input is a liability. That cross-functional trust was what kept the product honest.",
-          ]}
+          differently="I’d push harder for delight from the start of the roadmap conversation, not at the end, and make the retention case with data. I’d also advocate for more structured testing with ages 2–3, where our signal was weakest."
+          protect="Designing the system from scratch rather than retrofitting the old architecture, and the relationships with curriculum and learning experts. That cross-functional trust kept the product honest."
         />
       </StorySection>
 
@@ -323,7 +294,7 @@ export default function Homer() {
         />
 
         <p className="t-small">
-          Note that the product has continued to evolve since the original 2020 launch — this case study reflects the work completed during my tenure.
+          The product has evolved since the 2020 launch. This case study covers the work done during my tenure.
         </p>
       </StorySection>
     </>
