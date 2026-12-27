@@ -10,9 +10,20 @@ import {
   Stack,
   StorySection,
 } from "./CaseStudyParts";
+import PagePicker from "./PagePicker";
 import VideoFigure from "./VideoFigure";
 import ZoomFigure from "./ZoomFigure";
 import styles from "./caseStudy.module.css";
+
+const WEBSITE_PAGES = [
+  { name: "Homepage", src: "/images/work/homerwebsiteimage1.webp", width: 1115, height: 4544 },
+  { name: "HOMER Method", src: "/images/work/homerwebsiteimage3.webp", width: 1115, height: 4641 },
+  { name: "About", src: "/images/work/homerwebsiteimage4.webp", width: 1115, height: 4298 },
+  { name: "Learn & Grow", src: "/images/work/homerwebsiteimage5.webp", width: 1115, height: 4791 },
+  { name: "Ages 2–8", src: "/images/work/homerwebsiteimage6.webp", width: 1115, height: 4568 },
+  { name: "Subjects", src: "/images/work/homerwebsiteimage7.webp", width: 1115, height: 3007 },
+  { name: "Careers", src: "/images/work/homerwebsiteimage8.webp", width: 1115, height: 4096 },
+];
 
 export default function Homer() {
   return (
@@ -252,6 +263,24 @@ export default function Homer() {
             The shallow architecture proved its worth immediately — children could navigate independently, which was the product’s central promise to parents: guilt-free, educational screen time, any time, anywhere.
           </Body>
         </Stack>
+      </StorySection>
+
+      <StorySection
+        id="website"
+        label="Website"
+        heading="The website had to catch up with the app."
+      >
+        <Body>
+          HOMER had grown from a reading app into a full early learning platform, and its marketing site didn’t show it. With a fellow designer, under a design director, I turned a new brand direction into a component system and a full site redesign that reached over 2 million families. We built the system before the pages, so the marketing team could update content and run A/B tests without engineering.
+        </Body>
+
+        <PagePicker pages={WEBSITE_PAGES} />
+
+        <LinkButtons
+          links={[
+            ["See it live", "https://learnwithhomer.com/"],
+          ]}
+        />
       </StorySection>
 
       <StorySection id="reflection" label="Reflection" heading="Looking back">

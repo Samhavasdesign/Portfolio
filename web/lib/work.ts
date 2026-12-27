@@ -44,7 +44,7 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'from concept to App Store',
     summary: 'Designed and launched a zero-to-one social-emotional learning app for kids.',
     thumbnail: '/images/work/sesame-thumb.png',
-    readTime: '6 min read',
+    readTime: '3 min read',
     protected: false,
     headline: 'Redesigning how children ages 2–6 learn to feel, connect, and grow.',
     heroImage: '/images/work/sesame-hero.jpg',
@@ -65,7 +65,6 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       { id: 'overview', label: 'Overview' },
       { id: 'research', label: 'Research' },
-      { id: 'objectives', label: 'Objectives' },
       { id: 'solution', label: 'Solution' },
       { id: 'process', label: 'Process' },
       { id: 'outcome', label: 'Outcome' },
@@ -86,7 +85,7 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'bounce rate reduction',
     summary: 'Optimized paid acquisition through two years of design experiments.',
     thumbnail: '/images/work/angisem-card.jpg',
-    readTime: '7 min read',
+    readTime: '4 min read',
     protected: false,
     headline:
       'A 77% bounce rate, a $2M/month problem, and everything we learned trying to fix it.',
@@ -236,12 +235,15 @@ export const caseStudies: CaseStudy[] = [
       { id: 'solution', label: 'Solution' },
       { id: 'process', label: 'Process' },
       { id: 'outcome', label: 'Outcome' },
+      { id: 'website', label: 'Website' },
       { id: 'reflection', label: 'Reflection' },
       { id: 'see-it-in-action', label: 'See it in action' },
     ],
   },
   {
     slug: 'homerwebsite',
+    // Off the homepage: the HOMER app page has a short version. Old links still open this page.
+    hidden: true,
     cardTitle: 'HOMER Marketing Site',
     logo: { src: '/clientlogos/homer_cropped.svg', alt: 'HOMER', width: 60 },
     company: 'Homer Learning',
@@ -280,3 +282,5 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
 ];
+
+export const visibleCaseStudies = caseStudies.filter((study) => !study.hidden);

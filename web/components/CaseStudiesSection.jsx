@@ -3,7 +3,7 @@ import Link from "next/link";
 import ResultValue from "@/components/ResultValue";
 import Arrow from "@/components/ui/Arrow";
 import { showPlaceholders } from "@/lib/placeholders";
-import { caseStudies } from "@/lib/work";
+import { visibleCaseStudies } from "@/lib/work";
 
 function ClientLogo({ src, alt, width }) {
   return (
@@ -41,7 +41,7 @@ function BulkPricingPlaceholder() {
 }
 
 export default function CaseStudiesSection() {
-  const count = caseStudies.length + (showPlaceholders ? 1 : 0);
+  const count = visibleCaseStudies.length + (showPlaceholders ? 1 : 0);
   const clients = `${showPlaceholders ? "Waterworks, " : ""}Angi, HOMER and Sesame Street`;
 
   return (
@@ -71,7 +71,7 @@ export default function CaseStudiesSection() {
       )}
 
       <div className="project-grid" data-reveal="cards">
-        {caseStudies.map((project) => (
+        {visibleCaseStudies.map((project) => (
           <Link key={project.slug} href={`/work/${project.slug}`} className="project-card">
             <div className="project-card-image">
               <Image

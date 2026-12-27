@@ -5,12 +5,12 @@ import Footer from "@/components/Footer";
 import ResultValue from "@/components/ResultValue";
 import ScrollReveal from "@/components/ScrollReveal";
 import Arrow from "@/components/ui/Arrow";
-import { caseStudies } from "@/lib/work";
+import { visibleCaseStudies } from "@/lib/work";
 import SectionNav from "./SectionNav";
 import styles from "./caseStudy.module.css";
 
 function NextCaseStudy({ study }) {
-  const next = caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
+  const next = visibleCaseStudies[(visibleCaseStudies.indexOf(study) + 1) % visibleCaseStudies.length];
   return (
     <section className={styles.next} aria-labelledby="next-case-study">
       <div className={styles.nextHeader}>

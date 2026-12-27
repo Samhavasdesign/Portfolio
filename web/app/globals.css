@@ -595,7 +595,11 @@ a:hover .text-link { color: var(--c-lime-hover); }
   .project-grid > .project-card:last-child:nth-child(odd) > .project-card-image { aspect-ratio: auto; min-height: 220px; }
 }
 @media (min-width: 1000px) {
-  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .project-grid > .project-card { grid-column: span 2; }
+  /* Two cards short of full rows (5, 8…): the first two share a row, so no gap is left at the end */
+  .project-grid > .project-card:first-child:nth-last-child(3n + 2),
+  .project-grid > .project-card:first-child:nth-last-child(3n + 2) + .project-card { grid-column: span 3; }
 }
 
 /* Closer to the hero, so its heading peeks in on a laptop */

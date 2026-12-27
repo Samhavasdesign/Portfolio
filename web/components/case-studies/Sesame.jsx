@@ -1,6 +1,5 @@
 import {
   Body,
-  Goals,
   Grid,
   Insight,
   LinkButtons,
@@ -24,13 +23,10 @@ export default function Sesame() {
       >
         <Grid min={300}>
           <Note label="The context">
-            {[
-              "HOMER partnered with Sesame Workshop during the pandemic to build a new social-emotional learning app from scratch — helping children who lacked in-person socialization learn to identify emotions, manage feelings, and navigate peer relationships alongside their Sesame Street friends.",
-              "To accelerate development, we reused structural components from the HOMER Learn & Grow app I had worked on previously. That foundation shaped everything — and constrained some things too.",
-            ]}
+            HOMER partnered with Sesame Workshop during the pandemic to help children who lacked in-person socialization identify emotions, manage feelings, and navigate peer relationships. To move faster, we reused structural components from the HOMER Learn &amp; Grow app I had worked on previously.
           </Note>
           <Note label="My role">
-            I served as lead designer on the project, working across a cross-functional team spanning product, curriculum, engineering, and outside illustration vendors — while collaborating directly with the Sesame Workshop stakeholder team to navigate a complex approval process across two organizations with different priorities and design sensibilities.
+            I was lead designer, working across product, curriculum, engineering, and outside illustration vendors, and directly with the Sesame Workshop stakeholder team.
           </Note>
         </Grid>
 
@@ -43,19 +39,11 @@ export default function Sesame() {
       <StorySection
         id="research"
         label="Research"
-        heading="We spent a week in a design sprint before touching a single screen. It was the right call."
+        heading="We spent a week in a design sprint before touching a single screen."
       >
-        <Stack>
-          <Body>
-            Before the project kicked off, I researched around 20 apps in the SEL, wellness, and education space to map the competitive landscape. Most were either too adult-directed, too gamified, or too content-heavy for very young children.
-          </Body>
-          <Body>
-            To align both organizations, the HOMER team ran a week-long design sprint with around 20 participants from Homer and Sesame — covering business strategy, curriculum goals, and product design. I helped plan and facilitate alongside the Director of Product and Design Manager.
-          </Body>
-          <Body>
-            After the sprint, I built out user personas for both children and their parents and caregivers — since the app had to work for both simultaneously.
-          </Body>
-        </Stack>
+        <Body>
+          I researched around 20 apps in the SEL, wellness, and education space. Most were too adult-directed, too gamified, or too content-heavy for very young children. I then helped plan and facilitate a week-long sprint with around 20 people from HOMER and Sesame, and built personas for both children and their caregivers.
+        </Body>
 
         <Grid>
           <ZoomFigure
@@ -77,7 +65,7 @@ export default function Sesame() {
         </Grid>
 
         <Body>
-          We then tested early navigation prototypes with 10 children ages 3–4, focusing on key questions: Where do they tap? Do they understand the buildings and characters are tappable? Are the background images distracting? Can they find their way back to favorite content? The answers shaped every structural decision that followed.
+          We tested early navigation prototypes with 10 children ages 3–4. Where do they tap? Do they know the buildings and characters are tappable? Can they find their way back to favorite content?
         </Body>
 
         <Insight note="This single finding shaped every design decision that followed.">
@@ -86,28 +74,14 @@ export default function Sesame() {
       </StorySection>
 
       <StorySection
-        id="objectives"
-        label="Objectives"
-        heading="Three goals. Each tied to something measurable."
-      >
-        <Goals
-          goals={[
-            ["Make content discovery work without reading", "The app had 1,000+ pieces of content. Kids couldn’t find anything — not because there was too little, but because the navigation assumed literacy. We needed a system that worked for a 2-year-old navigating alone."],
-            ["Build an “Our Neighborhood” world that felt alive", "We tested multiple art styles and app store prototypes with real children and parents before locking a direction. The winning concept used Sesame Street’s iconic locations as navigation hubs — giving children a spatial, character-led mental model instead of a category list."],
-            ["Design for sequential content consumption", "Sesame Workshop decided mid-project that each location would represent a specific SEL theme — the Playground for Kindness and Empathy, the School for Navigating Social Spaces — with content experienced in a specific order. This changed the navigation problem entirely and required a full redesign of the submenu system."],
-          ]}
-        />
-      </StorySection>
-
-      <StorySection
         id="solution"
         label="Solution"
-        heading="A location-based main menu, icon-only navigation, and a content flow system that guided children without them knowing they were being guided."
+        heading="A neighborhood to explore instead of a menu to read."
       >
         <Stack>
           <h3 className="t-card">Main menu</h3>
           <Body>
-            The main menu became a richly illustrated neighborhood map — each building representing a content theme. Children navigated by tapping locations, not reading labels. Characters were placed throughout to draw attention and signal interactivity.
+            The main menu became an illustrated neighborhood map built from Sesame Street’s iconic locations, each representing a content theme. Children tapped places and characters instead of reading labels.
           </Body>
         </Stack>
 
@@ -133,25 +107,9 @@ export default function Sesame() {
         <Stack>
           <h3 className="t-card">Submenu: content navigation</h3>
           <Body>
-            The submenu system went through two full redesigns. The first version used illustrated background scenes with tappable characters — children froze, confused about whether the background was a video. We scrapped it entirely.
+            The submenu went through two full redesigns. The first used illustrated backgrounds with tappable characters. In testing, children tapped the scenery and missed the navigation. One child froze completely because she thought the screen was a video. We scrapped it entirely.
           </Body>
         </Stack>
-
-        <div className={styles.card}>
-          <h4 className="t-label">Prototype testing questions</h4>
-          <p className="t-small">
-            We tested the prototype with children ages 3–4 to better understand how pre-literate users interpreted the navigation system and interacted with the environment.
-          </p>
-          <p className={`t-small ${styles.strong}`}>We specifically wanted to learn:</p>
-          <ul className={`t-small ${styles.list}`}>
-            <li>Do children understand that buildings and characters are tappable?</li>
-            <li>Do they navigate using spatial memory or visual detail?</li>
-            <li>Are illustrated backgrounds perceived as interactive or passive?</li>
-            <li>Can children independently return to previously viewed content?</li>
-            <li>How much visual complexity is too much before interaction clarity breaks down?</li>
-          </ul>
-          <p className={`t-small ${styles.strong}`}>The results fundamentally changed the product direction.</p>
-        </div>
 
         <Stack>
           <h4 className={`t-label ${styles.fail}`}>Version 1 — failed in prototype testing</h4>
@@ -179,23 +137,8 @@ export default function Sesame() {
             />
           </Grid>
           <p className="t-small">
-            Three location submenu screens from the first version of the submenu navigation. Children confused interactive elements with video.
+            Children confused interactive elements with video.
           </p>
-        </Stack>
-
-        <Stack>
-          <Body>
-            The first submenu prototypes used richly illustrated interactive environments designed to feel immersive and playful. In testing, the opposite happened.
-          </Body>
-          <Body>
-            Children often struggled to distinguish interactive elements from decorative scenery. Several users attempted to tap background objects repeatedly, while others ignored important navigation cues entirely.
-          </Body>
-          <Body>
-            One child froze completely after entering the submenu because she believed the environment was a passive video rather than an interactive screen.
-          </Body>
-          <Body>
-            The testing revealed that visual richness was competing directly with usability.
-          </Body>
         </Stack>
 
         <Stack>
@@ -230,26 +173,18 @@ export default function Sesame() {
             />
           </Grid>
           <p className="t-small">
-            Three location submenu screens showing the redesigned clean monochrome version that made it into production.
+            The version that made it into production.
           </p>
         </Stack>
 
-        <Stack>
-          <Body>
-            The second version used a minimalist monochrome background to separate it visually from the main menu, with horizontally scrolling content buttons featuring icons and titles for parent legibility.
-          </Body>
-          <Body>
-            To reduce cognitive load, we simplified the visual hierarchy dramatically. The redesigned submenu system separated background environments from tappable content, introduced horizontally scrolling content cards, and reduced the number of simultaneous interaction targets on screen.
-          </Body>
-          <Body>
-            The result was visually less ambitious, but significantly easier for children to understand and navigate independently.
-          </Body>
-        </Stack>
+        <Body>
+          The second version put horizontally scrolling content cards on a plain, single-color background, with fewer things to tap at once. It was visually less ambitious, but significantly easier for children to navigate on their own.
+        </Body>
 
         <Stack>
-          <h3 className="t-card">Content flow: putting it all together</h3>
+          <h3 className="t-card">Content flow</h3>
           <Body>
-            Navigation between content pieces used an autoplay system with gentle nudges, payoff moments, and connective menus — guiding children through a themed sequence without requiring decisions at every step.
+            Autoplay, gentle nudges, and payoff moments guided children through each themed sequence without a decision at every step.
           </Body>
         </Stack>
 
@@ -265,14 +200,14 @@ export default function Sesame() {
       <StorySection
         id="process"
         label="Process"
-        heading="The hardest part wasn’t the design. It was advocating for the user inside a stakeholder structure that wasn’t built for it."
+        heading="The hardest part wasn’t the design. It was advocating for the user."
       >
         <Grid min={300}>
           <Note label="The stakeholder challenge">
-            The Sesame Street team required sign-off on every aspect of the app. They were primarily accustomed to designing for older audiences and sometimes made assumptions about 2–6 year olds that didn’t hold up in testing. Branding consistently took priority over usability, which created recurring tension.
+            The Sesame Street team signed off on every aspect of the app. They were used to designing for older audiences, and some of their assumptions about 2–6 year olds didn’t hold up in testing. Branding consistently took priority over usability, which created recurring tension.
           </Note>
           <Note label="The mid-project pivot">
-            The most significant challenge came midway through: Sesame changed the content architecture entirely, moving from random assortments to themed content units per location. This invalidated the submenu designs we’d already built. Because engineering hadn’t started on the wireframes yet, we were able to pivot — but it compressed the timeline significantly.
+            Midway through, Sesame moved from random assortments to themed content units per location. That invalidated the submenus we’d already designed. Engineering hadn’t started on them yet, so we were able to pivot, but on a much tighter timeline.
           </Note>
         </Grid>
       </StorySection>
@@ -284,33 +219,18 @@ export default function Sesame() {
       >
         <Stack>
           <Body>
-            The Learn with Sesame Street app shipped on schedule and has since reached over 500,000 downloads on Android alone, remaining an active product under Begin Learning’s portfolio today.
+            Learn with Sesame Street shipped across iOS, Android, and web, and has since reached over 500,000 downloads on Android alone. In testing, younger users understood the neighborhood significantly faster than a traditional menu, and found their way back to favorite content using spatial memory alone.
           </Body>
           <Body>
-            The final product shipped across iOS, Android, and web with a multi-layered “Neighborhood” navigation model built around spatial recognition instead of reading comprehension. Children navigated by recognizing locations, characters, and visual landmarks — not category labels.
-          </Body>
-          <Body>
-            Prototype testing validated that younger users understood the neighborhood mental model significantly faster than traditional menu-based navigation. Children were able to independently return to familiar locations and favorite content using spatial memory alone.
-          </Body>
-          <Body>
-            The final experience guided children through themed SEL learning paths without requiring constant decision-making at every step. Instead of functioning like a traditional content library, the app behaved more like a structured emotional learning journey disguised as exploration and play.
-          </Body>
-          <Body>
-            One of the biggest wins was simplifying the submenu system. Early versions used fully illustrated interactive environments, but testing revealed that children struggled to distinguish decorative background elements from tappable interactions. Reducing visual complexity and introducing horizontally scrolling content cards dramatically improved usability and interaction clarity.
-          </Body>
-          <Body>
-            The navigation foundation proved durable. The app has since expanded with an extended content library, new exclusive classes, and physical kit bundles — all built on top of the same core architecture we designed.
+            The foundation proved durable. The app has since added more content, new exclusive classes, and physical kit bundles, all built on the same core architecture.
           </Body>
         </Stack>
       </StorySection>
 
       <StorySection id="reflection" label="Reflection" heading="Looking back">
         <Reflection
-          differently="Push for clearer stakeholder alignment at the start — specifically around who has final design authority when brand and UX decisions conflict. Advocate for more testing with children under 3, where our signal was weakest. Document the information architecture in writing before any design begins, so a mid-project pivot has a cleaner path to resolution."
-          protect={[
-            "The design sprint. Getting both organizations in the same room for a week before touching any screens was the single best investment we made. Every major decision that followed had a shared foundation.",
-            "The bigger lesson: designing for children is humbling. Every assumption you bring in from adult product design gets tested hard. The kids don’t lie.",
-          ]}
+          differently="Agree at the start on who has final design authority when brand and UX decisions conflict, and document the information architecture before design begins. I’d also test more with children under 3, where our signal was weakest."
+          protect="The design sprint. Getting both organizations in the same room for a week before touching any screens was the single best investment we made. Every major decision that followed had a shared foundation."
         />
       </StorySection>
 
