@@ -15,6 +15,8 @@ export type CaseStudy = {
   headline?: string;
   heroImage?: string;
   heroAlt?: string;
+  /** Which part of the hero image to keep when it is cropped, like "30% center". */
+  heroPosition?: string;
   heroEyebrow?: string;
   heroInProgress?: boolean;
   metaItems?: { label: string; value: string }[];
@@ -26,6 +28,8 @@ export type CaseStudy = {
   logo?: { src: string; alt: string; width: number };
   /** Homepage card: keep the top of a tall screenshot in view. */
   thumbnailTop?: boolean;
+  /** Result cards under the case study hero. Setting these switches the page to the new layout. */
+  results?: { value: string; label: string }[];
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -40,7 +44,7 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'from concept to App Store',
     summary: 'Designed and launched a zero-to-one social-emotional learning app for kids.',
     thumbnail: '/images/work/sesame-thumb.png',
-    readTime: '8 min read',
+    readTime: '6 min read',
     protected: false,
     headline: 'Redesigning how children ages 2–6 learn to feel, connect, and grow.',
     heroImage: '/images/work/sesame-hero.jpg',
@@ -51,6 +55,12 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Role', value: 'Lead Product Designer' },
       { label: 'Timeline', value: '6 months · 2021' },
       { label: 'Platform', value: 'iOS · Android · Web' },
+    ],
+    heroPosition: '30% center',
+    results: [
+      { value: '0→1', label: 'from concept to App Store' },
+      { value: '6 months', label: 'from start to an on-schedule Q4 launch' },
+      { value: '500,000+', label: 'downloads on Android alone' },
     ],
     sections: [
       { id: 'overview', label: 'Overview' },
@@ -76,7 +86,7 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'bounce rate reduction',
     summary: 'Optimized paid acquisition through two years of design experiments.',
     thumbnail: '/images/work/angisem-card.jpg',
-    readTime: '10 min read',
+    readTime: '7 min read',
     protected: false,
     headline:
       'A 77% bounce rate, a $2M/month problem, and everything we learned trying to fix it.',
@@ -88,6 +98,14 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Role', value: 'Design Lead' },
       { label: 'Timeline', value: '2022–2023' },
       { label: 'Platform', value: 'Web (Mobile First)' },
+      { label: 'Scope', value: 'SEM landing experience redesign + experimentation strategy' },
+      { label: 'Team', value: 'PM, UX Research, Content Strategy, Engineering' },
+    ],
+    results: [
+      { value: '26.9%', label: 'reduction in bounce rate (reconceptualized experience)' },
+      { value: '62.6%', label: 'CTR on content modules' },
+      { value: '2.28 min', label: 'average time on page' },
+      { value: '5M+', label: 'paid search visitors per year' },
     ],
     sections: [
       { id: 'overview', label: 'Overview' },
@@ -111,11 +129,11 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'conversion lift',
     summary: 'Built a scalable design system that accelerated growth experimentation.',
     thumbnail: '/images/work/angislab-card.png',
-    readTime: '8 min read',
+    readTime: '3 min read',
     protected: false,
     headline:
-      "Building the platform that let Angi's growth team ship without waiting.",
-    heroImage: '/images/work/SLAB-hero.png',
+      "Building the platform that let Angi’s growth team ship without waiting.",
+    heroImage: '/images/work/SLAB-hero-light.webp',
     heroAlt:
       'Angi Solution Center Home Exteriors page mockup with hero, article grid, and design system components',
     heroEyebrow: 'Case study · Web · Design systems',
@@ -125,9 +143,18 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Timeline', value: '2022–2024' },
       { label: 'Platform', value: 'Web (Mobile First)' },
     ],
+    results: [
+      { value: '37%', label: 'increase in conversion (GeoCat)' },
+      { value: '36%', label: 'increase in funnel entry (GeoCat)' },
+      { value: '17.5%', label: 'decrease in bounce rate (GeoCat)' },
+      { value: '20%', label: 'reduction in design-to-development handoff time across the Growth org' },
+    ],
     sections: [
       { id: 'overview', label: 'Overview' },
-      { id: 'the-work', label: 'The work' },
+      { id: 'audit', label: 'Audit' },
+      { id: 'tokens', label: 'Tokens' },
+      { id: 'specs', label: 'Specs' },
+      { id: 'cms', label: 'CMS' },
       { id: 'outcome', label: 'Outcome' },
       { id: 'reflection', label: 'Reflection' },
     ],
@@ -144,10 +171,10 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'engagement increase',
     summary: 'Turned expert-generated content into an SEO and engagement opportunity.',
     thumbnail: '/images/work/angi-ask-a-pro-card.jpg',
-    readTime: '9 min read',
+    readTime: '3 min read',
     protected: false,
     headline:
-      "Turning Angi's untapped content into an SEO engine — and a reason for homeowners to stay.",
+      "Turning Angi’s untapped content into an SEO engine — and a reason for homeowners to stay.",
     heroImage: '/images/work/angi-ask-a-pro-hero.jpg',
     heroAlt:
       'Professional service worker in a kitchen reviewing his phone',
@@ -159,6 +186,11 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Timeline', value: '2022–2024' },
       { label: 'Platform', value: 'Web (Mobile First)' },
     ],
+    results: [
+      { value: '63%', label: 'increase in engagement (Ask a Pro Q&A)' },
+      { value: 'Improved', label: 'SEO stability vs. control' },
+      { value: 'Reduced', label: 'bounce rates across article and cost guide pages' },
+    ],
     sections: [
       { id: 'overview', label: 'Overview' },
       { id: 'the-work', label: 'The work' },
@@ -168,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'homer',
-    cardTitle: 'EdTech App Redesign',
+    cardTitle: 'HOMER App Redesign',
     logo: { src: '/clientlogos/homer_cropped.svg', alt: 'HOMER', width: 60 },
     company: 'Homer Learning',
     role: 'Product Designer',
@@ -178,10 +210,10 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'child engagement lift',
     summary: 'Redesigned an early childhood learning experience for kids ages 2–8.',
     thumbnail: '/images/work/homer-thumb.png',
-    readTime: '10 min read',
+    readTime: '5 min read',
     protected: false,
     headline: 'Merging two apps into one, and building the learning platform kids could actually navigate alone.',
-    heroImage: '/images/HOMER_Learn_%26_Grow_Lifestyle_Photo_1.jpg',
+    heroImage: '/images/HOMER_Learn_%26_Grow_Lifestyle_Photo_1-light.webp',
     heroAlt: 'Child holding a tablet showing the HOMER Learn and Grow home screen in a bright playroom',
     heroEyebrow: 'Case study · iOS & Android App',
     metaItems: [
@@ -189,6 +221,13 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Role', value: 'Product Designer' },
       { label: 'Timeline', value: '2020 · ~1 year' },
       { label: 'Platform', value: 'iOS · Android · Tablet' },
+    ],
+    heroPosition: '30% center',
+    results: [
+      { value: '25%', label: 'increase in child engagement, ages 2–6' },
+      { value: '2→1', label: 'HOMER Reading and HOMER Stories replaced by one app' },
+      { value: '5', label: 'subject areas in one platform' },
+      { value: '3 taps', label: 'the most a child should need to reach any content' },
     ],
     sections: [
       { id: 'overview', label: 'Overview' },
@@ -213,11 +252,11 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'families reached',
     summary: 'Translated a brand overhaul into a scalable, component-driven website.',
     thumbnail: '/images/work/homerwebsite-cardimage.png',
-    readTime: '9 min read',
+    readTime: '4 min read',
     protected: false,
     headline:
-      "Rebuilding HOMER's digital front door — from a fragmented site to a conversion-driven platform built for millions of families.",
-    heroImage: '/images/work/homer-website-hero-5x.png',
+      "Rebuilding HOMER’s digital front door — from a fragmented site to a conversion-driven platform built for millions of families.",
+    heroImage: '/images/work/homer-website-hero-5x-light.webp',
     heroAlt:
       'HOMER marketing site redesign mockups on a dark background showing learning areas, blog hero, and Explore Kits pages',
     heroEyebrow: 'Case study · Web · Marketing',
@@ -227,9 +266,15 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Timeline', value: '2020–2021' },
       { label: 'Platform', value: 'Web · Mobile · Tablet' },
     ],
+    results: [
+      { value: '2M+', label: 'families reached' },
+      { value: '3', label: 'screen sizes on one grid: mobile, tablet and desktop' },
+      { value: '1', label: 'component system behind every page' },
+    ],
     sections: [
       { id: 'overview', label: 'Overview' },
-      { id: 'the-work', label: 'The work' },
+      { id: 'design-system', label: 'Design system' },
+      { id: 'key-pages', label: 'Key pages' },
       { id: 'outcome', label: 'Outcome' },
       { id: 'reflection', label: 'Reflection' },
     ],

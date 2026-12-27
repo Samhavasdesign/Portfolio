@@ -139,7 +139,7 @@ export default function StyleGuide() {
           <Example name="Project card" note="The whole card is the link. The result sits at the bottom. (.project-card)">
             <a href="#components" className={`project-card ${styles.fill}`}>
               <div className="project-card-body">
-                <h4 className="t-card">EdTech App Redesign</h4>
+                <h4 className="t-card">HOMER App Redesign</h4>
                 <p className="t-small project-card-summary">Redesigned an early childhood learning experience for kids ages 2–8.</p>
                 <div className="project-card-result">
                   <p className="t-result data-gradient-text">25%</p>

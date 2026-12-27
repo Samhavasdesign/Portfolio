@@ -2,6 +2,7 @@
 import { use } from 'react';
 import Nav from '@/components/Nav';
 import CaseStudyNav from '@/components/CaseStudyNav';
+import CaseStudyLayout from '@/components/case-studies/CaseStudyLayout';
 import { caseStudies } from '@/lib/work';
 import Image from 'next/image';
 import { Section, Eyebrow, Title, P, ImgBlock } from '@/components/case-studies/CaseStudyShared';
@@ -33,6 +34,13 @@ export default function CaseStudyPage({ params }) {
   );
 
   const Content = REGISTRY[study.slug];
+
+  // Case studies move to the new layout one at a time, by getting `results` in lib/work.ts.
+  if (study.results) return (
+    <CaseStudyLayout study={study}>
+      <Content />
+    </CaseStudyLayout>
+  );
 
   const metaItems = study.metaItems ?? [
     { label: 'Company', value: study.company },
@@ -78,38 +86,6 @@ export default function CaseStudyPage({ params }) {
             </div>
           ))}
         </div>
-
-        {study.slug === 'angisem' && (
-          <div style={{ marginTop: '48px' }}>
-            <div className="section-eyebrow" style={{ marginBottom: '24px' }}>At a glance</div>
-            <div className="case-study-meta-strip" style={{ paddingTop: 0, borderTop: 'none' }}>
-              <div>
-                <div className="section-eyebrow" style={{ marginBottom: '6px' }}>Scope</div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--fs-card-title)', color: 'var(--c-text)' }}>
-                  SEM landing experience redesign + experimentation strategy
-                </div>
-              </div>
-              <div>
-                <div className="section-eyebrow" style={{ marginBottom: '6px' }}>Impact</div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--fs-card-title)', color: 'var(--c-text)' }}>
-                  26.9% reduction in bounce rate
-                </div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--fs-card-title)', color: 'var(--c-text)' }}>
-                  62.6% CTR on engagement modules
-                </div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--fs-card-title)', color: 'var(--c-text)' }}>
-                  5M+ annual users impacted
-                </div>
-              </div>
-              <div>
-                <div className="section-eyebrow" style={{ marginBottom: '6px' }}>Team</div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--fs-card-title)', color: 'var(--c-text)' }}>
-                  PM, UX Research, Content Strategy, Engineering
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Full-bleed hero image */}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ResultValue from "@/components/ResultValue";
 import Arrow from "@/components/ui/Arrow";
 import { showPlaceholders } from "@/lib/placeholders";
 import { caseStudies } from "@/lib/work";
@@ -7,31 +8,6 @@ import { caseStudies } from "@/lib/work";
 function ClientLogo({ src, alt, width }) {
   return (
     <Image src={src} alt={alt} width={width} height={24} className="project-card-logo" style={{ width }} />
-  );
-}
-
-/**
- * ScrollReveal counts [data-count] up as it scrolls into view, and wipes [data-wipe] in.
- * Screen readers get the real number, not the count.
- * "0→1": the site font has no arrow, so draw it instead of falling back to another font's.
- */
-function ResultValue({ value }) {
-  const [from, to] = value.split("→");
-  if (to === undefined) {
-    return (
-      <>
-        <span className="sr-only">{value}</span>
-        <span aria-hidden="true" data-count>{value}</span>
-      </>
-    );
-  }
-  return (
-    <span data-wipe>
-      {from}
-      <Arrow />
-      <span className="sr-only"> to </span>
-      {to}
-    </span>
   );
 }
 
