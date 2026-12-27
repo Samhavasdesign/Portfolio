@@ -143,9 +143,9 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Platform', value: 'Web (Mobile First)' },
     ],
     results: [
-      { value: '37%', label: 'increase in conversion (GeoCat)' },
-      { value: '36%', label: 'increase in funnel entry (GeoCat)' },
-      { value: '17.5%', label: 'decrease in bounce rate (GeoCat)' },
+      { value: '37%', label: 'increase in conversion on key SEO pages' },
+      { value: '36%', label: 'increase in funnel entry on key SEO pages' },
+      { value: '17.5%', label: 'decrease in bounce rate on key SEO pages' },
       { value: '20%', label: 'reduction in design-to-development handoff time across the Growth org' },
     ],
     sections: [

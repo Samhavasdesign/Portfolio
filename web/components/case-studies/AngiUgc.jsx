@@ -18,13 +18,13 @@ export default function AngiUgc() {
         </Grid>
 
         <Insight>
-          Angi already had everything it needed — real homeowner stories, expert pro answers, genuine project photos. The gap wasn’t content. It was a design system that could surface it.
+          Angi already had everything it needed — real homeowner stories, expert pro answers, genuine project photos. What was missing was a design system that could surface it.
         </Insight>
       </StorySection>
 
       <StorySection id="the-work" label="The work" heading="Ask a Pro Q&A">
         <Body>
-          The centerpiece of the UGC initiative. Homeowners could submit questions, pros could answer them, and the resulting Q&A content was surfaced directly on relevant service and cost guide pages. The component was designed to feel conversational and trustworthy — not a forum, but a curated expert resource. It was also built to be indexable, making every answer a potential SEO entry point.
+          The centerpiece of the UGC initiative. Homeowners could submit questions, pros could answer them, and the resulting Q&A content was surfaced directly on relevant service and cost guide pages. The component was designed to feel conversational and trustworthy, like a curated expert resource. It was also built to be indexable, making every answer a potential SEO entry point.
         </Body>
 
         <Grid min={280}>
@@ -65,7 +65,7 @@ export default function AngiUgc() {
       <StorySection id="reflection" label="Reflection" heading="Looking back">
         <Reflection
           differently="I’d push earlier for a unified content strategy across all three components — Ask a Pro, Project Stories, and Pro Galleries were designed in parallel but weren’t always treated as a cohesive system. Establishing shared patterns and a content hierarchy from the start would have made the suite feel more intentional and reduced redundancy in the design and engineering work."
-          protect="The decision to treat UGC as a design problem, not just a content problem. The components only worked because they were designed to make raw user content feel trustworthy, scannable, and useful — not just technically present on the page. That framing kept the work grounded in user experience even when the primary driver was SEO performance."
+          protect="The decision to treat UGC as a design problem. The components only worked because they were designed to make raw user content feel trustworthy, scannable, and useful. That framing kept the work grounded in user experience even when the primary driver was SEO performance."
         />
       </StorySection>
     </>

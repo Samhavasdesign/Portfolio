@@ -69,7 +69,7 @@ export default function Sesame() {
         </Body>
 
         <Insight note="This single finding shaped every design decision that followed.">
-          Children ages 2–4 cannot read category labels. Any navigation system that relied on text was silently failing our youngest users.
+          Children ages 3–4 couldn’t read category labels. Any navigation that relied on text would fail our youngest users.
         </Insight>
       </StorySection>
 
@@ -200,11 +200,11 @@ export default function Sesame() {
       <StorySection
         id="process"
         label="Process"
-        heading="The hardest part wasn’t the design. It was advocating for the user."
+        heading="The hardest part was advocating for the user."
       >
         <Grid min={300}>
           <Note label="The stakeholder challenge">
-            The Sesame Street team signed off on every aspect of the app. They were used to designing for older audiences, and some of their assumptions about 2–6 year olds didn’t hold up in testing. Branding consistently took priority over usability, which created recurring tension.
+            The Sesame Street team signed off on every aspect of the app, and protecting a brand families have trusted for decades mattered as much as usability. When the two pulled in different directions, I used what we saw in testing with children to make the case for the simpler option.
           </Note>
           <Note label="The mid-project pivot">
             Midway through, Sesame moved from random assortments to themed content units per location. That invalidated the submenus we’d already designed. Engineering hadn’t started on them yet, so we were able to pivot, but on a much tighter timeline.

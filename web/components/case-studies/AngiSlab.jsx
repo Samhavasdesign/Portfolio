@@ -13,7 +13,7 @@ export default function AngiSlab() {
           <Note label="The context">
             {[
               "The existing system had fractured across brands, teams, and tooling. Pages were rebuilt from scratch repeatedly, components lacked consistency, and even small growth experiments required engineering support.",
-              "Two distinct brand expressions — Angi (consumer-facing and pro-facing) and HomeAdvisor — needed to run on the same underlying component architecture, each with its own visual language but sharing the same structural foundation. Instapro was later brought onto the system after their acquisition by Angi.",
+              "Two distinct brand expressions — Angi (consumer-facing and pro-facing) and HomeAdvisor — needed to run on the same underlying component architecture, each with its own visual language but sharing the same structural foundation. Instapro, Angi’s brand in Italy, was later brought onto the system.",
             ]}
           </Note>
           <Note label="My role">
@@ -65,7 +65,7 @@ export default function AngiSlab() {
         </Grid>
 
         <Insight>
-          The real problem wasn’t UI inconsistency — it was operational inconsistency. Designers, engineers, and marketers were all solving the same problems differently, with no shared language between them. Every new page effectively started from zero.
+          The inconsistent UI was a symptom of inconsistent operations. Designers, engineers, and marketers were all solving the same problems differently, with no shared language between them. Every new page effectively started from zero.
         </Insight>
       </StorySection>
 
@@ -75,7 +75,7 @@ export default function AngiSlab() {
         heading="Designing the system beneath the UI"
       >
         <Body>
-          The goal was a single token layer that both brands — Angi and HomeAdvisor — could run on. Each brand had its own visual language, but semantic tokens meant brand-specific values lived in one place rather than being hardcoded into every component. Swap the token set, the brand changes. The components stay the same. When Instapro was later acquired, this architecture made it straightforward to extend the system to support a third brand without rebuilding from scratch.
+          The goal was a single token layer that both brands — Angi and HomeAdvisor — could run on. Each brand had its own visual language, but semantic tokens meant brand-specific values lived in one place rather than being hardcoded into every component. Swap the token set, the brand changes. The components stay the same. When Instapro joined later, this architecture made it straightforward to support a third brand without rebuilding from scratch.
         </Body>
 
         <Grid>
@@ -102,7 +102,7 @@ export default function AngiSlab() {
 
       <StorySection id="specs" label="The work · Specs" heading="Speccing for scale">
         <Body>
-          At this scale, ambiguity became operational debt. A spacing inconsistency in one component could silently propagate across hundreds of pages. Beyond the token layer, every component shipped with detailed spec documentation — spacing, typography, color, and interactive states called out explicitly. With multiple brands building on the same system, handoff precision wasn’t optional.
+          At this scale, ambiguity became operational debt. A spacing inconsistency in one component could silently propagate across hundreds of pages. Beyond the token layer, every component shipped with detailed spec documentation — spacing, typography, color, and interactive states called out explicitly. With multiple brands building on the same system, every handoff had to be precise.
         </Body>
 
         <Grid>
@@ -130,7 +130,7 @@ export default function AngiSlab() {
       <StorySection id="cms" label="The work · CMS" heading="Designing for operational scale">
         <Stack>
           <Body>
-            The goal wasn’t just consistency — it was operational autonomy. Every component was built into the CMS with configurable props — content, layout, visibility, and brand expression all controllable by marketers directly. No design review. No engineering ticket. A marketer could turn a section on, swap the headline, change the layout variant, and publish — without touching code or filing a request.
+            The goal was operational autonomy. Every component was built into the CMS with configurable props — content, layout, visibility, and brand expression all controllable by marketers directly. No design review. No engineering ticket. A marketer could turn a section on, swap the headline, change the layout variant, and publish — without touching code or filing a request.
           </Body>
           <Body>
             That was the goal from the start: make the system so well-specced and constrained that the right decision was always the easiest one to make.
@@ -163,7 +163,7 @@ export default function AngiSlab() {
       >
         <Stack>
           <Body>
-            The migration launched across Angi’s highest-traffic SEO landing pages and fundamentally changed how quickly teams could ship, test, and iterate.
+            Those gains came from key SEO landing pages, some of Angi’s highest-traffic, after they moved to the new system. The migration also changed how quickly teams could ship, test, and iterate.
           </Body>
           <Body>
             The 20% saved on handoff time was reinvested into faster experimentation cycles and higher shipping velocity across growth teams.

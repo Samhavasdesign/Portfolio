@@ -196,7 +196,7 @@ export default function AngiSem() {
         </Grid>
 
         <Insight label="What we learned">
-          None of the isolated tests significantly improved key metrics. The surface-level variables weren’t the problem. Something structural needed to change.
+          None of the isolated tests significantly improved key metrics. We had been testing surface-level variables, and something structural needed to change.
         </Insight>
       </StorySection>
 
@@ -298,7 +298,7 @@ export default function AngiSem() {
         </Note>
 
         <Insight>
-          The users who engaged most deeply with our content were the least likely to convert that session. That wasn’t a design failure — it was a targeting problem we hadn’t named yet.
+          The users who engaged most deeply with our content were the least likely to convert that session. We had bet that they would come back and convert within 42 days. They didn’t: 42-day conversion fell 34.5%. The content was working, but for people who were still deciding whether to hire at all.
         </Insight>
       </StorySection>
 
@@ -308,7 +308,7 @@ export default function AngiSem() {
         heading="Not a clean win — something more valuable."
       >
         <Body>
-          Two years of testing showed that the page serves two types of users with fundamentally different needs, and that engagement and immediate conversion pull against each other. The findings led us away from the original SEM page entirely: the new experience launched as a standalone product for high-consideration categories like roofing, HVAC, and major renovations, where users need more information before committing to a pro.
+          Two years of testing showed that the page serves two types of users with fundamentally different needs, and that one page couldn’t raise engagement and conversion together. The findings led us away from the original SEM page entirely: the new experience launched as a standalone product for high-consideration categories like roofing, HVAC, and major renovations, where users need more information before committing to a pro.
         </Body>
       </StorySection>
 

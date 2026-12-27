@@ -50,7 +50,7 @@ export default function Homer() {
       <StorySection
         id="research"
         label="Research"
-        heading="The hardest design constraint wasn’t the content library. It was the user."
+        heading="The hardest design constraint was a user who couldn’t read yet."
       >
         <Stack>
           <h3 className="t-card">Before the redesign</h3>
@@ -234,7 +234,7 @@ export default function Homer() {
       >
         <Stack>
           <Body>
-            HOMER Learn & Grow replaced both apps and was covered by Business Wire at launch. The redesigned navigation and core flows drove a 25% increase in child engagement across the 2–6 age range, validated through playtesting.
+            HOMER Learn & Grow replaced both apps and was announced on Business Wire in October 2020. The redesigned navigation and core flows drove a 25% increase in child engagement across the 2–6 age range, refined through rounds of playtesting.
           </Body>
           <Body>
             It kept existing users’ reading pathways, expanded the curriculum to five subject areas, and earned KidSAFE certification.
