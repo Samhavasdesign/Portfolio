@@ -96,7 +96,7 @@ export const caseStudies: CaseStudy[] = [
     metric: '26.9%',
     metricLabel: 'bounce rate reduction',
     summary: 'Two years of experiments that turned a landing page problem into a new product direction.',
-    thumbnail: '/images/work/angisem-card.jpg',
+    thumbnail: '/images/work/angisem-card-yard.jpg',
     intro: 'Two years of research and experimentation uncovered a mismatch between Angi’s paid search experience and what homeowners actually needed, informing a new product direction.',
     readTime: '5 min read',
     protected: false,
