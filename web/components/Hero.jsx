@@ -18,7 +18,7 @@ export default function Hero() {
       <OrderInComplexity className="home-hero-sphere" />
       <div className="home-hero-inner">
         <div className="home-hero-copy">
-          <p className="t-label home-hero-label">Product designer / design engineer</p>
+          <p className="t-label home-hero-label">Senior product designer / <span className="whitespace-nowrap">design engineer</span></p>
           <h1 className="t-display">Making complex things feel simple.</h1>
           <p className="t-body home-hero-intro">
             I design and build consumer apps, marketplaces, and enterprise software, from early

@@ -236,6 +236,7 @@ h3 {
   .home-hero { padding-block: clamp(80px, 10vw, 96px); }
   .home-hero-inner { flex-direction: row; align-items: center; gap: 88px; }
   .home-hero-copy { flex: 1 1 340px; }
+  .home-hero-intro { max-width: 39ch; text-wrap: balance; } /* close to the width of the headline */
   .btn.home-hero-cta { display: none; }
   .home-hero-visual { position: static; flex: 1.1 1 340px; height: auto; aspect-ratio: 16 / 10; }
   .sphere-frame {
