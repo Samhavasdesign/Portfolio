@@ -239,26 +239,28 @@ export default function Sesame() {
         label="See it in action"
         heading="Play a game, or download it yourself."
       >
-        <a href="https://www.beginlearning.com/sesame-digital/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Game%20Free!" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1} className={styles.playLink}>
-          <Picture
-            src="/images/work/sesame-begin-click-to-play-preview.png"
-            alt=""
-            width={1024}
-            height={761}
+        <div className={styles.group}>
+          <a href="https://www.beginlearning.com/sesame-digital/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Game%20Free!" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1} className={styles.playLink}>
+            <Picture
+              src="/images/work/sesame-begin-click-to-play-preview.png"
+              alt=""
+              width={1024}
+              height={761}
+            />
+          </a>
+
+          <LinkButtons
+            links={[
+              ["Play a game", "https://www.beginlearning.com/sesame-digital/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Game%20Free!"],
+              ["App Store", "https://apps.apple.com/us/app/learn-with-sesame-street/id1556706683"],
+              ["Google Play", "https://play.google.com/store/apps/details?id=com.homer.sesame&hl=en_US"],
+            ]}
           />
-        </a>
 
-        <LinkButtons
-          links={[
-            ["Play a game", "https://www.beginlearning.com/sesame-digital/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Game%20Free!"],
-            ["App Store", "https://apps.apple.com/us/app/learn-with-sesame-street/id1556706683"],
-            ["Google Play", "https://play.google.com/store/apps/details?id=com.homer.sesame&hl=en_US"],
-          ]}
-        />
-
-        <p className="t-small">
-          Note: the product has continued to evolve since its 2022 launch — this case study reflects the work completed during my tenure.
-        </p>
+          <p className="t-small">
+            Note: the product has continued to evolve since its 2022 launch — this case study reflects the work completed during my tenure.
+          </p>
+        </div>
       </StorySection>
     </>
   );

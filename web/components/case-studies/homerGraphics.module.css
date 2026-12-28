@@ -53,15 +53,6 @@
 @media (min-width: 768px) { .shift { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }
 
 /* ── Layouts ── */
-/* More air than the other case studies: this page has the most diagrams and pictures */
-.roomy > section[id] { gap: 44px; padding-block: 72px; }
-/* The section heading stays closer to the text it introduces */
-.roomy > section > div:first-child { margin-bottom: -16px; }
-@media (min-width: 768px) {
-  .roomy > section[id] { gap: 64px; padding-block: 104px; }
-  .roomy > section > div:first-child { margin-bottom: -32px; }
-}
-.demo { display: flex; flex-direction: column; gap: 28px; }
 .halves { display: grid; gap: 28px; align-items: center; }
 .halves > * { min-width: 0; }
 /* Widths chosen so the tall screen and the two short ones end level */

@@ -48,31 +48,33 @@ export default function HomerWebsite() {
           Before touching a single page, we established the foundation — color scheme, grid system, spacing rules, typography, and a responsive breakpoint structure covering mobile, tablet, and desktop. I stress-tested the new brand colors and styles against UI components, then created a new button system with clear guidelines for usage and implementation. The component system was built for flexibility and reusability, with clear states, responsive behavior, and accessibility baked in from the start — so design and engineering could move in parallel without constant back-and-forth.
         </Body>
 
-        <Image src="/images/work/homerwebsite-brand-colors.png" alt="HOMER brand color palette: navy, coral, yellow, and teal" width={279} height={54} className={styles.palette} />
+        <div className={styles.group}>
+          <Image src="/images/work/homerwebsite-brand-colors.png" alt="HOMER brand color palette: navy, coral, yellow, and teal" width={279} height={54} className={styles.palette} />
 
-        <Grid>
-          <ZoomFigure
-            src="/images/work/homer-design-system-mocks.png"
-            alt="Color scales, spacing tokens and the responsive grid"
-            width={1115}
-            height={2104}
-            ratio="4 / 3"
-            position="top"
-            caption="Color, spacing and grid"
-          />
-          <ZoomFigure
-            src="/images/work/buttons-links.png"
-            alt="Buttons and links, with states"
-            width={1092}
-            height={740}
-            ratio="4 / 3"
-            caption="Buttons and links"
-          />
-        </Grid>
+          <Grid>
+            <ZoomFigure
+              src="/images/work/homer-design-system-mocks.png"
+              alt="Color scales, spacing tokens and the responsive grid"
+              width={1115}
+              height={2104}
+              ratio="4 / 3"
+              position="top"
+              caption="Color, spacing and grid"
+            />
+            <ZoomFigure
+              src="/images/work/buttons-links.png"
+              alt="Buttons and links, with states"
+              width={1092}
+              height={740}
+              ratio="4 / 3"
+              caption="Buttons and links"
+            />
+          </Grid>
 
-        <p className="t-small">
-          Foundation documentation for color scales, spacing tokens, and breakpoint grid behavior across mobile, tablet, and desktop.
-        </p>
+          <p className="t-small">
+            Foundation documentation for color scales, spacing tokens, and breakpoint grid behavior across mobile, tablet, and desktop.
+          </p>
+        </div>
       </StorySection>
 
       <StorySection id="key-pages" label="The work · Key pages" heading="Homepage.">

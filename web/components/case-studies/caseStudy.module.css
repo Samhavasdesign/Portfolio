@@ -29,9 +29,11 @@
 /* ── Story and section menu ── */
 .columns { padding: 0 var(--grid-margin); }
 .story { min-width: 0; counter-reset: section; }
-.section { display: flex; flex-direction: column; gap: 32px; padding: 64px 0; border-top: 1px solid var(--c-border); scroll-margin-top: 126px; outline: none; }
+.section { display: flex; flex-direction: column; gap: 44px; padding: 72px 0; border-top: 1px solid var(--c-border); scroll-margin-top: 126px; outline: none; }
 /* Numbered here so every case study matches: "01 / Overview" */
 .section { counter-increment: section; }
+/* The heading stays closer to the text it introduces than the gap between blocks */
+.sectionHead { margin-bottom: -16px; }
 .sectionLabel { margin-bottom: 14px; }
 .sectionLabel::before { content: counter(section, decimal-leading-zero) " / "; }
 /* Small enough that most headings fit on one line beside the section menu */
@@ -52,6 +54,8 @@
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min)), 1fr)); gap: 20px; }
 .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .stack > .slot { margin-top: auto; }
+/* Pictures, buttons and notes that belong together */
+.group { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .note { display: flex; flex-direction: column; gap: 12px; }
 .card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 24px; background: var(--c-bg-raised); border: 1px solid var(--c-border-mid); }
 .insight { padding: clamp(24px, 3vw, 40px); background: var(--c-bg); border: 1px solid var(--c-border-bright); }
@@ -128,6 +132,8 @@
 .nextCard .nextResult { margin-top: 0; }
 
 @media (min-width: 768px) {
+  .section { gap: 64px; padding-block: 104px; }
+  .sectionHead { margin-bottom: -32px; }
   .nextCard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -148,7 +154,8 @@
 }
 
 /* ── Story beside a picture ── */
-.splitStory { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.splitStory { display: flex; flex-direction: column; gap: 44px; min-width: 0; }
+@media (min-width: 768px) { .splitStory { gap: 64px; } }
 @media (min-width: 1280px) {
   .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
 }
@@ -157,8 +164,6 @@
 .compact .heroGrid { margin-top: 4px; }
 .compact .facts { gap: 16px 32px; margin-top: 24px; padding-top: 20px; }
 .compact .heroImage { aspect-ratio: 4 / 3; }
-.compact .section { padding: 52px 0; }
-.compact .section, .compact .splitStory { gap: 28px; }
 .compact .body, .compact .note { max-width: 700px; }
 .compact .figure figcaption { font-size: 15px; }
 @media (min-width: 1000px) {

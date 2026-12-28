@@ -29,7 +29,7 @@ const WEBSITE_PAGES = [
 
 export default function Homer() {
   return (
-    <div className={styles.roomy}>
+    <>
       <StorySection id="challenge" label="The challenge" heading="From a reading app to a comprehensive learning platform.">
         <Stack>
           <Body>
@@ -304,7 +304,7 @@ export default function Homer() {
       </StorySection>
 
       <StorySection id="see-it-in-action" label="See it in action" heading="Explore HOMER Learn & Grow.">
-        <div className={styles.demo}>
+        <div className={shared.group}>
           <a href="https://www.beginlearning.com/homer/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Lesson%20Free!" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1} className={shared.playLink}>
             <Picture
               src="/images/work/homer-begin-click-to-play-preview.jpg"
@@ -327,6 +327,6 @@ export default function Homer() {
           </p>
         </div>
       </StorySection>
-    </div>
+    </>
   );
 }

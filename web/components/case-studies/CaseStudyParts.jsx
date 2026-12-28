@@ -10,7 +10,7 @@ import styles from "./caseStudy.module.css";
 export function StorySection({ id, label, heading, lede, aside, children }) {
   const story = (
     <>
-      <div>
+      <div className={styles.sectionHead}>
         <p className={`t-label ${styles.sectionLabel}`}>{label}</p>
         <h2 className={lede ? styles.lede : `t-section ${styles.heading}`}>{lede ?? heading}</h2>
       </div>
