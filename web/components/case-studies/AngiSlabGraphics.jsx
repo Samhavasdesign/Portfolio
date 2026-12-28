@@ -1,35 +1,30 @@
 import Image from "next/image";
 import ZoomFigure from "./ZoomFigure";
 import hero from "./angiSlabGraphics.module.css";
-import styles from "./homerGraphics.module.css"; // the before-and-after diagram, as on the HOMER page
+import { Icon, Side, Steps } from "./Diagram";
+import diagram from "./diagram.module.css";
 
-const BEFORE = ["New page variation", "Design support", "Engineering ticket", "Published"];
+const VARIATION = { name: "New page variation", icon: <Icon><path d="M4.5 4.5h15v15h-15ZM4.5 9.5h15M10 9.5v10" /></Icon> };
+const PUBLISHED = { name: "Published", icon: <Icon><circle cx="12" cy="12" r="7.75" /><path d="M4.25 12h15.5M12 4.25c4.25 4.75 4.25 10.75 0 15.5M12 4.25c-4.25 4.75-4.25 10.75 0 15.5" /></Icon> };
+const BEFORE = [
+  VARIATION,
+  { name: "Design support", icon: <Icon><path d="m4.5 19.5 1-4.25L16 4.75 19.25 8 8.75 18.5ZM13.75 7 17 10.25" /></Icon> },
+  { name: "Engineering ticket", icon: <Icon><path d="m8 7.5-4.5 4.5L8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5l-3 14" /></Icon> },
+  PUBLISHED,
+];
+const AFTER = [
+  VARIATION,
+  { name: "Configured in the CMS by marketers", added: true, icon: <Icon><path d="M4 8h8.5M17.5 8H20M4 16h2.5M11.5 16H20" /><circle cx="15" cy="8" r="2.5" /><circle cx="9" cy="16" r="2.5" /></Icon> },
+  PUBLISHED,
+];
 
 /** How a page change reached the site before and after the component system moved into the CMS. */
 export function WorkflowShift() {
   return (
-    <figure className={styles.shift}>
+    <figure className={diagram.rows}>
       <figcaption className="sr-only">Before, a new page variation needed design and engineering support. After, marketers configure it in the CMS and publish.</figcaption>
-      <div className={styles.side}>
-        <div className={styles.sideTitle}>
-          <p className="t-label">Before</p>
-          <h3 className="t-card">Design and engineering requests</h3>
-        </div>
-        <ol className={styles.flow}>
-          {BEFORE.map((step) => <li key={step}><span className={styles.node}>{step}</span></li>)}
-        </ol>
-      </div>
-      <div className={styles.side}>
-        <div className={styles.sideTitle}>
-          <p className="t-label">After</p>
-          <h3 className="t-card">Self-service publishing</h3>
-        </div>
-        <ol className={styles.flow}>
-          <li><span className={styles.node}>New page variation</span></li>
-          <li><span className={`${styles.node} ${styles.menu}`}>Configured in the CMS by marketers</span></li>
-          <li><span className={styles.node}>Published</span></li>
-        </ol>
-      </div>
+      <Side label="Before" title="Design and engineering requests"><Steps steps={BEFORE} columns={4} /></Side>
+      <Side label="After" title="Self-service publishing"><Steps steps={AFTER} columns={4} /></Side>
     </figure>
   );
 }

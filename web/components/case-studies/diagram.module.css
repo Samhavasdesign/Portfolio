@@ -1,0 +1,39 @@
+/* One look for every diagram: icon tiles, arrows, and text beside or under them */
+.tile { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #1d1922; color: var(--c-purple); }
+.tile svg { width: 24px; height: 24px; }
+.added { background: var(--c-purple); color: var(--c-bg); }
+.stepText { display: flex; flex-direction: column; gap: 4px; }
+.name { font-size: 17px; line-height: 1.4; color: var(--c-text); }
+
+/* ── Steps: down on a phone, across from tablets up ── */
+.steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.steps > li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding-bottom: 44px; }
+.steps > li:last-child { padding-bottom: 0; }
+.next { position: absolute; left: 0; bottom: 10px; display: flex; justify-content: center; width: 48px; rotate: 90deg; color: var(--c-text-2); }
+/* A name with no line under it sits level with its tile */
+.nameOnly { min-height: 48px; justify-content: center; }
+
+@media (min-width: 768px) {
+  .across { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 24px; }
+  .across > li { display: block; padding: 0; }
+  .across > .wide { grid-column: span 2; }
+  /* A line from this tile to the next, ending in an arrow */
+  .across .next { left: 60px; right: -12px; bottom: auto; top: 0; align-items: center; justify-content: flex-end; width: auto; height: 48px; rotate: none; }
+  .across .next::before { content: ""; flex: 1; height: 1px; margin-right: -13px; background: currentColor; }
+  .across .stepText { margin-top: 20px; }
+  .across .nameOnly { min-height: 0; margin-top: 16px; }
+}
+
+/* ── Steps that always run down. Spare height is shared out, so two lists side by side end level ── */
+.down { flex: 1; display: flex; flex-direction: column; }
+.down > li { align-content: start; }
+.down > li:not(:last-child) { flex: 1 0 auto; }
+.down > li:not(:last-child)::before { content: ""; position: absolute; left: 24px; top: 58px; bottom: 12px; width: 1px; background: var(--c-text-2); }
+/* Centers the arrowhead on the line */
+.down .next { translate: 0.5px; }
+
+/* ── Before and after: beside each other, or one above the other ── */
+.sides, .rows { display: grid; gap: 48px; min-width: 0; margin: 0; }
+.side { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.sideTitle { display: flex; flex-direction: column; gap: 6px; }
+@media (min-width: 768px) { .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }

@@ -1,6 +1,5 @@
 .graphic { display: flex; flex-direction: column; gap: 28px; min-width: 0; margin: 0; padding: clamp(24px, 3vw, 40px); background: var(--c-bg-raised); border: 1px solid var(--c-border-mid); }
 .graphic figcaption { padding-top: 16px; border-top: 1px solid var(--c-border-bright); font-size: 14px; line-height: 1.55; color: var(--c-text-2); }
-.name { font-size: 17px; line-height: 1.4; color: var(--c-text); }
 
 /* ── Shared value: one source branching to three sides ── */
 .shared { min-width: 0; max-width: 700px; margin: 0; }
@@ -32,24 +31,8 @@
 .big { width: fit-content; margin: 12px 0 4px; font-size: clamp(72px, 8vw, 112px); line-height: 1; }
 .findings { display: flex; flex-direction: column; justify-content: center; gap: 24px; }
 
-/* ── Content loop ── */
-.steps { display: grid; margin: 0; padding: 0; list-style: none; }
-.steps li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding-bottom: 44px; }
-.steps li:last-child { padding-bottom: 0; }
-.tile { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #1d1922; color: var(--c-purple); }
-.tile svg { width: 24px; height: 24px; }
-.next { position: absolute; left: 0; bottom: 10px; display: flex; justify-content: center; width: 48px; rotate: 90deg; color: var(--c-text-2); }
-.stepText { display: flex; flex-direction: column; gap: 4px; }
-
 @media (min-width: 768px) {
   .devices { grid-template-columns: 1.6fr 0.4737fr; }
   .devices > :last-child { width: auto; }
   .impact { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .steps li { display: block; padding: 0; }
-  /* A line from this tile to the next, ending in an arrow */
-  .next { left: 60px; right: -12px; bottom: auto; top: 0; align-items: center; justify-content: flex-end; width: auto; height: 48px; rotate: none; }
-  .next::before { content: ""; flex: 1; height: 1px; margin-right: -13px; background: currentColor; }
-  .stepText { margin-top: 20px; }
-  .branches .stepText { margin-top: 0; }
 }
