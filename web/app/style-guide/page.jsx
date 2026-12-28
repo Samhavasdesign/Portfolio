@@ -34,7 +34,7 @@ const TYPE = [
 const RULES = [
   "Lime means you can click it. Links in the top nav stay gray.",
   "Purple means information, never a link.",
-  "The data gradient is for result numbers and chart bars, nothing else.",
+  "The data gradient is for result numbers, chart bars and stat label diamonds, nothing else.",
   "Text sits on plain black. Glows go behind cards; the hero is the exception.",
   "Open a section with one heading and one short line.",
   "Two columns are equal width and share the same edges.",
@@ -101,7 +101,7 @@ export default function StyleGuide() {
           <li>
             <div className={styles.swatch} style={{ background: "var(--data-gradient)" }} />
             <h3 className="t-card">Data gradient</h3>
-            <p className="t-small">Result numbers and chart bars</p>
+            <p className="t-small">Result numbers, chart bars and stat label diamonds</p>
             <p className="t-small">--data-gradient</p>
           </li>
         </ul>
@@ -126,7 +126,7 @@ export default function StyleGuide() {
           <Example name="Text link" note="Lime with an arrow. Says where it goes. (.text-link)">
             <a href="#components" className="text-link">View prototype<Arrow /></a>
           </Example>
-          <Example name="Stat label" note="A fact, never a link. Plain text with a purple diamond and a white number: no background, no hover. (.stat-label)">
+          <Example name="Stat label" note="A fact, never a link. Plain text with a gradient diamond and a white number: no background, no hover. (.stat-label)">
             <span className="stat-label"><span><strong>7+</strong> years in product design</span></span>
           </Example>
           <Example name="Info card" note="Serif title with a purple icon. No lime, because it isn’t clickable. The glow goes behind the group. (.info-card in .glow-group)">

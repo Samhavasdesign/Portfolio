@@ -484,7 +484,7 @@ a:hover .text-link { color: var(--c-lime-hover); }
   stroke-linejoin: round;
 }
 
-/* A fact, never a link: plain text with a purple diamond, so it can’t be mistaken for a button */
+/* A fact, never a link: plain text with a gradient diamond, so it can’t be mistaken for a button */
 .stat-label {
   display: inline-flex;
   align-items: center;
@@ -500,7 +500,7 @@ a:hover .text-link { color: var(--c-lime-hover); }
   flex: none;
   width: 6px;
   height: 6px;
-  background: var(--c-purple);
+  background: var(--data-gradient);
   transform: rotate(45deg);
 }
 
