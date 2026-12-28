@@ -89,7 +89,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ['Web', 'CRO', 'A/B Testing', 'UXR', 'Growth'],
     metric: '26.9%',
     metricLabel: 'bounce rate reduction',
-    summary: 'Optimized paid acquisition through two years of design experiments.',
+    summary: 'Two years of experiments that turned a landing page problem into a new product direction.',
     thumbnail: '/images/work/angisem-card.jpg',
     intro: 'Two years of research and experimentation uncovered a mismatch between Angi’s paid search experience and what homeowners actually needed, informing a new product direction.',
     readTime: '5 min read',
