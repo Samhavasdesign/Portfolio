@@ -77,6 +77,77 @@ export function Scope() {
   );
 }
 
+const EVOLUTION = [
+  {
+    before: "Categorizing during capture",
+    after: "Capture first, organize later",
+    why: "Reduce the cognitive effort required to save a thought.",
+    images: [
+      ["/images/lab/purrsist-capture-august.png", "The first capture screen: “Call the dentist” is typed, and an error asks for a tap on Must-Do, Should-Do or Quick Win before it can be added"],
+      ["/images/lab/purrsist-capture-now.png", "Capture today: “Call the dentist” in one text field, with an Add button"],
+    ],
+  },
+  {
+    before: "Broader productivity and wellness platform",
+    after: "Focused daily planning MVP",
+    why: "Validate the core experience before expanding into fitness, mood, and analytics.",
+  },
+  {
+    before: "Traditional streaks",
+    after: "Accumulating rewards",
+    why: "Encourage people to return without making missed days feel like failure.",
+  },
+];
+
+/** What changed during development. Each row reads across on wide screens and down on a phone. */
+export function Evolution() {
+  return (
+    <figure className={lab.evolution}>
+      <ol>
+        {EVOLUTION.map(({ before, after, why, images }) => (
+          <li key={after}>
+            {[["Started as", before], ["Became", after], ["Why", why]].map(([label, text], i) => (
+              <div key={label}>
+                <p className="t-label">{label}</p>
+                <p className={i === 2 ? "t-small" : undefined}>{text}</p>
+                {images?.[i] && <Image src={images[i][0]} alt={images[i][1]} width={1760} height={1160} sizes="(max-width: 767px) 100vw, 380px" />}
+              </div>
+            ))}
+          </li>
+        ))}
+      </ol>
+      <figcaption>The first capture screen is rendered from the original August 2026 code.</figcaption>
+    </figure>
+  );
+}
+
+const READERS = [
+  { label: "Conventional logic", note: ["Renew my passport by ", "January\u00a015"], text: "Recognizes straightforward dates.", date: "Fri, Jan 15" },
+  { label: "AI interpretation", note: ["Renew my passport ", "before the end of January"], text: "Interprets more ambiguous language.", date: "Sun, Jan 31" },
+];
+
+/** Two ways of reading a date, meeting in the same result. */
+export function AiApproach() {
+  return (
+    <figure className={lab.readers}>
+      <ul>
+        {READERS.map(({ label, note, text, date }) => (
+          <li key={label}>
+            <h4 className="t-label">{label}</h4>
+            <p className={lab.readerNote}>“{note[0]}<mark>{note[1]}</mark>”</p>
+            <p className="t-small">{text}</p>
+            <p className={lab.readerDate}>{date}</p>
+          </li>
+        ))}
+      </ul>
+      <figcaption>
+        <span className="t-label">Shared outcome</span>
+        <span>The thought is saved and organized under Upcoming.</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 const Routes = () => (
   <span className={lab.routes}>
     <span>With a date<b>Upcoming</b></span>
@@ -98,7 +169,7 @@ const Priorities = () => (
 
 const JOURNEY = [
   { name: "Capture", text: "Get a thought out of your head without having to categorize it.", icon: <Icon><path d="m5 19 1-4L16.25 4.75l3 3L9 18ZM14 7l3 3" /></Icon> },
-  { name: "Organize", text: "AI recognizes dates and routes items to the appropriate place.", added: true, more: <Routes />, icon: <Icon><path d="M12 4c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8Z" /></Icon> },
+  { name: "Organize", text: "Purrsist recognizes dates and routes items to the appropriate place.", added: true, more: <Routes />, icon: <Icon><path d="M12 4c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8Z" /></Icon> },
   { name: "Prioritize", text: "Decide what matters today using the flexible 1–2–3 task structure.", more: <Priorities />, icon: <Icon><path d="M4.5 4.5h15v15h-15ZM8.5 12.25l2.5 2.5 4.75-5.5" /></Icon> },
 ];
 
@@ -125,6 +196,7 @@ const CONSIDERATIONS = [
     text: "Avoid losing captured information when AI processing fails.",
     detail: "If AI can’t return a date, the thought still saves to the Backlog.",
     icon: <Icon><path d="M12 3.5 5 6v5.5c0 4.25 2.9 7.5 7 9 4.1-1.5 7-4.75 7-9V6ZM8.75 12l2.25 2.25 4.25-4.5" /></Icon>,
+    image: ["/images/lab/purrsist-detail-fallback.png", "The Backlog in the app: “Renew my passport before the end of January” saved under Tasks, without a date"],
   },
 ];
 
@@ -134,7 +206,7 @@ export function Considerations() {
       {CONSIDERATIONS.map(({ name, text, detail, icon, image }) => (
         <li key={name}>
           <div className={lab.proof}>
-            {image ? <Image src={image[0]} alt={image[1]} width={1760} height={1160} sizes="(max-width: 767px) 100vw, 480px" /> : icon}
+            <Image src={image[0]} alt={image[1]} width={1760} height={1160} sizes="(max-width: 767px) 100vw, 480px" />
           </div>
           <div className={lab.considerationText}>
             <h4>{icon}{name}</h4>
@@ -201,9 +273,7 @@ export const Process = () => <Steps steps={PROCESS} columns={5} />;
 
 const DECISIONS = [
   ["An installable web app", "One build works in any browser, on any device. On a home screen, the day’s plan stays as close as a paper list."],
-  ["A design system in code", "One set of tokens and components supports both the product and its documentation."],
   ["A managed backend", "Supabase handles accounts and storage, and limits each person to their own data."],
-  ["AI only where it’s needed", "The app reads common dates itself, and asks AI about wording like “before the end of January.”"],
 ];
 
 export function Decisions() {

@@ -1,7 +1,8 @@
 import { Body, Grid, Insight, LinkButtons, Stack, StorySection } from "./CaseStudyParts";
 import {
-  CatCollection, Considerations, Decisions, ExistingHabits, Journey, NextSteps, Process, ProgressComparison, Requirements, Scope,
+  AiApproach, CatCollection, Considerations, Decisions, Evolution, ExistingHabits, Journey, NextSteps, Process, ProgressComparison, Requirements, Scope,
 } from "./PurrsistGraphics";
+import PurrsistDesignSystem from "./PurrsistDesignSystem";
 import VideoFigure from "./VideoFigure";
 import ZoomFigure from "./ZoomFigure";
 import styles from "./caseStudy.module.css";
@@ -36,9 +37,14 @@ export default function Purrsist() {
       </StorySection>
 
       <StorySection id="strategy" label="Product strategy" heading="Less managing, more doing.">
-        <Body>
-          I wanted Purrsist to feel as easy as texting yourself, with just enough structure to make everyday life more manageable.
-        </Body>
+        <Stack>
+          <Body>
+            Most productivity tools ask you to maintain a system. I wanted to build something that reduces the amount of organizing you’re responsible for in the first place.
+          </Body>
+          <Body>
+            Purrsist should feel as easy as texting yourself, with just enough structure to make everyday life more manageable.
+          </Body>
+        </Stack>
 
         <div className={styles.group}>
           <h3 className="t-card">Core product requirements</h3>
@@ -47,12 +53,12 @@ export default function Purrsist() {
         </div>
 
         <div className={styles.group}>
-          <Stack>
-            <h3 className="t-card">What made the first version</h3>
-            <Body>
-              I set fitness tracking, mood tracking, and advanced analytics aside until the core experience could be validated.
-            </Body>
-          </Stack>
+          <h3 className="t-card">How the product evolved</h3>
+          <Evolution />
+        </div>
+
+        <div className={styles.group}>
+          <h3 className="t-card">What made the first version</h3>
           <Scope />
         </div>
       </StorySection>
@@ -104,6 +110,16 @@ export default function Purrsist() {
         </div>
 
         <div className={styles.group}>
+          <Stack>
+            <h3 className="t-card">Not everything needs AI</h3>
+            <Body>
+              I wanted AI to reduce friction without introducing unnecessary complexity. Predictable tasks are handled by conventional logic, while AI interprets more ambiguous inputs. The experience remains simple, even when the underlying technology isn’t.
+            </Body>
+          </Stack>
+          <AiApproach />
+        </div>
+
+        <div className={styles.group}>
           <h3 className="t-card">Three considerations shaped the interaction</h3>
           <Considerations />
         </div>
@@ -144,11 +160,12 @@ export default function Purrsist() {
 
         <div className={styles.group}>
           <Stack>
-            <h3 className="t-card">A design system built into the code</h3>
+            <h3 className="t-card">A design system that lives in the product</h3>
             <Body>
-              These are the components running in the product, not a static library. Storybook renders each one with the app’s own design tokens.
+              Rather than maintaining a separate static design library, I built reusable components around a shared set of design tokens. The same components power the live application and its Storybook, keeping design documentation and implementation aligned as the product evolves.
             </Body>
           </Stack>
+          <PurrsistDesignSystem />
           <Grid>
             <ZoomFigure
               src="/images/lab/purrsist-design-system.png"
