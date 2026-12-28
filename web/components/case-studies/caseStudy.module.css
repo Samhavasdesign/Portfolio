@@ -146,3 +146,22 @@
   .heroInner { padding-bottom: 40px; }
   .results { padding-block: 24px 40px; }
 }
+
+/* ── Story beside a picture ── */
+.splitStory { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+@media (min-width: 1280px) {
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
+}
+
+/* ── Compact page (`compact` in lib/work.ts) ── */
+.compact .heroGrid { margin-top: 4px; }
+.compact .facts { gap: 16px 32px; margin-top: 24px; padding-top: 20px; }
+.compact .heroImage { aspect-ratio: 4 / 3; }
+.compact .section { padding: 52px 0; }
+.compact .section, .compact .splitStory { gap: 28px; }
+.compact .body, .compact .note { max-width: 700px; }
+.compact .figure figcaption { font-size: 15px; }
+@media (min-width: 1000px) {
+  .compact .heroInner { padding-bottom: 32px; }
+  .compact .results { padding-block: 24px 32px; }
+}

@@ -581,6 +581,24 @@ a:hover .text-link { color: var(--c-lime-hover); }
 .project-card-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--c-border); }
 .project-card-image img { object-fit: cover; opacity: 0.8; transition: opacity var(--duration-base); }
 .project-card:hover .project-card-image img { opacity: 1; }
+/* A faint sheen crosses the picture once on hover or keyboard focus, like light on glass.
+   On leave it fades where it is, then resets unseen, so it never runs backwards */
+@media (prefers-reduced-motion: no-preference) {
+  .project-card-image:not(.project-card-image--empty)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, rgba(208, 149, 219, 0) 24%, rgba(200, 149, 224, 0.05) 32%, rgba(186, 148, 228, 0.16) 41%, rgba(244, 240, 255, 0.3) 50%, rgba(148, 170, 236, 0.16) 59%, rgba(120, 178, 218, 0.05) 68%, rgba(108, 183, 210, 0) 76%);
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: opacity var(--duration-base), transform 0s var(--duration-base);
+  }
+  .project-card:focus-visible .project-card-image::after { opacity: 1; transform: translateX(100%); transition: transform 1.2s cubic-bezier(0.3, 0.4, 0.5, 1); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-card-image::after { opacity: 1; transform: translateX(100%); transition: transform 1.2s cubic-bezier(0.3, 0.4, 0.5, 1); }
+}
 .project-card-body { display: flex; flex-direction: column; flex-grow: 1; align-items: flex-start; padding: 20px 24px 24px; }
 .t-label.project-card-label { margin: 6px 0 12px; letter-spacing: clamp(0px, 0.4vw - 2px, 0.4px); }
 .project-card-summary { margin-bottom: 24px; }

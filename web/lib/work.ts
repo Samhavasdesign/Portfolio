@@ -26,6 +26,8 @@ export type CaseStudy = {
   metaItems?: { label: string; value: string }[];
   externalUrl?: string;
   hidden?: boolean;
+  /** Case study page: a shorter hero, tighter sections, narrower paragraphs, and results that don't count up. */
+  compact?: boolean;
   /** Homepage card: the project's name, where `company` alone isn't one. */
   cardTitle?: string;
   /** Homepage card: client logo, sized by width. */
@@ -165,6 +167,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'angiugc',
     cardTitle: 'UGC & Organic Growth',
+    compact: true,
     logo: { src: '/clientlogos/angi.svg', alt: 'Angi', width: 36 },
     company: 'Angi',
     role: 'Senior Product Designer',

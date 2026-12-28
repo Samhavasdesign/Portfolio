@@ -4,16 +4,23 @@ import styles from "./caseStudy.module.css";
 
 /**
  * `heading` is a short headline; `lede` is a full-sentence opener, set smaller. Both end with a period.
+ * `aside` sits beside the heading and story on wide screens, below them on narrow ones.
  * The number before `label` ("01 / ") is added by the stylesheet.
  */
-export function StorySection({ id, label, heading, lede, children }) {
-  return (
-    <section id={id} tabIndex={-1} className={styles.section}>
+export function StorySection({ id, label, heading, lede, aside, children }) {
+  const story = (
+    <>
       <div>
         <p className={`t-label ${styles.sectionLabel}`}>{label}</p>
         <h2 className={lede ? styles.lede : `t-section ${styles.heading}`}>{lede ?? heading}</h2>
       </div>
       {children}
+    </>
+  );
+  return (
+    <section id={id} tabIndex={-1} className={aside ? `${styles.section} ${styles.split}` : styles.section}>
+      {aside ? <div className={styles.splitStory}>{story}</div> : story}
+      {aside}
     </section>
   );
 }

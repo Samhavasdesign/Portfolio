@@ -59,7 +59,7 @@ const keepRanges = (text) => text.replace(/(\d)–(\d)/g, "$1\u2060–\u2060$2")
 
 export default function CaseStudyLayout({ study, children }) {
   return (
-    <div className={styles.page}>
+    <div className={study.compact ? `${styles.page} ${styles.compact}` : styles.page}>
       <Nav />
 
       <header className={styles.hero}>
@@ -112,7 +112,7 @@ export default function CaseStudyLayout({ study, children }) {
         <div className={styles.resultCards}>
           {study.results.map(({ value, label }) => (
             <div key={label} className={styles.result}>
-              <p className="t-result data-gradient-text"><ResultValue value={value} /></p>
+              <p className="t-result data-gradient-text"><ResultValue value={value} still={study.compact} /></p>
               <p className="t-small">{label}</p>
             </div>
           ))}

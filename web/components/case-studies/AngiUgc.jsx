@@ -1,15 +1,24 @@
-import { Body, Grid, Note, PictureSlot, Stack, StorySection } from "./CaseStudyParts";
+import { Body, Grid, Note, Stack, StorySection } from "./CaseStudyParts";
 import { ContentLoop, SharedValue } from "./UgcGraphics";
-import styles from "./caseStudy.module.css";
+import styles from "./ugcGraphics.module.css";
 
-function Approach({ name, need }) {
+/**
+ * Holds a picture's place, in its final shape, until the screenshot is ready.
+ * Strategy cards get detail crops; the feature sections get full interfaces. Never the same picture twice.
+ */
+function Shot({ name = "Screenshot", ratio, className = "" }) {
   return (
-    <div className={styles.card}>
-      <h3 className="t-card">{name}</h3>
-      <p className="t-small">{need}</p>
+    <div className={`${styles.shot} ${className}`} style={{ "--ratio": ratio }}>
+      <p className="t-small">{name} coming soon</p>
     </div>
   );
 }
+
+const APPROACHES = [
+  ["Ask a Pro", "Help me understand."],
+  ["Project Stories", "Help me know what to expect."],
+  ["Pro Galleries", "Help me visualize the possibilities."],
+];
 
 export default function AngiUgc() {
   return (
@@ -26,9 +35,13 @@ export default function AngiUgc() {
             The opportunity was to leverage something Angi already had: a marketplace full of experienced professionals, real homeowner stories, reviews, and project photography.
           </Body>
         </Stack>
+
+        <Note label="My role">
+          As the design lead on the Growth team, I led the homeowner experience across the initiative, working closely with product, engineering, SEO specialists, and the professional experience team.
+        </Note>
       </StorySection>
 
-      <StorySection id="opportunity" label="The opportunity" heading="Trust was already one of our biggest assets.">
+      <StorySection id="opportunity" label="The opportunity" heading="Trust was already one of our biggest assets." aside={<SharedValue />}>
         <Stack>
           <Body>
             One thing we consistently saw at Angi was the importance of reviews and professional credibility in helping homeowners decide who to hire. Home improvement projects can be expensive and unfamiliar, and people want reassurance from others who’ve been through the same experience.
@@ -40,18 +53,6 @@ export default function AngiUgc() {
             Our hypothesis was that bringing more authentic, firsthand content into our informational pages could give homeowners a better reason to engage while supporting our organic search objectives.
           </Body>
         </Stack>
-
-        <SharedValue />
-
-        <Grid min={210}>
-          <Note label="Homeowners">More credible information and greater confidence in their decisions.</Note>
-          <Note label="Professionals">More opportunities to showcase their expertise and build credibility.</Note>
-          <Note label="Angi">More valuable content, stronger engagement, and opportunities for organic discovery.</Note>
-        </Grid>
-
-        <Note label="My role" card>
-          As the design lead on the Growth team, I led the homeowner experience across the initiative, working closely with product, engineering, SEO specialists, and the professional experience team.
-        </Note>
       </StorySection>
 
       <StorySection id="strategy" label="The strategy" heading="Three ways to bring authenticity into the homeowner journey.">
@@ -63,9 +64,13 @@ export default function AngiUgc() {
         </Stack>
 
         <Grid min={210}>
-          <Approach name="Ask a Pro" need="Help me understand." />
-          <Approach name="Project Stories" need="Help me know what to expect." />
-          <Approach name="Pro Galleries" need="Help me visualize the possibilities." />
+          {APPROACHES.map(([name, need]) => (
+            <div key={name} className={styles.preview}>
+              <Shot ratio="4 / 3" />
+              <h3 className="t-card">{name}</h3>
+              <p className="t-small">{need}</p>
+            </div>
+          ))}
         </Grid>
       </StorySection>
 
@@ -79,10 +84,10 @@ export default function AngiUgc() {
           </Body>
         </Stack>
 
-        <Grid min={280}>
-          <PictureSlot name="Ask a Pro, desktop" ratio="4 / 3" />
-          <PictureSlot name="Ask a Pro, mobile" ratio="4 / 3" />
-        </Grid>
+        <div className={styles.devices}>
+          <Shot name="Ask a Pro on desktop" ratio="16 / 10" />
+          <Shot name="Ask a Pro on mobile" ratio="9 / 19" />
+        </div>
 
         <Stack>
           <h3 className="t-card">Creating an ongoing content loop</h3>
@@ -101,7 +106,12 @@ export default function AngiUgc() {
         </Body>
       </StorySection>
 
-      <StorySection id="project-stories" label="Project Stories" heading="Showing the experience behind the review.">
+      <StorySection
+        id="project-stories"
+        label="Project Stories"
+        heading="Showing the experience behind the review."
+        aside={<Shot name="Project Stories" ratio="1 / 1" className={styles.beside} />}
+      >
         <Stack>
           <Body>
             A star rating tells you whether someone was happy with a contractor, but it doesn’t necessarily tell you what the project was like.
@@ -113,14 +123,16 @@ export default function AngiUgc() {
             By presenting this content as a story, we wanted to help homeowners better understand what to expect from their own projects.
           </Body>
         </Stack>
-        <PictureSlot name="Project Stories" />
       </StorySection>
 
       <StorySection id="pro-galleries" label="Pro Galleries" heading="Helping homeowners visualize what’s possible.">
+        <Body>
+          Angi had a wealth of real project photography that could provide value beyond individual professional profiles.
+        </Body>
+
+        <Shot name="Pro Galleries" ratio="16 / 9" />
+
         <Stack>
-          <Body>
-            Angi had a wealth of real project photography that could provide value beyond individual professional profiles.
-          </Body>
           <Body>
             Pro Galleries brought that photography into relevant content pages, giving homeowners a way to explore completed projects, find inspiration, and see examples of professional craftsmanship.
           </Body>
@@ -128,24 +140,34 @@ export default function AngiUgc() {
             It also gave professionals another opportunity to showcase their work earlier in the homeowner journey.
           </Body>
         </Stack>
-        <Grid min={280}>
-          <PictureSlot name="Pro Galleries, desktop" ratio="4 / 3" />
-          <PictureSlot name="Pro Galleries, mobile" ratio="4 / 3" />
-        </Grid>
       </StorySection>
 
       <StorySection id="impact" label="Experimentation & impact" heading="Testing the hypothesis.">
-        <Stack>
-          <Body>
-            We introduced different user-generated content components across existing content pages to understand whether homeowners would engage with them and whether they could support our broader SEO objectives.
-          </Body>
-          <Body>
-            Early experiments showed an engagement lift, giving us an encouraging signal that authentic marketplace content could add value to the homeowner experience.
-          </Body>
-          <Body>
-            For me, the interesting part of this initiative was finding ways to align organic acquisition goals with something that genuinely made the product more useful.
-          </Body>
-        </Stack>
+        <Body>
+          We introduced different user-generated content components across existing content pages to understand whether homeowners would engage with them and whether they could support our broader SEO objectives.
+        </Body>
+
+        <div className="glow-group">
+          <div className={styles.impact}>
+            <div>
+              <p className="t-label">Ask a Pro Q&A</p>
+              <p className={`t-result data-gradient-text ${styles.big}`}>63%</p>
+              <p className="t-subhead">increase in engagement</p>
+            </div>
+            <div className={styles.findings}>
+              <Note label="Search">
+                Ask a Pro also improved SEO stability compared with the control.
+              </Note>
+              <Note label="Across the UGC initiative">
+                Bounce rates came down across article and cost guide pages.
+              </Note>
+            </div>
+          </div>
+        </div>
+
+        <Body>
+          These were encouraging signals that authentic, firsthand content could give homeowners a better reason to engage while supporting organic acquisition.
+        </Body>
       </StorySection>
 
       <StorySection id="reflection" label="Reflection" heading="Good SEO should also mean a better user experience.">
