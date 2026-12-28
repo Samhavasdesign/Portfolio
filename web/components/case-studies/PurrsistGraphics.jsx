@@ -3,26 +3,40 @@ import { Icon, Side, Steps } from "./Diagram";
 import diagram from "./diagram.module.css";
 import lab from "./labProject.module.css";
 
-/** `x` is where the drawing starts in its 24-unit box, so its left edge lines up with the text below. */
-const HabitIcon = ({ x, children }) => (
-  <svg viewBox={`${x - 0.75} 3 18 18`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    {children}
-  </svg>
-);
+/** Stand-in for text that isn't mine: the reply a thought gets buried in. */
+const Filler = ({ widths }) => widths.map((width, i) => <i key={i} style={{ width: `${width}%` }} />);
 
-const HABITS = [
-  ["Notes", "A growing list of unrelated tasks, errands, and ideas.", <HabitIcon key="i" x={6}><path d="M6 3.75h9l3.25 3.25v13.25H6ZM9 10h6M9 13.25h6M9 16.5h3.5" /></HabitIcon>],
-  ["AI conversations", "Useful ideas that were difficult to find again.", <HabitIcon key="i" x={4}><path d="M4 5h16v11.5h-8.5L7 20v-3.5H4ZM8.5 9.25h7M8.5 12.25h4.5" /></HabitIcon>],
-  ["Texting myself", "Easy to capture, but rarely organized.", <HabitIcon key="i" x={7}><path d="M7 3.75h10v16.5H7ZM10.5 17.5h3" /></HabitIcon>],
+const PLACES = [
+  ["Notes", "A growing list of unrelated tasks, errands, and ideas.", (
+    <ul key="notes" className={lab.noteList}>
+      {["Call the dentist", "Paint colors for the hallway", "Order printer paper", "App idea: plan by energy", "Renew my passport", "Birthday gift for Dad", "Return library books"].map((t) => <li key={t}>{t}</li>)}
+    </ul>
+  )],
+  ["AI conversations", "Useful ideas that were difficult to find again.", (
+    <div key="chat" className={lab.chat}>
+      <p>How should I open the workshop?</p>
+      <div><Filler widths={[94, 100, 72]} /><mark>Start with a story, not the agenda.</mark><Filler widths={[98, 88, 60]} /></div>
+      <p>Can you shorten this email?</p>
+      <div><Filler widths={[90, 66]} /></div>
+    </div>
+  )],
+  ["Texting myself", "Easy to capture, but rarely organized.", (
+    <div key="texts" className={lab.texts}>
+      <small>Tuesday</small><p>water the plants</p><p>that podcast Priya mentioned</p>
+      <small>Friday</small><p>outline workshop deck!!</p><p>dentist??</p>
+    </div>
+  )],
 ];
 
+/** Three overlapping places, each running on past its own edge. The contents are examples. */
 export function ExistingHabits() {
   return (
-    <dl className={lab.habits}>
-      {HABITS.map(([name, text, icon]) => (
+    <dl className={lab.places}>
+      {PLACES.map(([name, text, content]) => (
         <div key={name}>
-          <dt>{icon}{name}</dt>
-          <dd className="t-small">{text}</dd>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
+          <dd aria-hidden="true">{content}</dd>
         </div>
       ))}
     </dl>
@@ -64,7 +78,7 @@ export function Scope() {
       ].map(([title, mark, items]) => (
         <div key={title}>
           <h4 className="t-label">{title}</h4>
-          <ul className={mark === CHECK ? lab.done : undefined}>
+          <ul className={mark === CHECK ? lab.done : lab.later}>
             {items.map((item) => (
               <li key={item}>
                 <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={mark} /></svg>
@@ -303,12 +317,12 @@ export function NextSteps() {
       </div>
       <div>
         <h3 className="t-card">What I want to find out</h3>
-        <ul>
+        <ol className={lab.numbered}>
           <li>Does low-friction capture encourage people to use the product consistently?</li>
           <li>Does the daily task structure make prioritization easier?</li>
           <li>Does automatic organization help people return to important information?</li>
           <li>Does positive reinforcement encourage people to return without adding pressure?</li>
-        </ul>
+        </ol>
       </div>
     </div>
   );
