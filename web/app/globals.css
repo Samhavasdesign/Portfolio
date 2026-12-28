@@ -40,7 +40,7 @@
   --glow-blue:   86, 104, 200;
 
   /* Result numbers and chart bars, nothing else */
-  --data-gradient: linear-gradient(90deg, #da98d5, #d095db, #ba94e4, #9496f0, #6cb7d2);
+  --data-gradient: linear-gradient(90deg, #c7a9e6, #dac8ee 55%, #efe9f6);
 
   /* ── Hero GitHub panel grays (consolidated near-duplicates) ──────── */
   --c-code-dim:    #7a7a7a;  /* was #7a7a7a / #7c7c7c / #828282 / #8a8a8a */
@@ -619,7 +619,7 @@ a:hover .text-link { color: var(--c-lime-hover); }
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(110deg, rgba(208, 149, 219, 0) 24%, rgba(200, 149, 224, 0.05) 32%, rgba(186, 148, 228, 0.16) 41%, rgba(244, 240, 255, 0.3) 50%, rgba(148, 170, 236, 0.16) 59%, rgba(120, 178, 218, 0.05) 68%, rgba(108, 183, 210, 0) 76%);
+    background: linear-gradient(110deg, rgba(208, 149, 219, 0) 24%, rgba(200, 149, 224, 0.05) 32%, rgba(186, 148, 228, 0.16) 41%, rgba(244, 240, 255, 0.3) 50%, rgba(186, 148, 228, 0.16) 59%, rgba(200, 149, 224, 0.05) 68%, rgba(208, 149, 219, 0) 76%);
     opacity: 0;
     transform: translateX(-100%);
     transition: opacity var(--duration-base), transform 0s var(--duration-base);
@@ -685,7 +685,7 @@ a:hover .text-link { color: var(--c-lime-hover); }
 .project-card-result .t-small { margin-top: 4px; line-height: 1.4; }
 .project-card-result > .arrow { position: absolute; right: 0; bottom: 0; width: 21px; height: 21px; margin: 0; color: var(--c-lime); stroke-width: 1.6; }
 /* Gradient text can't color an icon, so this takes the gradient's middle color */
-.t-result .arrow { width: 0.72em; height: 0.72em; margin: 0 0.02em; vertical-align: -0.06em; color: #ba94e4; }
+.t-result .arrow { width: 0.72em; height: 0.72em; margin: 0 0.02em; vertical-align: -0.06em; color: #dac8ee; }
 
 .project-card--featured { flex-direction: row; flex-wrap: wrap; margin-bottom: clamp(24px, 2.8vw, 40px); }
 .project-card--featured > .project-card-image { flex: 1.35 1 300px; min-width: 0; }
