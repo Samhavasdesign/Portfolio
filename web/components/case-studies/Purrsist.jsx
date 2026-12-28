@@ -27,7 +27,7 @@ export default function Purrsist() {
         </Stack>
 
         <div className={styles.group}>
-          <h3 className="t-card">Where my thoughts ended up</h3>
+          <h3 className="t-label">Where my thoughts ended up</h3>
           <ExistingHabits />
         </div>
 

@@ -4,42 +4,38 @@ import diagram from "./diagram.module.css";
 import lab from "./labProject.module.css";
 
 /** Stand-in for text that isn't mine: the reply a thought gets buried in. */
-const Filler = ({ widths }) => widths.map((width, i) => <i key={i} style={{ width: `${width}%` }} />);
 
 const PLACES = [
-  ["Notes", "A growing list of unrelated tasks, errands, and ideas.", (
-    <ul key="notes" className={lab.noteList}>
-      {["Call the dentist", "Paint colors for the hallway", "Order printer paper", "App idea: plan by energy", "Renew my passport", "Birthday gift for Dad", "Return library books"].map((t) => <li key={t}>{t}</li>)}
-    </ul>
-  )],
-  ["AI conversations", "Useful ideas that were difficult to find again.", (
-    <div key="chat" className={lab.chat}>
-      <p>How should I open the workshop?</p>
-      <div><Filler widths={[94, 100, 72]} /><mark>Start with a story, not the agenda.</mark><Filler widths={[98, 88, 60]} /></div>
-      <p>Can you shorten this email?</p>
-      <div><Filler widths={[90, 66]} /></div>
-    </div>
-  )],
-  ["Texting myself", "Easy to capture, but rarely organized.", (
-    <div key="texts" className={lab.texts}>
-      <small>Tuesday</small><p>water the plants</p><p>that podcast Priya mentioned</p>
-      <small>Friday</small><p>outline workshop deck!!</p><p>dentist??</p>
-    </div>
-  )],
+  ["Notes", "A growing list of unrelated tasks, errands, and ideas."],
+  ["AI conversations", "Useful ideas that were difficult to find again."],
+  ["Texting myself", "Easy to capture, but rarely organized."],
 ];
 
-/** Three overlapping places, each running on past its own edge. The contents are examples. */
+/** A small aside: a wordless sketch of a list, a chat and a run of texts, beside a line on each. */
 export function ExistingHabits() {
   return (
-    <dl className={lab.places}>
-      {PLACES.map(([name, text, content]) => (
-        <div key={name}>
-          <dt>{name}</dt>
-          <dd>{text}</dd>
-          <dd aria-hidden="true">{content}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className={lab.places}>
+      <svg viewBox="0 0 220 136" aria-hidden="true">
+        <g transform="translate(.5 16.5)">
+          <path className={lab.sheet} d="M0 0h84v104H0z" />
+          <path className={lab.mine} d="M12 18h44M12 34h36M12 50h48M12 66h30M12 82h42" />
+        </g>
+        <g transform="translate(135.5 30.5)">
+          <path className={lab.sheet} d="M0 0h84v104H0z" />
+          <path className={lab.mine} d="M44 20h28M32 38h40M50 56h22M38 74h34" />
+        </g>
+        <g transform="translate(66.5 .5)">
+          <path className={lab.sheet} d="M0 0h88v108H0z" />
+          <path className={lab.mine} d="M42 18h34M50 70h26" />
+          <path d="M12 34h56M12 44h64M12 54h40M12 86h60M12 96h44" />
+        </g>
+      </svg>
+      <dl>
+        {PLACES.map(([name, text]) => (
+          <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -137,7 +133,7 @@ const READERS = [
   { label: "AI interpretation", note: ["Renew my passport ", "before the end of January"], text: "Interprets more ambiguous language.", date: "Sun, Jan 31" },
 ];
 
-/** Two ways of reading a date, meeting in the same result. */
+/** Two examples, each read across: what was typed, then the date it becomes. Both end in the same place. */
 export function AiApproach() {
   return (
     <figure className={lab.readers}>
@@ -145,16 +141,12 @@ export function AiApproach() {
         {READERS.map(({ label, note, text, date }) => (
           <li key={label}>
             <h4 className="t-label">{label}</h4>
-            <p className={lab.readerNote}>“{note[0]}<mark>{note[1]}</mark>”</p>
+            <p className={lab.reading}><span>“{note[0]}<mark>{note[1]}</mark>”</span><span className="sr-only"> becomes </span><b><Arrow />{date}</b></p>
             <p className="t-small">{text}</p>
-            <p className={lab.readerDate}>{date}</p>
           </li>
         ))}
       </ul>
-      <figcaption>
-        <span className="t-label">Shared outcome</span>
-        <span>The thought is saved and organized under Upcoming.</span>
-      </figcaption>
+      <figcaption><b>Either way,</b> the thought is saved and organized under Upcoming.</figcaption>
     </figure>
   );
 }
