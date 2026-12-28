@@ -78,7 +78,7 @@ export default function CaseStudyLayout({ study, children }) {
           <div className={styles.heroGrid}>
             <div>
               <h1 className={styles.title}>{keepRanges(study.headline)}</h1>
-              <p className={`t-subhead ${styles.summary}`}>{study.summary}</p>
+              <p className={`t-subhead ${styles.summary}`}>{study.intro ?? study.summary}</p>
               <dl className={`${styles.facts} ${study.metaItems.length > 4 ? styles.factsWide : ""}`}>
                 {study.metaItems.map(({ label, value }) => (
                   <div key={label}>
@@ -96,7 +96,7 @@ export default function CaseStudyLayout({ study, children }) {
                   fill
                   sizes="(max-width: 999px) 100vw, 50vw"
                   priority
-                  style={{ objectPosition: study.heroPosition }}
+                  style={{ objectPosition: study.heroPosition, objectFit: study.heroFit }}
                 />
               </div>
               {study.heroInProgress && (
@@ -107,13 +107,16 @@ export default function CaseStudyLayout({ study, children }) {
         </div>
       </header>
 
-      <section aria-label="Results" className={styles.results}>
-        {study.results.map(({ value, label }) => (
-          <div key={label} className={styles.result}>
-            <p className="t-result data-gradient-text"><ResultValue value={value} /></p>
-            <p className="t-small">{label}</p>
-          </div>
-        ))}
+      <section aria-label={study.resultsLabel ?? "Results"} className={styles.results}>
+        {study.resultsLabel && <h2 className="t-label">{study.resultsLabel}</h2>}
+        <div className={styles.resultCards}>
+          {study.results.map(({ value, label }) => (
+            <div key={label} className={styles.result}>
+              <p className="t-result data-gradient-text"><ResultValue value={value} /></p>
+              <p className="t-small">{label}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <div className={styles.columns}>

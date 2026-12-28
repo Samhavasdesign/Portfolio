@@ -59,13 +59,15 @@ export function Goals({ goals }) {
   );
 }
 
-export function Insight({ label = "Key insight", note, children }) {
+/** `details` is anything shown under the quote, inside the same box. */
+export function Insight({ label = "Key insight", note, details, children }) {
   return (
     <div className="glow-group">
       <div className={styles.insight}>
         <p className="t-label">{label}</p>
         <p className={styles.quote}>{children}</p>
         {note && <p className={`t-small ${styles.quoteNote}`}>{note}</p>}
+        {details}
       </div>
     </div>
   );

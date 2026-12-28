@@ -9,6 +9,10 @@ export type CaseStudy = {
   summary: string;
   thumbnail: string;
   readTime: string;
+  /** Opening line on the case study page, when it differs from the card's `summary` */
+  intro?: string;
+  /** Title above the row of results; none is shown if left out */
+  resultsLabel?: string;
   protected: boolean;
   sections: { id: string; label: string }[];
   // Optional hero overrides — fall back to summary / company+role+year if omitted
@@ -17,6 +21,8 @@ export type CaseStudy = {
   heroAlt?: string;
   /** Which part of the hero image to keep when it is cropped, like "30% center". */
   heroPosition?: string;
+  /** "contain" shows the whole hero image instead of cropping it. */
+  heroFit?: 'contain';
   heroEyebrow?: string;
   heroInProgress?: boolean;
   metaItems?: { label: string; value: string }[];
@@ -85,33 +91,34 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'bounce rate reduction',
     summary: 'Optimized paid acquisition through two years of design experiments.',
     thumbnail: '/images/work/angisem-card.jpg',
-    readTime: '4 min read',
+    intro: 'Two years of research and experimentation uncovered a mismatch between Angi’s paid search experience and what homeowners actually needed, informing a new product direction.',
+    readTime: '5 min read',
     protected: false,
     headline:
-      'A 77% bounce rate, a $2M/month problem, and everything we learned trying to fix it.',
-    heroImage: '/images/work/SEM-hero.png',
-    heroAlt: 'Angi SEM landing page mockup showing the search experience on mobile and desktop',
+      'When optimizing the funnel meant rethinking the product.',
+    heroImage: '/images/work/KELPpagefinal.png',
+    heroFit: 'contain',
+    heroAlt: 'Final Angi SEM landing page on desktop and mobile',
     heroEyebrow: 'Case study · Web · CRO',
     metaItems: [
       { label: 'Company', value: 'Angi' },
-      { label: 'Role', value: 'Design Lead' },
+      { label: 'Role', value: 'Senior Product Designer / Project Design Lead' },
       { label: 'Timeline', value: '2022–2023' },
-      { label: 'Platform', value: 'Web (Mobile First)' },
-      { label: 'Scope', value: 'SEM landing experience redesign + experimentation strategy' },
-      { label: 'Team', value: 'PM, UX Research, Content Strategy, Engineering' },
+      { label: 'Platform', value: 'Web, mobile-first' },
     ],
+    resultsLabel: 'At a glance',
     results: [
-      { value: '26.9%', label: 'reduction in bounce rate (reconceptualized experience)' },
-      { value: '62.6%', label: 'CTR on content modules' },
-      { value: '2.28 min', label: 'average time on page' },
-      { value: '5M+', label: 'paid search visitors per year' },
+      { value: '5M+', label: 'annual paid search visitors' },
+      { value: '2 years', label: 'of design and experimentation' },
+      { value: '50', label: 'participants in dedicated user research' },
     ],
     sections: [
       { id: 'overview', label: 'Overview' },
-      { id: 'phase-1', label: 'Phase 1' },
-      { id: 'phase-2', label: 'Phase 2' },
-      { id: 'phase-3', label: 'Phase 3' },
-      { id: 'outcome', label: 'Outcome' },
+      { id: 'assumptions', label: 'Assumptions' },
+      { id: 'deeper-problem', label: 'Deeper problem' },
+      { id: 'rethinking', label: 'Rethinking' },
+      { id: 'results', label: 'Results' },
+      { id: 'new-direction', label: 'New direction' },
       { id: 'reflection', label: 'Reflection' },
     ],
   },
