@@ -1,6 +1,6 @@
 import { Body, Grid, Insight, LinkButtons, Stack, StorySection } from "./CaseStudyParts";
 import {
-  AiApproach, CatCollection, Considerations, Decisions, Evolution, ExistingHabits, Journey, NextSteps, Process, ProgressComparison, Requirements, Scope,
+  AiApproach, CatCollection, Considerations, Decisions, Evolution, ExistingHabits, Journey, NextSteps, Process, ProgressComparison, Requirements,
 } from "./PurrsistGraphics";
 import PurrsistDesignSystem from "./PurrsistDesignSystem";
 import VideoFigure from "./VideoFigure";
@@ -57,10 +57,6 @@ export default function Purrsist() {
           <Evolution />
         </div>
 
-        <div className={styles.group}>
-          <h3 className="t-card">What made the first version</h3>
-          <Scope />
-        </div>
       </StorySection>
 
       <StorySection id="experience" label="The experience" heading="From scattered thoughts to a realistic daily plan.">

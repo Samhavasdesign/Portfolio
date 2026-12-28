@@ -69,15 +69,15 @@ export function Requirements() {
 const CHECK = "m3 8.5 3.25 3.25L13 5";
 const DASH = "M4 8h8";
 
-export function Scope() {
+function Scope() {
   return (
-    <div className={lab.columns}>
+    <div className={lab.scope}>
       {[
         ["In the first version", CHECK, ["Quick capture into a Backlog", "Date recognition for upcoming items", "A daily plan with three priority groups", "Habits, a daily reminder, and past days"]],
         ["Left for later", DASH, ["Fitness tracking", "Mood tracking", "Advanced analytics"]],
       ].map(([title, mark, items]) => (
         <div key={title}>
-          <h4 className="t-label">{title}</h4>
+          <h5 className="t-label">{title}</h5>
           <ul className={mark === CHECK ? lab.done : lab.later}>
             {items.map((item) => (
               <li key={item}>
@@ -92,44 +92,40 @@ export function Scope() {
   );
 }
 
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+);
+
+const CaptureScreens = () => (
+  <div className={lab.beforeAfter}>
+    <figure>
+      <p className="t-label">Before</p>
+      <Image src="/images/lab/purrsist-capture-august.png" alt="The first capture screen: “Call the dentist” is typed, and an error asks for a tap on Must-Do, Should-Do or Quick Win before it can be added" width={1760} height={1160} sizes="(max-width: 767px) 100vw, 440px" />
+      <figcaption>August 2026, rendered from the original code.</figcaption>
+    </figure>
+    <Arrow />
+    <figure>
+      <p className="t-label">After</p>
+      <Image src="/images/lab/purrsist-capture-now.png" alt="Capture today: “Call the dentist” in one text field, with an Add button" width={1760} height={1160} sizes="(max-width: 767px) 100vw, 440px" />
+    </figure>
+  </div>
+);
+
 const EVOLUTION = [
-  {
-    title: "Capture first, organize later",
-    text: "At first, you had to choose a priority before you could save anything. I removed that step to reduce the cognitive effort required to save a thought.",
-    images: [
-      ["Before", "August 2026, rendered from the original code.", "/images/lab/purrsist-capture-august.png", "The first capture screen: “Call the dentist” is typed, and an error asks for a tap on Must-Do, Should-Do or Quick Win before it can be added"],
-      ["After", "One field. Type it and add it.", "/images/lab/purrsist-capture-now.png", "Capture today: “Call the dentist” in one text field, with an Add button"],
-    ],
-  },
-  {
-    title: "Focused daily planning MVP",
-    text: "The idea began as a broader productivity and wellness platform. I narrowed it to validate the core experience before expanding into fitness, mood, and analytics.",
-  },
-  {
-    title: "Accumulating rewards",
-    text: "The early concept used traditional streaks. I replaced them to encourage people to return without making missed days feel like failure.",
-  },
+  ["Categorizing during capture", "Capture first, organize later", "At first, you had to choose a priority before you could save anything. I removed that step to reduce the cognitive effort required to save a thought.", <CaptureScreens key="screens" />],
+  ["Traditional streaks", "Accumulating rewards", "I replaced streaks to encourage people to return without making missed days feel like failure."],
+  ["Broader productivity and wellness platform", "Focused daily planning MVP", "I narrowed the idea to validate the core experience before expanding it.", <Scope key="scope" />],
 ];
 
-/** What changed during development: the decision, then what it replaced and why. */
+/** What changed during development. Every change reads the same way: before, after, why, then the evidence. */
 export function Evolution() {
   return (
     <ol className={lab.evolution}>
-      {EVOLUTION.map(({ title, text, images }) => (
-        <li key={title}>
-          <h4>{title}</h4>
-          <p>{text}</p>
-          {images && (
-            <div>
-              {images.map(([label, caption, src, alt]) => (
-                <figure key={label}>
-                  <p className="t-label">{label}</p>
-                  <Image src={src} alt={alt} width={1760} height={1160} sizes="(max-width: 767px) 100vw, 480px" />
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
+      {EVOLUTION.map(([before, after, why, evidence]) => (
+        <li key={after}>
+          <h4><span>{before}</span><span className="sr-only"> became </span><b><Arrow />{after}</b></h4>
+          <p>{why}</p>
+          {evidence}
         </li>
       ))}
     </ol>

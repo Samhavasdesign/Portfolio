@@ -15,26 +15,28 @@
 
 /* ── Where thoughts ended up: three overlapping places whose contents run on past the edge ── */
 .places { display: grid; margin: 0; }
-.places > div { position: relative; display: flex; flex-direction: column; width: 92%; height: 330px; padding: 20px 20px 0; border: 1px solid var(--c-border-bright); background: #121212; }
+.places > div { position: relative; display: flex; flex-direction: column; width: 92%; height: 296px; padding: 20px 20px 0; border: 1px solid var(--c-border-bright); background: #121212; }
 .places > div + div { margin-top: -20px; }
 .places > div:nth-child(2) { justify-self: end; background: #181719; }
-.places dt { font: 400 20px / 1.35 var(--font-serif); color: var(--c-text); }
-.places dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--c-text-2); }
-.places dd + dd { flex: 1; min-height: 0; margin-top: 18px; overflow: hidden; color: var(--c-text); mask-image: linear-gradient(#000 55%, transparent); }
+.places dt { font: 400 25px / 1.25 var(--font-serif); color: #fff; }
+.places dd { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--c-text-2); }
+.places dd + dd { flex: 1; min-height: 0; margin-top: 20px; overflow: hidden; font-size: 13px; color: var(--c-text-ui); mask-image: linear-gradient(#000 55%, transparent); }
 .places :is(ul, p) { margin: 0; padding: 0; list-style: none; }
-.noteList li { padding: 9px 0; border-top: 1px solid var(--c-border-mid); }
+/* Purple marks my own words in all three */
+.noteList { display: grid; gap: 6px; }
+.noteList li { padding: 6px 10px; background: #241e2a; color: #c9b8d9; }
 .chat { display: grid; gap: 14px; }
-.chat p, .texts p { justify-self: end; max-width: 92%; padding: 8px 12px; background: #2b2333; color: #dcc9ee; }
+.chat p, .texts p { justify-self: end; max-width: 92%; padding: 6px 10px; background: #241e2a; color: #c9b8d9; }
 .chat div { display: grid; gap: 9px; }
-.chat i { height: 7px; background: #302e32; }
+.chat i { height: 6px; background: #302e32; }
 .chat mark { justify-self: start; margin: 2px 0; background: none; color: var(--c-text); }
 .texts { display: grid; gap: 8px; }
-.texts small { justify-self: center; font-size: 13px; color: var(--c-text-2); }
+.texts small { justify-self: center; font-size: 12px; color: var(--c-text-2); }
 @media (min-width: 768px) {
   .places { grid-template-columns: repeat(24, minmax(0, 1fr)); }
-  .places > div { grid-row: 1; width: auto; height: 380px; }
+  .places > div { grid-row: 1; width: auto; height: 336px; }
   .places > div + div { margin-top: 0; }
-  .places > div:nth-child(1) { grid-column: 1 / 10; margin-top: 32px; }
+  .places > div:nth-child(1) { grid-column: 1 / 10; margin-top: 32px; padding-right: 48px; }
   .places > div:nth-child(2) { grid-column: 9 / 18; z-index: 1; justify-self: stretch; }
   .places > div:nth-child(3) { grid-column: 17 / 25; margin-top: 64px; padding-left: 40px; }
 }
@@ -52,18 +54,28 @@
 }
 
 /* ── What changed, and why ── */
-.evolution { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
-.evolution li { min-width: 0; }
-.evolution h4 { margin: 0; font: 400 22px / 1.35 var(--font-serif); color: var(--c-text); }
-.evolution li > p { max-width: 640px; margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--c-text-2); }
-.evolution li > div { display: grid; gap: 24px; margin-top: 24px; }
-.evolution figure { margin: 0; min-width: 0; }
-.evolution img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; margin-top: 10px; border: 1px solid var(--c-border-mid); }
-.evolution figcaption { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--c-text-2); }
+.evolution { margin: 0; padding: 0; list-style: none; }
+.evolution > li { padding: 40px 0; border-top: 1px solid var(--c-border-bright); }
+.evolution > li:last-child { padding-bottom: 0; }
+.evolution > li > h4 { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font: 400 22px / 1.35 var(--font-serif); color: var(--c-text-2); }
+.evolution > li > h4 b { display: flex; gap: 14px; font-weight: 400; color: var(--c-text); }
+.evolution > li > h4 svg { flex: none; width: 22px; height: 22px; margin-top: 4px; color: var(--c-purple); }
+.evolution > li > p { max-width: 640px; margin: 10px 0 0; text-wrap: pretty; font-size: 16px; line-height: 1.6; color: var(--c-text-2); }
+.beforeAfter { display: grid; justify-items: center; gap: 16px; margin-top: 28px; }
+.beforeAfter > svg { width: 28px; height: 28px; color: var(--c-purple); rotate: 90deg; }
+.beforeAfter figure { width: 100%; min-width: 0; margin: 0; }
+.beforeAfter img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; margin-top: 10px; border: 1px solid var(--c-border-mid); }
+.beforeAfter figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--c-text-2); }
+/* What the narrower version kept, and what it left out */
+.scope { display: grid; gap: 28px; margin-top: 28px; }
+.scope ul { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; color: var(--c-text-2); }
+.scope li { display: flex; gap: 12px; }
+.scope svg { flex: none; width: 18px; height: 18px; margin-top: 3px; }
+.scope .done { color: var(--c-text); }
 @media (min-width: 768px) {
-  .evolution { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }
-  .evolution li:first-child { grid-column: 1 / -1; }
-  .evolution li > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beforeAfter { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 20px; }
+  .beforeAfter > svg { align-self: center; rotate: none; }
+  .scope { grid-template-columns: repeat(2, auto); justify-content: start; gap: 0 72px; }
 }
 
 /* ── Two readers, one result: a line runs from each into the outcome ── */
@@ -87,10 +99,8 @@
 .columns { display: grid; gap: 40px 56px; }
 .columns :is(ul, ol) { margin: 14px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; color: var(--c-text-2); }
 .columns li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--c-border-mid); }
-.columns li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; }
 .done svg { color: var(--c-purple); }
 .later svg { color: var(--c-error); }
-.columns .done { color: var(--c-text); }
 .numbered { counter-reset: step; }
 .numbered li { counter-increment: step; }
 .numbered li::before { content: counter(step); flex: none; width: 16px; color: var(--c-purple); }
