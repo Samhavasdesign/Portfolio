@@ -13,7 +13,7 @@ const COLORS = [
   { name: "Line", token: "--c-border", hex: "#1a1a1a", use: "Borders and dividers" },
   { name: "Heading", token: "--c-text", hex: "#e8e4dc", use: "Headings" },
   { name: "Subhead", token: "--c-subhead", hex: "#c9c8c0", use: "One line under a heading" },
-  { name: "Quiet UI", token: "--c-text-ui", hex: "#b4b4ac", use: "Top nav links and pill text" },
+  { name: "Quiet UI", token: "--c-text-ui", hex: "#b4b4ac", use: "Top nav links and stat labels" },
   { name: "Body", token: "--c-text-2", hex: "#a3a39b", use: "Everything else" },
   { name: "Lime", token: "--c-lime", hex: "#d5e797", use: "Links and buttons only" },
   { name: "Purple", token: "--c-purple", hex: "#c7a0df", use: "Labels, icons and diamonds" },
@@ -126,8 +126,8 @@ export default function StyleGuide() {
           <Example name="Text link" note="Lime with an arrow. Says where it goes. (.text-link)">
             <a href="#components" className="text-link">View prototype<Arrow /></a>
           </Example>
-          <Example name="Stat pill" note="A fact, never a link. Purple diamond, white number. (.stat-pill)">
-            <span className="stat-pill"><span><strong>7+</strong> years in product design</span></span>
+          <Example name="Stat label" note="A fact, never a link. Plain text with a purple diamond and a white number: no background, no hover. (.stat-label)">
+            <span className="stat-label"><span><strong>7+</strong> years in product design</span></span>
           </Example>
           <Example name="Info card" note="Serif title with a purple icon. No lime, because it isn’t clickable. The glow goes behind the group. (.info-card in .glow-group)">
             <div className={`glow-group ${styles.fill}`}>

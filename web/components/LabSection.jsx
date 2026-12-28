@@ -21,7 +21,7 @@ export default function LabSection() {
             <Arrow />
           </a>
         </div>
-        <span className="stat-pill">
+        <span className="stat-label">
           <span>
             <strong>{visibleLabProjects.length}</strong> builds · 2026
           </span>

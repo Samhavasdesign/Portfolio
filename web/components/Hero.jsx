@@ -26,7 +26,7 @@ export default function Hero() {
           </p>
           <ul className="home-hero-stats">
             {STATS.map(({ value, label }) => (
-              <li key={label} className="stat-pill">
+              <li key={label} className="stat-label">
                 <span>
                   <strong>{value}</strong> {label}
                 </span>

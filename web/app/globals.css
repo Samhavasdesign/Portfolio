@@ -18,7 +18,7 @@
   --c-text-2:         #a3a39b;   /* body, 7.8:1 on --c-bg */
   --c-text-3:         #a3a39b;   /* same gray as body */
   --c-subhead:        #c9c8c0;   /* one line under a heading */
-  --c-text-ui:        #b4b4ac;   /* nav links, pill text */
+  --c-text-ui:        #b4b4ac;   /* nav links, stat labels */
 
   --c-error:          #df8f8f;
 
@@ -213,7 +213,7 @@ h3 {
 .home-hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px 24px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
@@ -484,21 +484,18 @@ a:hover .text-link { color: var(--c-lime-hover); }
   stroke-linejoin: round;
 }
 
-/* A fact, never a link */
-.stat-pill {
+/* A fact, never a link: plain text with a purple diamond, so it can’t be mistaken for a button */
+.stat-label {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 7px 18px 9px;
   font: 400 14px / 20px var(--font-sans);
   white-space: nowrap;
   color: var(--c-text-ui);
-  background: rgba(232, 228, 220, 0.1);
-  border-radius: var(--radius-full);
   cursor: default;
 }
 
-.stat-pill::before {
+.stat-label::before {
   content: "";
   flex: none;
   width: 6px;
@@ -507,7 +504,7 @@ a:hover .text-link { color: var(--c-lime-hover); }
   transform: rotate(45deg);
 }
 
-.stat-pill strong { font-weight: 500; color: var(--c-text); }
+.stat-label strong { font-weight: 500; color: var(--c-text); }
 
 .info-card {
   display: flex;

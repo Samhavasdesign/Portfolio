@@ -57,7 +57,7 @@ export default function CaseStudiesSection() {
           <h2 id="work-heading" className="t-section">Case studies</h2>
           <p className="t-subhead">Product design I’ve shipped for {clients}.</p>
         </div>
-        <span className="stat-pill">
+        <span className="stat-label">
           <span>
             <strong>{count}</strong> projects · 2020–2026
           </span>
