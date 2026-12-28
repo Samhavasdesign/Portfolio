@@ -5,14 +5,17 @@ import {
   LinkButtons,
   Note,
   Picture,
-  Reflection,
   Stack,
   StorySection,
 } from "./CaseStudyParts";
+import Image from "next/image";
+import { ArchitectureShift, Consolidation } from "./HomerGraphics";
 import PagePicker from "./PagePicker";
 import VideoFigure from "./VideoFigure";
 import ZoomFigure from "./ZoomFigure";
-import styles from "./caseStudy.module.css";
+import shared from "./caseStudy.module.css";
+import styles from "./homerGraphics.module.css";
+import callout from "./ugcGraphics.module.css"; // the large result, as on the UGC page
 
 const WEBSITE_PAGES = [
   { name: "Homepage", src: "/images/work/homerwebsiteimage1.webp", width: 1115, height: 4544 },
@@ -26,32 +29,24 @@ const WEBSITE_PAGES = [
 
 export default function Homer() {
   return (
-    <>
-      <StorySection
-        id="overview"
-        label="Overview"
-        lede="A comprehensive early learning platform for children ages 2–8, built to replace two separate apps with a single personalized experience. HOMER had the content. We had to make it navigable by a two-year-old."
-      >
-        <Grid min={300}>
-          <Note label="The context">
-            HOMER Reading was proven to increase early reading scores by 74% with just 15 minutes a day. The goal now was to merge it with HOMER Stories into one platform spanning reading, math, social-emotional learning, creativity, and thinking skills. That meant starting the architecture from scratch.
-          </Note>
-          <Note label="My role">
-            I was a product designer partnering with the design lead on a zero-to-one rebuild, across information architecture, interaction design, design system, and final UI for iOS and Android.
-          </Note>
-        </Grid>
+    <div className={styles.roomy}>
+      <StorySection id="challenge" label="The challenge" heading="From a reading app to a comprehensive learning platform.">
+        <Stack>
+          <Body>
+            HOMER had two established products, HOMER Reading and HOMER Stories, but the company was evolving toward a much broader early learning experience.
+          </Body>
+          <Body>
+            The goal was to bring both apps together into one platform spanning reading, math, social-emotional learning, creativity, and thinking skills.
+          </Body>
+          <Body>
+            The existing architecture had been built around a single learning pathway. As the curriculum expanded, we needed a structure that could accommodate more content, more subjects, and different stages of development without making the experience harder to navigate.
+          </Body>
+        </Stack>
 
-        <VideoFigure
-          src="/images/work/homer-landing-page-3x2.mp4"
-          label="HOMER landing page screen recording"
-        />
-      </StorySection>
+        <Note label="My role">
+          I partnered with the design lead, product, engineering, and curriculum experts on the rebuild. My work spanned information architecture, interaction design, design systems, and final UI across iOS and Android.
+        </Note>
 
-      <StorySection
-        id="research"
-        label="Research"
-        heading="The hardest design constraint was a user who couldn’t read yet."
-      >
         <Stack>
           <h3 className="t-card">Before the redesign</h3>
           <Grid min={220}>
@@ -82,13 +77,23 @@ export default function Homer() {
           </Grid>
         </Stack>
 
-        <Body>
-          I started with HOMER’s curriculum experts and research on child psychology and motor skills. Children ages 2–8 have little tolerance for frustration, limited literacy, and no patience for hierarchy.
-        </Body>
+        <Consolidation />
+      </StorySection>
 
-        <Insight>
-          A 2-year-old navigating alone means every extra tap is a potential exit point. Content should never be more than 3 taps away.
-        </Insight>
+      <StorySection id="constraints" label="The design constraints" heading="More content shouldn’t mean more complexity.">
+        <Stack>
+          <Body>
+            One of the biggest challenges was designing a platform that could grow alongside the curriculum while remaining intuitive enough for a two-year-old to use independently.
+          </Body>
+          <Body>
+            Working with HOMER’s curriculum experts, we explored how children’s literacy, motor skills, and cognitive development influenced the way they interacted with the product.
+          </Body>
+          <Body>
+            These considerations shaped how we approached navigation, content discovery, and the interaction framework.
+          </Body>
+        </Stack>
+
+        <Insight label="The guiding principle">Content should never be more than three taps away.</Insight>
 
         <ZoomFigure
           src="/images/homer/brainstormfigjam.jpg"
@@ -97,37 +102,72 @@ export default function Homer() {
           height={1024}
           caption="Research synthesis — constraints from child development and the legacy pathway model."
         />
-
-        <Body>
-          HOMER Reading’s single learning pathway worked well for one subject but couldn’t scale to several, so we needed a new architecture.
-        </Body>
       </StorySection>
 
-      <StorySection
-        id="solution"
-        label="Solution"
-        heading="A shallow architecture, a flexible grid, and a design system built to grow."
-      >
-        <Body>
-          The main menu became a flexible grid of content categories, so kids were never more than a few taps from anything. Button placement adapts to the child’s age, which makes the app feel personal without asking the child for anything.
-        </Body>
+      <StorySection id="architecture" label="Rethinking the architecture" heading="Giving children more freedom to explore.">
+        <Stack>
+          <Body>
+            HOMER Reading’s linear learning pathway worked well for a single subject, but it wasn’t flexible enough to support an entire learning platform.
+          </Body>
+          <Body>
+            We introduced a shallow information architecture and a flexible grid of content categories, allowing children to explore different subjects without navigating through layers of menus.
+          </Body>
+          <Body>
+            The experience also adapted to a child’s age, adjusting the placement of content while preserving a familiar interaction pattern.
+          </Body>
+          <Body>
+            Importantly, existing users could continue accessing their reading pathways within the new platform.
+          </Body>
+        </Stack>
+
+        <ArchitectureShift />
 
         <ZoomFigure
           src="/images/work/homer-img-10-light.webp"
           alt="Learn & Grow information architecture beside the finished screens"
           width={3840}
           height={2559}
-          label="UX audit: Improved content discovery"
           caption="Learn & Grow information architecture and core app flow"
         />
 
+        <Grid min={220}>
+          <Picture
+            src="/images/work/homer-after-mainmenu.png"
+            alt="HOMER main menu with subject tiles in a shallow category grid"
+            width={968}
+            height={728}
+            ratio="4 / 3"
+            caption="Main menu"
+          />
+          <Picture
+            src="/images/work/homer-after-contentmenu.png"
+            alt="Content menu with featured unit and grid of lesson artwork thumbnails"
+            width={980}
+            height={740}
+            ratio="4 / 3"
+            caption="Content menu"
+          />
+          <Picture
+            src="/images/work/homer-after-readingpath.png"
+            alt="Holly’s learning path with a single lesson card on a simplified progress line"
+            width={1004}
+            height={748}
+            ratio="4 / 3"
+            caption="Reading pathway"
+          />
+        </Grid>
+      </StorySection>
+
+      <StorySection id="scale" label="Building for scale" heading="Creating a foundation the product could grow on.">
         <Stack>
-          <h3 className="t-card">From concept to foundation</h3>
           <Body>
-            We built the design system from scratch, and tested every button and illustration with real children before it went into production.
+            With five subject areas and content designed for different developmental stages, the new experience needed a consistent design and interaction framework.
           </Body>
           <Body>
-            Parent screens sit behind age gates in a quieter visual style, with voice-over instruction and an easy way out for kids who wander in.
+            We built the design system from scratch, establishing reusable components, navigation patterns, interaction states, and motion guidelines that could be applied across the platform.
+          </Body>
+          <Body>
+            Working closely with illustration, animation, engineering, and curriculum teams helped us balance consistency with the playful, expressive qualities that made HOMER engaging for children.
           </Body>
         </Stack>
 
@@ -139,164 +179,154 @@ export default function Homer() {
           caption="Examples of our build for the design system and interaction framework"
         />
 
-        <Stack>
-          <h3 className="t-card">Using motion to create delight and engagement</h3>
-          <Body>
-            Lottie animations, transitions, and sound are what keep young learners coming back, and they’re the first things cut when timelines compress. I worked closely with the illustration and animation team and advocated for them at every roadmap review.
-          </Body>
-        </Stack>
+        <div className={styles.halves}>
+          <Stack>
+            <h3 className="t-card">Making delight part of the system</h3>
+            <Body>
+              Motion, sound, and celebration moments were an important part of the learning experience, rather than something to add at the end.
+            </Body>
+            <Body>
+              I worked with the illustration and animation team to bring these moments into the product and advocated for them when competing priorities threatened to push them off the roadmap.
+            </Body>
+            <Body>
+              We continued testing with children throughout development, using those observations to refine the experience as the product evolved.
+            </Body>
+          </Stack>
+          <Picture
+            src="/images/work/lotties1-light.webp"
+            alt="Learn & Grow subject thumbnails in a grid with playful motion and color"
+            width={960}
+            height={957}
+            caption="Menu transitions"
+          />
+        </div>
 
-        <Stack>
-          <p className="t-label">Menu transitions and payoff animations</p>
-          <Grid>
+        <div className={styles.mosaic}>
+          <Picture
+            src="/images/work/homer-after-home.png"
+            alt="HOMER Learn & Grow redesigned home screen with centered play control and grown-ups entry"
+            width={996}
+            height={748}
+            ratio="4 / 3"
+          />
+          <div className={shared.pair}>
             <Picture
-              src="/images/work/lotties1-light.webp"
-              alt="Learn & Grow subject thumbnails in a grid with playful motion and color"
+              src="/images/work/lotties2-light.webp"
+              alt="Celebration animation with a moose in a circle, surrounded by confetti and geometric shapes"
               width={960}
-              height={957}
+              height={461}
             />
-            <div className={styles.pair}>
-              <Picture
-                src="/images/work/lotties2-light.webp"
-                alt="Celebration animation with a bird in a plane towing a You did it banner"
-                width={960}
-                height={461}
-              />
-              <Picture
-                src="/images/work/lotties3-light.webp"
-                alt="Moose character in a circular frame with confetti and geometric shapes"
-                width={960}
-                height={461}
+            <Picture
+              src="/images/work/lotties3-light.webp"
+              alt="Celebration animation with a bird in a plane towing a You did it banner"
+              width={960}
+              height={461}
+            />
+          </div>
+        </div>
+      </StorySection>
+
+      <StorySection id="outcome" label="The outcome" heading="One platform, more possibilities.">
+        <Body>
+          HOMER Learn & Grow launched in 2020, replacing two separate apps with a single early learning platform.
+        </Body>
+
+        <div className="glow-group">
+          <div className={callout.impact}>
+            <div>
+              <p className="t-label">HOMER Learn & Grow</p>
+              <p className={`t-result data-gradient-text ${callout.big}`}>25%</p>
+              <p className="t-subhead">increase in child engagement, <span className={styles.together}>ages 2–6</span></p>
+            </div>
+            <div className={styles.product25}>
+              <Image
+                src="/images/work/homer-after-marketing.png"
+                alt="HOMER Learn & Grow on a tablet with subject tiles for Math, Reading, and Stories beside the HOMER cat mascot"
+                width={1024}
+                height={734}
               />
             </div>
-          </Grid>
-        </Stack>
+          </div>
+        </div>
 
-        <Stack>
-          <h3 className="t-card">After the redesign</h3>
-          <Picture
-            src="/images/work/homer-after-marketing.png"
-            alt="HOMER Learn & Grow on a tablet with subject tiles for Math, Reading, and Stories beside the HOMER cat mascot"
-            width={1024}
-            height={734}
-          />
-          <Grid>
-            <Picture
-              src="/images/work/homer-after-home.png"
-              alt="HOMER Learn & Grow redesigned home screen with centered play control and grown-ups entry"
-              width={996}
-              height={748}
-              ratio="4 / 3"
-              caption="Home"
-            />
-            <Picture
-              src="/images/work/homer-after-mainmenu.png"
-              alt="HOMER main menu with subject tiles in a shallow category grid"
-              width={968}
-              height={728}
-              ratio="4 / 3"
-              caption="Main menu"
-            />
-            <Picture
-              src="/images/work/homer-after-contentmenu.png"
-              alt="Content menu with featured unit and grid of lesson artwork thumbnails"
-              width={980}
-              height={740}
-              ratio="4 / 3"
-              caption="Content menu"
-            />
-            <Picture
-              src="/images/work/homer-after-readingpath.png"
-              alt="Holly’s learning path with a single lesson card on a simplified progress line"
-              width={1004}
-              height={748}
-              ratio="4 / 3"
-              caption="Reading pathway"
-            />
-          </Grid>
-        </Stack>
-      </StorySection>
-
-      <StorySection
-        id="process"
-        label="Process"
-        heading="Zero-to-one in sprints — systems, specialists, and constant kid testing."
-      >
         <Body>
-          We ran in agile sprints and treated curriculum experts as design partners, not reviewers at the end. Child testing sessions stayed on the calendar even when timelines compressed, which let us drop dead ends early and keep decisions tied to how kids really behave.
+          The unified experience expanded the curriculum to five subject areas while preserving existing users’ reading pathways. The new architecture gave HOMER a foundation to continue expanding its learning content without having to rethink the entire experience.
         </Body>
+
+        <VideoFigure
+          src="/images/work/homer-landing-page-3x2.mp4"
+          label="A child using HOMER Learn & Grow on a tablet"
+        />
       </StorySection>
 
-      <StorySection
-        id="outcome"
-        label="Outcome"
-        heading="The app launched to press coverage and a 25% increase in child engagement."
-      >
+      <StorySection id="website" label="Beyond the app" heading="Bringing the new product direction to the website.">
+        <div className={styles.halves}>
+          <Stack>
+            <Body>
+              As HOMER evolved into a broader learning platform, its marketing website needed to reflect that transformation.
+            </Body>
+            <Body>
+              Working with another designer under the design director, I helped translate the new brand direction into a responsive website and reusable component system that gave marketing teams greater flexibility to update content and run experiments.
+            </Body>
+            <LinkButtons links={[["See it live", "https://learnwithhomer.com/"]]} />
+          </Stack>
+          <Picture
+            src="/images/work/homerwebsite-light.webp"
+            alt="HOMER marketing homepage on a laptop and a phone"
+            width={1920}
+            height={1301}
+          />
+        </div>
+
+        <details className={styles.more}>
+          <summary className="btn">
+            More website pages
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="m3.5 6 4.5 4.5L12.5 6" />
+            </svg>
+          </summary>
+          <PagePicker pages={WEBSITE_PAGES} />
+        </details>
+      </StorySection>
+
+      <StorySection id="reflection" label="Reflection" heading="Designing for today without limiting tomorrow.">
         <Stack>
           <Body>
-            HOMER Learn & Grow replaced both apps and was announced on Business Wire in October 2020. The redesigned navigation and core flows drove a 25% increase in child engagement across the 2–6 age range, refined through rounds of playtesting.
+            This project taught me how important it is to consider the future of a product when making decisions about its architecture.
           </Body>
           <Body>
-            It kept existing users’ reading pathways, expanded the curriculum to five subject areas, and earned KidSAFE certification.
+            We weren’t just merging two apps. We were creating a foundation that needed to support new subjects, more content, and children at different stages of development.
+          </Body>
+          <Body>
+            Looking back, I’d advocate earlier for motion and delight as part of the product roadmap, while investing in more structured testing with our youngest users.
           </Body>
         </Stack>
       </StorySection>
 
-      <StorySection
-        id="website"
-        label="Website"
-        heading="The website had to catch up with the app."
-      >
-        <Body>
-          HOMER had become a full early learning platform, but its marketing site didn’t show it. With a fellow designer, under a design director, I turned a new brand direction into a component system and a full redesign that reached over 2 million families. Building the system first let marketing update content and run A/B tests without engineering.
-        </Body>
+      <StorySection id="see-it-in-action" label="See it in action" heading="Explore HOMER Learn & Grow.">
+        <div className={styles.demo}>
+          <a href="https://www.beginlearning.com/homer/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Lesson%20Free!" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1} className={shared.playLink}>
+            <Picture
+              src="/images/work/homer-begin-click-to-play-preview.jpg"
+              alt=""
+              width={1024}
+              height={758}
+            />
+          </a>
 
-        <PagePicker pages={WEBSITE_PAGES} />
-
-        <LinkButtons
-          links={[
-            ["See it live", "https://learnwithhomer.com/"],
-          ]}
-        />
-      </StorySection>
-
-      <StorySection id="reflection" label="Reflection" heading="Looking back.">
-        <Reflection
-          differently="I’d push harder for delight from the start of the roadmap conversation, not at the end, and make the retention case with data. I’d also advocate for more structured testing with ages 2–3, where our signal was weakest."
-          protect="Designing the system from scratch rather than retrofitting the old architecture, and the relationships with curriculum and learning experts. That cross-functional trust kept the product honest."
-        />
-      </StorySection>
-
-      <StorySection
-        id="see-it-in-action"
-        label="See it in action"
-        heading="Play a lesson, or download it yourself."
-      >
-        <Body>
-          The app is available on iOS and Android.
-        </Body>
-
-        <a href="https://www.beginlearning.com/homer/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Lesson%20Free!" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabIndex={-1} className={styles.playLink}>
-          <Picture
-            src="/images/work/homer-begin-click-to-play-preview.jpg"
-            alt=""
-            width={1024}
-            height={758}
+          <LinkButtons
+            links={[
+              ["Play a lesson", "https://www.beginlearning.com/homer/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Lesson%20Free!"],
+              ["App Store", "https://apps.apple.com/us/app/homer-fun-learning-for-kids/id601437586"],
+              ["Google Play", "https://play.google.com/store/apps/details?id=com.learnwithhomer.webapp&hl=en_US"],
+            ]}
           />
-        </a>
 
-        <LinkButtons
-          links={[
-            ["Play a lesson", "https://www.beginlearning.com/homer/pdp#:~:text=See%20It%20in%20Action%20%E2%80%93%20Play%20a%20Lesson%20Free!"],
-            ["App Store", "https://apps.apple.com/us/app/homer-fun-learning-for-kids/id601437586"],
-            ["Google Play", "https://play.google.com/store/apps/details?id=com.learnwithhomer.webapp&hl=en_US"],
-          ]}
-        />
-
-        <p className="t-small">
-          The product has evolved since the 2020 launch. This case study covers the work done during my tenure.
-        </p>
+          <p className="t-small">
+            The product has continued to evolve since its 2020 launch. This case study reflects the work completed during my tenure.
+          </p>
+        </div>
       </StorySection>
-    </>
+    </div>
   );
 }

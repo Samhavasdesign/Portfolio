@@ -1,0 +1,85 @@
+/* The two HOMER diagrams share one line style */
+.consolidation, .shift { --line: color-mix(in srgb, var(--c-purple) 60%, transparent); min-width: 0; margin: 0; }
+
+/* ── Two apps, one platform, five subjects ── */
+.product { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; padding: 20px 16px; background: var(--c-bg-surface); text-align: center; }
+.product img { width: 72px; height: auto; }
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 520px; margin: 0 auto; }
+/* A line from the middle of each app, meeting halfway down */
+.join { position: relative; max-width: 520px; height: 48px; margin: 0 auto; }
+.join::before { content: ""; position: absolute; inset: 0 calc(25% - 5px) 50%; border: solid var(--line); border-width: 0 1px 1px; }
+.join::after { content: ""; position: absolute; left: 50%; top: 50%; bottom: 0; border-left: 1px solid var(--line); }
+.platform { max-width: 300px; margin: 0 auto; padding-block: 24px; border: 1px solid var(--c-purple); }
+.subjects { margin: 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.4; color: var(--c-text); }
+.subjects li { position: relative; }
+
+@media (max-width: 767px) {
+  .platform { max-width: none; }
+  .subjects { padding-left: 24px; }
+  .subjects li { padding: 20px 0 0 36px; }
+  .subjects li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 32px; border: solid var(--line); border-width: 0 0 1px 1px; }
+  .subjects li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 32px; bottom: 0; border-left: 1px solid var(--line); }
+}
+@media (min-width: 768px) {
+  /* One line down from the platform, then across to the middle of each subject */
+  .subjects { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 28px; text-align: center; }
+  .subjects::before { content: ""; position: absolute; left: 50%; top: 0; height: 28px; border-left: 1px solid var(--line); }
+  .subjects li { padding: 40px 10px 0; }
+  .subjects li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--line); }
+  .subjects li:first-child::before { left: 50%; }
+  .subjects li:last-child::before { right: 50%; }
+  .subjects li::after { content: ""; position: absolute; left: 50%; top: 0; height: 28px; border-left: 1px solid var(--line); }
+}
+
+/* ── Before and after ── */
+.shift { display: grid; gap: 48px; }
+.side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.sideTitle { display: flex; flex-direction: column; gap: 6px; }
+.flow { --branch: 0px; flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+/* Room beside the menus for the reading pathway, which branches off the content menu */
+.forked { --branch: 108px; }
+.flow > li { display: flex; flex-direction: column; }
+.flow > li > .node { margin-right: var(--branch); }
+/* The connector shares out spare height, so both sides end level */
+.flow > li:not(:first-child) { flex: 1 0 auto; }
+.flow > li:not(:first-child)::before { content: ""; flex: 1; min-height: 14px; margin-left: calc((100% - var(--branch)) / 2); border-left: 1px solid var(--line); }
+.node { display: block; padding: 7px 12px; background: var(--c-bg-surface); font-size: 15px; line-height: 1.5; text-align: center; color: var(--c-text); }
+.fork { display: grid; grid-template-columns: minmax(0, 1fr) var(--branch); align-items: center; }
+.menu { border: 1px solid var(--c-purple); }
+.menu ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(76px, 30%), 1fr)); gap: 6px; margin: 6px 0 4px; padding: 0; list-style: none; }
+.menu li { padding: 4px; background: var(--c-border); color: var(--c-text-ui); }
+.branch { position: relative; margin-left: 20px; }
+.branch::before { content: ""; position: absolute; right: 100%; top: 50%; width: 20px; border-top: 1px solid var(--line); }
+@media (min-width: 768px) { .shift { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }
+
+/* ── Layouts ── */
+/* More air than the other case studies: this page has the most diagrams and pictures */
+.roomy > section[id] { gap: 44px; padding-block: 72px; }
+/* The section heading stays closer to the text it introduces */
+.roomy > section > div:first-child { margin-bottom: -16px; }
+@media (min-width: 768px) {
+  .roomy > section[id] { gap: 64px; padding-block: 104px; }
+  .roomy > section > div:first-child { margin-bottom: -32px; }
+}
+.demo { display: flex; flex-direction: column; gap: 28px; }
+.halves { display: grid; gap: 28px; align-items: center; }
+.halves > * { min-width: 0; }
+/* Widths chosen so the tall screen and the two short ones end level */
+.mosaic { display: grid; gap: 20px; align-items: center; }
+.product25 { display: flex; align-items: center; justify-content: center; }
+/* The picture has a pure black background; this hides its edges */
+.product25 img { width: 100%; max-width: 420px; height: auto; mix-blend-mode: lighten; }
+@media (min-width: 768px) {
+  .halves { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .mosaic { grid-template-columns: 1.345fr 1fr; }
+}
+@media (min-width: 1280px) { .halves { gap: 56px; } }
+
+.together { white-space: nowrap; }
+
+/* ── More website pages ── */
+.more > summary { width: fit-content; list-style: none; cursor: pointer; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary svg { transition: rotate var(--duration-base); }
+.more[open] > summary { margin-bottom: 20px; }
+.more[open] > summary svg { rotate: 180deg; }
