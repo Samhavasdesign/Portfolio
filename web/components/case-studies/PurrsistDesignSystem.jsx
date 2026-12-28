@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Fraunces, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import ds from "./purrsistDesignSystem.module.css";
 
@@ -9,21 +8,14 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 
 /* Everything below mirrors Purrsist's code: tokens.css, button, add-to-backlog, daily-dashboard and scheduled-toast. */
 
-const CORE = [["Background", "background"], ["Surface", "surface"], ["Accent soft", "accent-soft"], ["Accent", "accent"], ["Muted", "muted"], ["Foreground", "foreground"]];
-const FEEDBACK = [["Success", "success"], ["Warning", "warning"], ["Danger", "danger"]];
-const TYPE = [
-  ["title", "Must-Dos", "Title", "Fraunces 600, 20px"],
-  ["body", "It’s at the top of Today", "Body", "Hanken Grotesk 400, 16px"],
-  ["label", "Promote to today", "Label", "Hanken Grotesk 600, 14px"],
-  ["eyebrow", "Mon 28", "Eyebrow", "Plex Mono 500, 11.5px"],
-];
+const CORE = [["Foreground", "foreground", "light"], ["Muted", "muted", "light"], ["Accent", "accent", "light"], ["Accent soft", "accent-soft"], ["Background", "background"], ["Surface", "surface"]];
+const FEEDBACK = [["Success", "success", "light"], ["Warning", "warning", "light"], ["Danger", "danger", "light"]];
+const PRIORITIES = [["must", "Must-Do"], ["should", "Should-Do"], ["quick", "Quick Win"]];
+const RAMP = ["bg", "tint", "border-c", "hue", "fg"];
+const FONTS = [["title", "Fraunces", "Headings"], ["label", "Hanken Grotesk", "Interface"], ["eyebrow", "IBM Plex Mono", "Dates"]];
 const SPACE = [4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64];
 const RADII = [["6", "sm"], ["12", "md"], ["18", "lg"], ["Full", "full"]];
-const PRIORITIES = [
-  ["must", "Must-Dos", "Hot tickets.", [["Send the Q1 proposal"]]],
-  ["should", "Should-Dos", "Medium urgency.", [["Book a dentist appointment", true], ["Outline the workshop deck"]]],
-  ["quick", "Quick Wins", "Small stuff, done fast.", [["Water the plants", true], ["Reply to Priya", true], ["Order printer paper"]]],
-];
+const TASKS = [["Water the plants", true], ["Reply to Priya", true], ["Order printer paper"]];
 
 const Glyph = ({ d, size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
@@ -36,19 +28,13 @@ const Grip = () => (
     {[9, 15].flatMap((x) => [6, 12, 18].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.5" />))}
   </svg>
 );
-const Check = ({ on, focus, disabled }) => <input type="checkbox" checked={!!on} disabled={disabled} readOnly className={focus ? ds.ring : undefined} />;
-const Habit = ({ on, focus, disabled }) => (
-  <span className={`${ds.row} ${ds.support}`}><Check on={on} focus={focus} disabled={disabled} /><span className={on ? ds.struck : undefined}>Stretch</span></span>
-);
-const Choice = ({ tone = "quick", children = "Quick Win", state }) => <span className={`${ds.choice} ${ds[tone]} ${state ? ds[state] : ""}`}><Glyph d={PLUS} />{children}</span>;
+const Choice = ({ state = "" }) => <span className={`${ds.choice} ${ds.quick} ${state}`}><Glyph d={PLUS} />Quick Win</span>;
 
-/** One line per component: [state, specimen]. Only states the product has are listed. */
-const COMPONENTS = [
-  ["Primary button", [["Default", <span key="a" className={ds.primary}>Add</span>], ["Focus", <span key="b" className={`${ds.primary} ${ds.ring}`}>Add</span>], ["Disabled", <span key="c" className={`${ds.primary} ${ds.primaryOff}`}>Adding…</span>]]],
-  ["Secondary button", [["Default", <span key="a" className={ds.secondary}>Not now</span>], ["Hover", <span key="b" className={`${ds.secondary} ${ds.secondaryHover}`}>Not now</span>], ["Focus", <span key="c" className={`${ds.secondary} ${ds.ring}`}>Not now</span>], ["Disabled", <span key="d" className={`${ds.secondary} ${ds.secondaryOff}`}>Not now</span>]]],
-  ["Priority choice", [["Default", <Choice key="a" />], ["Hover", <Choice key="b" state="choiceHover" />], ["Focus", <Choice key="c" state="ring" />], ["Selected", <Choice key="d" state="choiceOn" />], ["Disabled", <Choice key="e" state="choiceOff" />]]],
-  ["Habit", [["Default", <Habit key="a" />], ["Focus", <Habit key="b" focus />], ["Completed", <Habit key="c" on />], ["Disabled", <Habit key="d" disabled />]]],
-  ["Text input", [["Default", <span key="a" className={`${ds.input} ${ds.placeholder}`}>What’s on your mind?</span>], ["Focus", <span key="b" className={`${ds.input} ${ds.inputFocus}`}>Call the dentist</span>]], true],
+/** Components in the states the product has: [state, specimen]. */
+const STATES = [
+  [["Primary", <span key="a" className={ds.primary}>Add</span>], ["Focus", <span key="b" className={`${ds.primary} ${ds.ring}`}>Add</span>], ["Disabled", <span key="c" className={`${ds.primary} ${ds.primaryOff}`}>Adding…</span>], ["Secondary", <span key="d" className={ds.secondary}>Not now</span>]],
+  [["Default", <Choice key="a" />], ["Selected", <Choice key="b" state={ds.choiceOn} />], ["Disabled", <Choice key="c" state={ds.choiceOff} />]],
+  [["Empty", <span key="a" className={`${ds.input} ${ds.placeholder}`}>What’s on your mind?</span>], ["Focus", <span key="b" className={`${ds.input} ${ds.inputFocus}`}>Call the dentist</span>]],
 ];
 
 const Toast = () => (
@@ -59,79 +45,54 @@ const Toast = () => (
   </span>
 );
 
-const Swatches = ({ colors }) => (
-  <span className={ds.swatches}>
-    {colors.map(([name, token]) => <span key={token}><i style={{ background: `var(--${token})` }} />{name}</span>)}
-  </span>
-);
-
 /** A live specimen of Purrsist's design system. The drawing is inert; the caption describes it to screen readers. */
 export default function PurrsistDesignSystem() {
   return (
     <figure className={`${ds.figure} ${fraunces.variable} ${hanken.variable} ${plexMono.variable}`}>
       <div className={ds.board} inert>
-        <div className={ds.foundations}>
-          <div className={ds.type}>
-            <Image src="/images/lab/purrsist-logo.svg" alt="" width={1534} height={477} unoptimized className={ds.logo} />
-            <p className={ds.display}>Today’s To-Dos</p>
-            <p className={ds.spec}>Display<span>Fraunces 600, 32–40px</span></p>
-            {TYPE.map(([role, sample, name, spec]) => (
-              <div key={role} className={ds.role}>
-                <span className={ds[role]}>{sample}</span>
-                <span className={ds.spec}>{name}<span>{spec}</span></span>
-              </div>
-            ))}
-          </div>
-          <div className={ds.tokens}>
-            <div><p className={ds.eyebrow}>Color</p><Swatches colors={CORE} /><Swatches colors={FEEDBACK} /></div>
-            <div>
-              <p className={ds.eyebrow}>Radius</p>
-              <span className={ds.radii}>{RADII.map(([size, token]) => <span key={token}><i style={{ borderTopLeftRadius: token === "full" ? 44 : `var(--radius-${token})` }} />{size}</span>)}</span>
-            </div>
-            <div>
-              <p className={ds.eyebrow}>Spacing</p>
-              <span className={ds.space}>{SPACE.map((n) => <span key={n}><i style={{ height: n }} />{n}</span>)}</span>
-            </div>
+        <div className={ds.type}>
+          <p className={ds.display}>Today’s To-Dos</p>
+          <div className={ds.fonts}>
+            {FONTS.map(([role, name, use]) => <span key={role}><b className={ds[role]}>{name}</b><small>{use}</small></span>)}
           </div>
         </div>
 
-        <div className={ds.priorities}>
-          {PRIORITIES.map(([tone, name, hint, tasks]) => (
-            <div key={tone} className={ds[tone]}>
-              <div className={ds.module}>
-                <span className={ds.moduleHead}><span><b className={ds.title}>{name}</b> <span className={ds.hint}>{hint}</span></span><span className={ds.add}><Glyph d={PLUS} /></span></span>
-                {tasks.map(([task, done]) => (
-                  <span key={task} className={ds.row}><Grip /><Check on={done} /><span className={done ? ds.struck : undefined}>{task}</span></span>
-                ))}
-              </div>
-              <span className={ds.ramp}>{[["bg"], ["tint"], ["border", "border-c"], ["hue"], ["fg"]].map(([step, token = step]) => <span key={step}><i style={{ background: `var(--${token})` }} />{step}</span>)}</span>
-            </div>
+        <div className={ds.color}>
+          {[...CORE, ...FEEDBACK].map(([name, token, light]) => <span key={token} className={light && ds.light} style={{ background: `var(--${token})` }}>{name}</span>)}
+          {PRIORITIES.map(([tone, name]) => (
+            <span key={tone} className={`${ds.ramp} ${ds[tone]}`}>
+              {RAMP.map((token, i) => <i key={token} style={{ background: `var(--${token})` }}>{i === 0 && name}</i>)}
+            </span>
           ))}
+        </div>
+
+        <div className={`${ds.tasks} ${ds.quick}`}>
+          <div className={ds.module}>
+            <span className={ds.moduleHead}><span><b className={ds.title}>Quick Wins</b> <span className={ds.hint}>Small stuff, done fast.</span></span><span className={ds.add}><Glyph d={PLUS} /></span></span>
+            {TASKS.map(([task, done]) => (
+              <span key={task} className={ds.row}><Grip /><input type="checkbox" checked={!!done} readOnly /><span className={done ? ds.struck : undefined}>{task}</span></span>
+            ))}
+          </div>
         </div>
 
         <div className={ds.components}>
-          {COMPONENTS.map(([name, states, wide]) => (
-            <div key={name} className={wide ? ds.wide : undefined}>
-              <p className={ds.label}>{name}</p>
-              <span className={ds.states}>{states.map(([state, specimen]) => <span key={state}><span>{specimen}</span><small>{state}</small></span>)}</span>
-            </div>
+          {STATES.map((row, i) => (
+            <span key={i} className={i === 2 ? ds.wide : undefined}>
+              {row.map(([state, specimen]) => <span key={state}>{specimen}<small>{state}</small></span>)}
+            </span>
           ))}
         </div>
 
-        <div className={ds.responsive}>
-          <div>
-            <span className={ds.desktop}><Toast /></span>
-            <small>Desktop: notifications sit bottom right</small>
-          </div>
-          <div>
-            <span className={ds.phone}><Toast /></span>
-            <small>iPhone: a banner across the top</small>
-          </div>
+        <div className={ds.shape}>
+          <span className={ds.radii}>{RADII.map(([size, token]) => <span key={token}><i style={{ borderTopLeftRadius: token === "full" ? 36 : `var(--radius-${token})` }} />{size}</span>)}</span>
+          <span className={ds.space}>{SPACE.map((n) => <span key={n}><i style={{ height: n * 0.75 }} />{n}</span>)}</span>
         </div>
+
+        <div className={ds.notice}><Toast /></div>
       </div>
       <figcaption>
         <span className="sr-only">
-          Purrsist’s design system on its cream background: the typefaces Fraunces, Hanken Grotesk and IBM Plex Mono; core, feedback and priority colors; corner and spacing scales; Must-Do, Should-Do and Quick Win cards with open and completed tasks; and buttons, priority choices, habits, text inputs and notifications in each of their states.{" "}
+          Purrsist’s design system in six tiles: the typefaces Fraunces, Hanken Grotesk and IBM Plex Mono; core, feedback and priority colors; a Quick Wins card with open and completed tasks; buttons, priority choices and text inputs in their states; corner and spacing scales; and a notification.{" "}
         </span>
         Drawn with the tokens and component styles from Purrsist’s code.
       </figcaption>
