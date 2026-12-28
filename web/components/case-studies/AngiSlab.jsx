@@ -72,7 +72,7 @@ export default function AngiSlab() {
       <StorySection
         id="tokens"
         label="The work · Tokens"
-        heading="Designing the system beneath the UI"
+        heading="Designing the system beneath the UI."
       >
         <Body>
           The goal was a single token layer that both brands — Angi and HomeAdvisor — could run on. Each brand had its own visual language, but semantic tokens meant brand-specific values lived in one place rather than being hardcoded into every component. Swap the token set, the brand changes. The components stay the same. When Instapro Group joined later, this architecture made it straightforward to support its European brands without rebuilding from scratch.
@@ -100,7 +100,7 @@ export default function AngiSlab() {
         </Grid>
       </StorySection>
 
-      <StorySection id="specs" label="The work · Specs" heading="Speccing for scale">
+      <StorySection id="specs" label="The work · Specs" heading="Speccing for scale.">
         <Body>
           At this scale, ambiguity became operational debt. A spacing inconsistency in one component could silently propagate across hundreds of pages. Beyond the token layer, every component shipped with detailed spec documentation — spacing, typography, color, and interactive states called out explicitly. With multiple brands building on the same system, every handoff had to be precise.
         </Body>
@@ -127,7 +127,7 @@ export default function AngiSlab() {
         </Grid>
       </StorySection>
 
-      <StorySection id="cms" label="The work · CMS" heading="Designing for operational scale">
+      <StorySection id="cms" label="The work · CMS" heading="Designing for operational scale.">
         <Stack>
           <Body>
             The goal was operational autonomy. Every component was built into the CMS with configurable props — content, layout, visibility, and brand expression all controllable by marketers directly. No design review. No engineering ticket. A marketer could turn a section on, swap the headline, change the layout variant, and publish — without touching code or filing a request.
@@ -171,7 +171,7 @@ export default function AngiSlab() {
         </Stack>
       </StorySection>
 
-      <StorySection id="reflection" label="Reflection" heading="Looking back">
+      <StorySection id="reflection" label="Reflection" heading="Looking back.">
         <Reflection
           differently="We built a flexible system quickly because the organization needed speed. In hindsight, I would have pushed for token standardization earlier — some inconsistencies became harder to unwind once multiple teams were building independently inside the system. The tradeoff was worth it, but it reinforced how important governance becomes once a design system reaches operational scale."
         />

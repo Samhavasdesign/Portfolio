@@ -91,7 +91,7 @@ function Concept({ label, heading, text, children }) {
 export default function AngiSem() {
   return (
     <>
-      <StorySection id="overview" label="01. Overview" heading="The original brief">
+      <StorySection id="overview" label="Overview" heading="The original brief.">
         <Stack>
           <Body>
             Angi’s paid search landing page was the first brand touchpoint for millions of homeowners every year. Following a shift in consumer behavior, conversion dropped from 13% to 9% and the bounce rate climbed to 77%, representing an estimated $2.16 million in lost monthly revenue.
@@ -129,7 +129,7 @@ export default function AngiSem() {
         </Grid>
       </StorySection>
 
-      <StorySection id="assumptions" label="02. Challenging our assumptions" heading="Improving the interface wasn’t enough.">
+      <StorySection id="assumptions" label="Challenging our assumptions" heading="Improving the interface wasn’t enough.">
         <Stack>
           <Body>
             With pressure to improve performance quickly, we began by testing elements that had historically performed well elsewhere on Angi.
@@ -200,7 +200,7 @@ export default function AngiSem() {
         </Note>
       </StorySection>
 
-      <StorySection id="deeper-problem" label="03. Discovering a deeper problem" heading="Not everyone was ready to hire a pro.">
+      <StorySection id="deeper-problem" label="Discovering a deeper problem" heading="Not everyone was ready to hire a pro.">
         <Body>
           We commissioned a dedicated research study with 50 participants, testing four paid search ads and five landing page designs.
         </Body>
@@ -271,7 +271,7 @@ export default function AngiSem() {
         </Stack>
       </StorySection>
 
-      <StorySection id="rethinking" label="04. Rethinking the experience" heading="Designing for different stages of decision-making.">
+      <StorySection id="rethinking" label="Rethinking the experience" heading="Designing for different stages of decision-making.">
         <Stack>
           <Body>
             Rather than continuing to optimize individual elements, we explored how the landing page could help homeowners prepare for a project while still supporting those ready to hire.
@@ -349,7 +349,7 @@ export default function AngiSem() {
         />
       </StorySection>
 
-      <StorySection id="results" label="05. Results and trade-offs" heading="Engagement improved. Conversion didn’t.">
+      <StorySection id="results" label="Results and trade-offs" heading="Engagement improved. Conversion didn’t.">
         <Stack>
           <Body>
             The redesigned experience changed how homeowners interacted with the page, generating more engagement and encouraging them to explore project-related content.
@@ -406,7 +406,7 @@ export default function AngiSem() {
         </Stack>
       </StorySection>
 
-      <StorySection id="new-direction" label="06. A new product direction" heading="The right experience for a different context.">
+      <StorySection id="new-direction" label="A new product direction" heading="The right experience for a different context.">
         <Stack>
           <Body>
             The biggest outcome of this project wasn’t a winning landing page variant. It was a better understanding of how homeowners make decisions at different stages of their journey.
@@ -431,7 +431,7 @@ export default function AngiSem() {
         />
       </StorySection>
 
-      <StorySection id="reflection" label="07. Reflection" heading="Looking back">
+      <StorySection id="reflection" label="Reflection" heading="Looking back.">
         <Reflection
           differently={[
             "I’d invest in SEM-specific user research before beginning interface experiments. We spent several early test cycles optimizing individual elements before fully understanding the motivations of the people arriving on the page.",

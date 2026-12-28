@@ -2,7 +2,10 @@
 import Image from "next/image";
 import styles from "./caseStudy.module.css";
 
-/** `heading` is a short title; `lede` is a full-sentence opener, set smaller. */
+/**
+ * `heading` is a short headline; `lede` is a full-sentence opener, set smaller. Both end with a period.
+ * The number before `label` ("01 / ") is added by the stylesheet.
+ */
 export function StorySection({ id, label, heading, lede, children }) {
   return (
     <section id={id} tabIndex={-1} className={styles.section}>

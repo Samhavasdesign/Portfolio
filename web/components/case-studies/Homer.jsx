@@ -260,7 +260,7 @@ export default function Homer() {
         />
       </StorySection>
 
-      <StorySection id="reflection" label="Reflection" heading="Looking back">
+      <StorySection id="reflection" label="Reflection" heading="Looking back.">
         <Reflection
           differently="I’d push harder for delight from the start of the roadmap conversation, not at the end, and make the retention case with data. I’d also advocate for more structured testing with ages 2–3, where our signal was weakest."
           protect="Designing the system from scratch rather than retrofitting the old architecture, and the relationships with curriculum and learning experts. That cross-functional trust kept the product honest."

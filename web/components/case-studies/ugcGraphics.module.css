@@ -1,0 +1,43 @@
+.graphic { display: flex; flex-direction: column; gap: 28px; min-width: 0; margin: 0; padding: clamp(24px, 3vw, 40px); background: var(--c-bg-raised); border: 1px solid var(--c-border-mid); }
+.graphic figcaption { padding-top: 16px; border-top: 1px solid var(--c-border-bright); font-size: 14px; line-height: 1.55; color: var(--c-text-2); }
+.name { font-size: 17px; line-height: 1.4; color: var(--c-text); }
+
+/* ── Shared value: three sides around one centre ── */
+/* The lines and the circles use the same percentages, so they meet at any width */
+.triangle { --node: 72px; --core: 100px; position: relative; width: 100%; max-width: 640px; height: 440px; margin: 0 auto; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--c-purple); }
+.lines path { vector-effect: non-scaling-stroke; stroke-width: 1px; opacity: 0.6; }
+.lines .dashed { stroke-dasharray: 6 8; }
+.triangle ul { margin: 0; padding: 0; list-style: none; }
+.triangle li { position: absolute; width: 140px; margin-left: -70px; }
+.top { left: 50%; top: 24%; }
+.left { left: 16%; top: 76%; }
+.right { left: 84%; top: 76%; }
+.node, .core { display: flex; align-items: center; justify-content: center; border: 1px solid var(--c-purple); border-radius: 50%; }
+.node { position: absolute; left: 50%; top: 0; width: var(--node); height: var(--node); translate: -50% -50%; background: var(--c-bg-surface); color: var(--c-text); }
+.node svg { width: 28px; height: 28px; }
+.node img { width: 36px; height: auto; }
+.nodeText { position: absolute; inset-inline: 0; top: calc(var(--node) / 2 + 10px); display: flex; flex-direction: column; text-align: center; }
+.top .nodeText { top: auto; bottom: calc(var(--node) / 2 + 10px); }
+.core { position: absolute; left: 50%; top: 55%; width: var(--core); height: var(--core); translate: -50% -50%; background: #1d1922; text-align: center; font-size: 15px; line-height: 1.35; color: var(--c-purple); }
+
+/* ── Content loop ── */
+.steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding-bottom: 44px; }
+.steps li:last-child { padding-bottom: 0; }
+.tile { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #1d1922; color: var(--c-purple); }
+.tile svg { width: 24px; height: 24px; }
+.next { position: absolute; left: 0; bottom: 10px; display: flex; justify-content: center; width: 48px; rotate: 90deg; color: var(--c-text-2); }
+.stepText { display: flex; flex-direction: column; gap: 4px; }
+
+@media (min-width: 768px) {
+  .triangle { --node: 92px; --core: 144px; height: 480px; }
+  .core { font-size: 20px; }
+  .node svg { width: 36px; height: 36px; }
+  .node img { width: 46px; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .steps li { display: block; padding: 0; }
+  /* Arrow halfway between this tile and the next */
+  .next { left: 48px; right: -24px; bottom: auto; top: 0; align-items: center; width: auto; height: 48px; rotate: none; }
+  .stepText { margin-top: 20px; }
+}

@@ -1,4 +1,5 @@
 import Arrow from "@/components/ui/Arrow";
+import caseStudy from "@/components/case-studies/caseStudy.module.css";
 import styles from "./style-guide.module.css";
 
 export const metadata = {
@@ -39,10 +40,12 @@ const RULES = [
   "Two columns are equal width and share the same edges.",
   "Results go at the bottom of a card, always in the same spot.",
   "Cards and buttons have square corners. Buttons are 44px tall.",
+  "The homepage title, case study titles and case study section headlines end with a period.",
+  "Names and labels don’t: “Case studies”, “Let’s talk”, card titles and anything smaller. The one exception is a title made of two short sentences.",
+  "Case study sections are numbered “01 / Overview”. The page adds the number, so never type it.",
 ];
 
 const OLDER = [
-  ["Case study pages", "Georgia headings with Geist Mono body text, sizes from the --fs-* tokens, rounded corners on some panels"],
   ["Let's talk form", "Geist Mono fields, rounded corners, solid lime send button"],
   ["Chat window", "Geist Mono messages, rounded corners"],
 ];
@@ -73,8 +76,8 @@ export default function StyleGuide() {
       <p className="t-label">Draft · Internal</p>
       <h1 className={`t-display ${styles.title}`}>Style guide</h1>
       <p className="t-subhead">
-        The colors, type and rules behind the homepage. Still a draft: it may change once the case
-        study pages get their own styles. Every example uses the site’s real styles.
+        The colors, type and rules behind the homepage and case studies. Every example uses the
+        site’s real styles.
       </p>
 
       <Section title="Rules" intro="What keeps new sections looking like the rest.">
@@ -134,6 +137,12 @@ export default function StyleGuide() {
                   <p className="t-body">Tokens, components, and documentation that scale.</p>
                 </div>
               </div>
+            </div>
+          </Example>
+          <Example name="Case study section" note="A numbered purple label, then a headline that ends with a period. (StorySection)">
+            <div className={styles.fill}>
+              <p className={`t-label ${styles.numbered}`}>01 / Overview</p>
+              <p className={`t-section ${caseStudy.heading}`}>The original brief.</p>
             </div>
           </Example>
           <Example name="Project card" note="The whole card is the link. The result sits at the bottom. (.project-card)">

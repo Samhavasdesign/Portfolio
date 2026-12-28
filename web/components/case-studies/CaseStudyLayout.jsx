@@ -96,7 +96,7 @@ export default function CaseStudyLayout({ study, children }) {
                   fill
                   sizes="(max-width: 999px) 100vw, 50vw"
                   priority
-                  style={{ objectPosition: study.heroPosition, objectFit: study.heroFit }}
+                  style={{ objectPosition: study.heroPosition }}
                 />
               </div>
               {study.heroInProgress && (

@@ -227,7 +227,7 @@ export default function Sesame() {
         </Stack>
       </StorySection>
 
-      <StorySection id="reflection" label="Reflection" heading="Looking back">
+      <StorySection id="reflection" label="Reflection" heading="Looking back.">
         <Reflection
           differently="Agree at the start on who has final design authority when brand and UX decisions conflict, and document the information architecture before design begins. I’d also test more with children under 3, where our signal was weakest."
           protect="The design sprint. Getting both organizations in the same room for a week before touching any screens was the single best investment we made. Every major decision that followed had a shared foundation."

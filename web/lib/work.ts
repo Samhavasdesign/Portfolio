@@ -21,8 +21,6 @@ export type CaseStudy = {
   heroAlt?: string;
   /** Which part of the hero image to keep when it is cropped, like "30% center". */
   heroPosition?: string;
-  /** "contain" shows the whole hero image instead of cropping it. */
-  heroFit?: 'contain';
   heroEyebrow?: string;
   heroInProgress?: boolean;
   metaItems?: { label: string; value: string }[];
@@ -96,9 +94,8 @@ export const caseStudies: CaseStudy[] = [
     protected: false,
     headline:
       'When optimizing the funnel meant rethinking the product.',
-    heroImage: '/images/work/KELPpagefinal.png',
-    heroFit: 'contain',
-    heroAlt: 'Final Angi SEM landing page on desktop and mobile',
+    heroImage: '/images/work/SEM-hero.png',
+    heroAlt: 'Angi SEM landing page mockup showing the search experience on mobile and desktop',
     heroEyebrow: 'Case study · Web · CRO',
     metaItems: [
       { label: 'Company', value: 'Angi' },
@@ -167,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'angiugc',
-    cardTitle: 'Ask a Pro Q&A',
+    cardTitle: 'UGC & Organic Growth',
     logo: { src: '/clientlogos/angi.svg', alt: 'Angi', width: 36 },
     company: 'Angi',
     role: 'Senior Product Designer',
@@ -177,10 +174,11 @@ export const caseStudies: CaseStudy[] = [
     metricLabel: 'engagement increase',
     summary: 'Turned expert-generated content into an SEO and engagement opportunity.',
     thumbnail: '/images/work/angi-ask-a-pro-card.jpg',
-    readTime: '3 min read',
+    intro: 'Leveraging real homeowner experiences and professional expertise to build trust, improve engagement, and support organic acquisition.',
+    readTime: '4 min read',
     protected: false,
     headline:
-      "Turning Angi’s untapped content into an SEO engine — and a reason for homeowners to stay.",
+      'Turning marketplace expertise into an organic growth opportunity.',
     heroImage: '/images/work/angi-ask-a-pro-hero.jpg',
     heroAlt:
       'Professional service worker in a kitchen reviewing his phone',
@@ -188,19 +186,24 @@ export const caseStudies: CaseStudy[] = [
     heroInProgress: true,
     metaItems: [
       { label: 'Company', value: 'Angi' },
-      { label: 'Role', value: 'Design Lead' },
-      { label: 'Timeline', value: '2022–2024' },
-      { label: 'Platform', value: 'Web (Mobile First)' },
+      { label: 'Role', value: 'Design Lead, Growth' },
+      { label: 'Platform', value: 'Web, mobile-first' },
+      { label: 'Focus', value: 'Marketplace strategy, SEO, experimentation' },
     ],
+    resultsLabel: 'At a glance',
     results: [
       { value: '63%', label: 'increase in engagement (Ask a Pro Q&A)' },
       { value: 'Improved', label: 'SEO stability vs. control' },
       { value: 'Reduced', label: 'bounce rates across article and cost guide pages' },
     ],
     sections: [
-      { id: 'overview', label: 'Overview' },
-      { id: 'the-work', label: 'The work' },
-      { id: 'outcome', label: 'Outcome' },
+      { id: 'challenge', label: 'The challenge' },
+      { id: 'opportunity', label: 'The opportunity' },
+      { id: 'strategy', label: 'The strategy' },
+      { id: 'ask-a-pro', label: 'Ask a Pro' },
+      { id: 'project-stories', label: 'Project Stories' },
+      { id: 'pro-galleries', label: 'Pro Galleries' },
+      { id: 'impact', label: 'Impact' },
       { id: 'reflection', label: 'Reflection' },
     ],
   },
