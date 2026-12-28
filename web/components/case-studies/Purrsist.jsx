@@ -47,7 +47,7 @@ export default function Purrsist() {
         </Stack>
 
         <div className={styles.group}>
-          <h3 className="t-card">Core product requirements</h3>
+          <h3 className="t-card">Requirements</h3>
           <Requirements />
           <LinkButtons links={[["Read the full PRD", PRD]]} />
         </div>

@@ -20,23 +20,14 @@
 .habits dd { max-width: 420px; margin: 6px 0 0; }
 
 /* ── Requirements ── */
-.requirements { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.5; }
-.requirements thead th { padding-bottom: 12px; }
-.requirements tbody tr { border-top: 1px solid var(--c-border-mid); }
-.requirements tbody tr:last-child { border-bottom: 1px solid var(--c-border-mid); }
-.requirements tbody th { font: 400 20px / 1.35 var(--font-serif); color: var(--c-text); }
-.requirements td { font-size: 16px; color: var(--c-text-2); }
-@media (min-width: 600px) {
-  .requirements :is(th, td) { width: 50%; vertical-align: baseline; }
-  .requirements :is(th, td):first-child { padding-right: 32px; }
-  .requirements tbody :is(th, td) { padding-block: 18px; }
-}
-/* On a phone the two columns stack, and so do their titles */
-@media (max-width: 599px) {
-  .requirements tbody :is(th, td) { display: block; }
-  .requirements thead tr { display: flex; justify-content: space-between; }
-  .requirements tbody th { padding-top: 16px; }
-  .requirements td { padding: 4px 0 16px; }
+.requirements { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.requirements li { display: flex; gap: 16px; min-width: 0; }
+.requirements svg { flex: none; width: 44px; height: 44px; padding: 11px; background: #1d1922; color: var(--c-purple); }
+.requirements h4 { margin: 0; font: 400 20px / 1.35 var(--font-serif); color: var(--c-text); text-wrap: balance; }
+.requirements p { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--c-text-2); }
+@media (min-width: 768px) {
+  .requirements { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .requirements li { flex-direction: column; }
 }
 
 /* ── What changed, and why ── */

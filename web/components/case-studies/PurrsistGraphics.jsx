@@ -30,24 +30,25 @@ export function ExistingHabits() {
 }
 
 const REQUIREMENTS = [
-  ["Capture first, sort later", "Remove friction at the moment a thought occurs."],
-  ["Make today manageable", "Prioritize a realistic workload over endless task lists."],
-  ["Reward progress without punishment", "Encourage consistency without making people feel guilty for missing a day."],
+  // A pencil, a short checklist, and steps that only go up
+  ["Capture first, sort later", "Remove friction at the moment a thought occurs.", "M4.5 19.5l1-4L16.25 4.75l3 3L8.5 18.5ZM14 7l3 3"],
+  ["Make today manageable", "Prioritize a realistic workload over endless task lists.", "m4 6.25 1.5 1.5L8.25 5M4 12.25l1.5 1.5L8.25 11M4 18.25l1.5 1.5L8.25 17M12 6.5h8M12 12.5h8M12 18.5h8"],
+  ["Reward progress without punishment", "Encourage consistency without making people feel guilty for missing a day.", "M4 19.5h16M5.5 19.5v-4h3.5v4M10.25 19.5v-8.5h3.5v8.5M15 19.5V6h3.5v13.5"],
 ];
 
-/** The roles keep it a table for screen readers when the phone layout stacks it. */
 export function Requirements() {
   return (
-    <table role="table" className={lab.requirements}>
-      <thead>
-        <tr role="row"><th role="columnheader" scope="col" className="t-label">Requirement</th><th role="columnheader" scope="col" className="t-label">What it means</th></tr>
-      </thead>
-      <tbody>
-        {REQUIREMENTS.map(([name, text]) => (
-          <tr key={name} role="row"><th role="rowheader" scope="row">{name}</th><td role="cell">{text}</td></tr>
-        ))}
-      </tbody>
-    </table>
+    <ul className={lab.requirements}>
+      {REQUIREMENTS.map(([name, text, path]) => (
+        <li key={name}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
+          <div>
+            <h4>{name}</h4>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
