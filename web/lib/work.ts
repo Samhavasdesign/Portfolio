@@ -19,6 +19,8 @@ export type CaseStudy = {
   headline?: string;
   heroImage?: string;
   heroAlt?: string;
+  /** AI lab pages: a looping recording in place of the hero image. `start` is its opening frame; `done` is the still for reduced motion. */
+  heroVideo?: { src: string; start: string; done: string; alt: string };
   /** Which part of the hero image to keep when it is cropped, like "30% center". */
   heroPosition?: string;
   heroEyebrow?: string;

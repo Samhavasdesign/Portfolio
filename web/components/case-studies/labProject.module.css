@@ -1,0 +1,112 @@
+/* AI lab project pages. Everything else comes from caseStudy.module.css. */
+.heroLink { margin-top: 24px; }
+/* The opening frame, or the finished list for visitors who prefer reduced motion */
+.heroDone { display: none; }
+.heroVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.heroPause { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: rgb(10 10 10 / 0.72); color: var(--c-lime); cursor: pointer; }
+.heroPause svg { width: 16px; height: 16px; }
+.heroPause:hover { color: var(--c-lime-hover); }
+.heroPause:focus-visible { outline: 2px solid var(--c-lime); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .heroStart { display: none; }
+  .heroDone { display: block; }
+}
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+
+/* ── Where thoughts ended up: an icon and name on one line, the text under both ── */
+.habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px 40px; margin: 0; }
+.habits dt { display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 1.4; color: var(--c-text); }
+.habits svg { flex: none; width: 22px; height: 22px; color: var(--c-purple); }
+.habits dd { max-width: 420px; margin: 6px 0 0; }
+
+/* ── Requirements ── */
+.requirements { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.5; }
+.requirements thead th { padding-bottom: 12px; }
+.requirements tbody tr { border-top: 1px solid var(--c-border-mid); }
+.requirements tbody tr:last-child { border-bottom: 1px solid var(--c-border-mid); }
+.requirements tbody th { font: 400 20px / 1.35 var(--font-serif); color: var(--c-text); }
+.requirements td { font-size: 16px; color: var(--c-text-2); }
+@media (min-width: 600px) {
+  .requirements :is(th, td) { width: 50%; vertical-align: baseline; }
+  .requirements :is(th, td):first-child { padding-right: 32px; }
+  .requirements tbody :is(th, td) { padding-block: 18px; }
+}
+/* On a phone the two columns stack, and so do their titles */
+@media (max-width: 599px) {
+  .requirements tbody :is(th, td) { display: block; }
+  .requirements thead tr { display: flex; justify-content: space-between; }
+  .requirements tbody th { padding-top: 16px; }
+  .requirements td { padding: 4px 0 16px; }
+}
+
+/* ── Two lists beside each other ── */
+.columns { display: grid; gap: 40px 56px; }
+.columns :is(ul, ol) { margin: 14px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; color: var(--c-text-2); }
+.columns li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--c-border-mid); }
+.columns li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; }
+.done svg { color: var(--c-purple); }
+.columns .done { color: var(--c-text); }
+.numbered { counter-reset: step; }
+.numbered li { counter-increment: step; }
+.numbered li::before { content: counter(step); flex: none; width: 16px; color: var(--c-purple); }
+@media (min-width: 768px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── The recording, and the same journey in steps ── */
+.demo { display: grid; gap: 40px; }
+.demo video { aspect-ratio: 4 / 5; }
+.journey { display: flex; min-width: 0; }
+.routes, .priorities { grid-column: 2; display: grid; gap: 8px; margin-top: -4px; font-size: 15px; line-height: 1.5; color: var(--c-text-2); }
+.routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.routes > span { padding: 10px 14px; border: 1px solid var(--c-border-mid); }
+.routes b { display: block; font-weight: 400; color: var(--c-text); }
+.priorities > span:not(:last-child) { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--c-border-mid); color: var(--c-text); }
+.priorities span > span { display: flex; gap: 6px; }
+.priorities i { width: 14px; height: 14px; border: 1.5px solid var(--c-purple); }
+@media (min-width: 768px) { .demo { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; } }
+@media (min-width: 1200px) { .demo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; } }
+
+/* ── One tall screen beside two short ones ── */
+.screens { display: grid; gap: 28px 20px; }
+.screens > div { display: grid; gap: 28px; align-content: space-between; min-width: 0; }
+@media (min-width: 768px) { .screens { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+
+/* ── Considerations: a detail from the app above each one ── */
+.considerations { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.considerations > li { display: flex; flex-direction: column; background: var(--c-bg-raised); border: 1px solid var(--c-border-mid); }
+.proof { display: grid; aspect-ratio: 1760 / 1160; background: #1d1922; color: var(--c-purple); }
+.proof img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.proof > svg { place-self: center; width: 88px; height: 88px; stroke-width: 1; }
+.considerationText { display: flex; flex-direction: column; gap: 10px; padding: 24px; }
+.considerationText h4 { display: flex; align-items: center; gap: 10px; margin: 0; font: 400 21px / 1.3 var(--font-serif); color: var(--c-text); }
+.considerationText h4 svg { flex: none; width: 24px; height: 24px; color: var(--c-purple); }
+.considerationText > p:not(:last-child) { margin: 0; font-size: 16px; line-height: 1.5; color: var(--c-text); }
+@media (max-width: 599px) { .proof:has(> svg) { aspect-ratio: auto; height: 136px; } }
+@media (min-width: 600px) and (max-width: 1199px) {
+  .considerations > li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: center; }
+}
+@media (min-width: 1200px) { .considerations { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ── Weekly progress, resetting or adding up ── */
+.weeks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: auto 0 0; padding: 0; list-style: none; }
+.weeks li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 152px; background: #1d1922; color: var(--c-purple); }
+.weeks img { width: 100%; height: 76px; margin: 0 0 auto; padding: 6px; object-fit: contain; background: #faf9f6; }
+.weeks li:has(img) { justify-content: flex-end; padding-bottom: 10px; }
+.weeks b { font: 400 26px / 1.2 var(--font-serif); }
+.weeks span:last-child { font-size: 13px; line-height: 1.4; color: var(--c-text-2); }
+.weeks .missed { background: none; border: 1px dashed var(--c-border-bright); }
+.comparison.comparison { gap: 28px; }
+
+/* ── The collection, on the app's own background so the two pictures read as one ── */
+.cats { margin: 0; }
+.cats > div { display: grid; align-items: center; padding: 24px 0; background: #faf9f6; }
+.cats img { display: block; width: 100%; height: auto; }
+.cats figcaption { margin-top: 12px; font-size: 15px; line-height: 1.55; color: var(--c-text-2); }
+.cats figcaption b { font-weight: 500; color: var(--c-text); }
+@media (min-width: 768px) { .cats > div { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); padding: 32px 32px 32px 12px; } }
+
+/* ── Technical decisions ── */
+.decisions { display: grid; gap: 28px 56px; margin: 0; }
+.decisions > div { padding-top: 18px; border-top: 1px solid var(--c-border-mid); }
+.decisions dt { font: 400 20px / 1.35 var(--font-serif); color: var(--c-text); }
+.decisions dd { margin: 8px 0 0; }
+@media (min-width: 768px) { .decisions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

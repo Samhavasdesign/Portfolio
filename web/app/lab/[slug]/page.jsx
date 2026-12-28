@@ -1,67 +1,31 @@
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import Nav from "@/components/Nav";
-import { labProjects } from "@/lib/lab";
+import { notFound, redirect } from "next/navigation";
+import LabProjectLayout from "@/components/case-studies/LabProjectLayout";
+import Purrsist from "@/components/case-studies/Purrsist";
+import { hasCaseStudy, visibleLabProjects } from "@/lib/lab";
+
+// The story for each project that has `sections` in lib/lab.ts.
+const STORIES = { purrsist: Purrsist };
+
+const findProject = async (params) => {
+  const { slug } = await params;
+  return visibleLabProjects.find((project) => project.slug === slug);
+};
+
+export async function generateMetadata({ params }) {
+  const project = await findProject(params);
+  if (!project || !hasCaseStudy(project)) return {};
+  return { title: `${project.company} — Samantha Havas`, description: project.intro };
+}
 
 export default async function LabProjectPage({ params }) {
-  const { slug } = await params;
-  const project = labProjects.find((p) => p.slug === slug && !p.hidden);
+  const project = await findProject(params);
+  if (!project) notFound();
+  if (!hasCaseStudy(project)) redirect(project.externalUrl);
 
-  if (!project) {
-    return (
-      <motionlessNotFound />
-    );
-  }
-
-  if (project.externalUrl) {
-    redirect(project.externalUrl);
-  }
-
+  const Story = STORIES[project.slug];
   return (
-    <div
-      style={{
-        background: "var(--c-bg)",
-        minHeight: "100vh",
-        color: "var(--c-text)",
-      }}
-    >
-      <Nav />
-      <main
-        className="section-container"
-        style={{
-          display: "flex",
-          minHeight: "calc(100vh - 78px)",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          paddingTop: "calc(var(--section-pad-y) + 78px)",
-          paddingBottom: "var(--section-pad-y)",
-          textAlign: "center",
-        }}
-      >
-        <p
-          className="section-eyebrow"
-          style={{ color: "var(--c-purple)", marginBottom: "20px" }}
-        >
-          {project.company}
-        </p>
-        <h1
-          style={{
-            fontFamily: "var(--font-serif)",
-            fontSize: "clamp(24px, 3.5vw, 40px)",
-            fontWeight: 400,
-            lineHeight: 1.35,
-            letterSpacing: "-0.02em",
-            maxWidth: "28ch",
-            marginBottom: "40px",
-          }}
-        >
-          Sorry, this project is still under construction. Check back soon! :)
-        </h1>
-        <Link href="/#Lab" className="nav-link" style={{ fontSize: "var(--fs-base)" }}>
-          ← Back to AI builds
-        </Link>
-      </main>
-    </div>
+    <LabProjectLayout project={project}>
+      <Story />
+    </LabProjectLayout>
   );
 }

@@ -599,6 +599,15 @@ a:hover .text-link { color: var(--c-lime-hover); }
 .project-card-body { display: flex; flex-direction: column; flex-grow: 1; align-items: flex-start; padding: 20px 24px 24px; }
 .t-label.project-card-label { margin: 6px 0 12px; letter-spacing: clamp(0px, 0.4vw - 2px, 0.4px); }
 .project-card-summary { margin-bottom: 24px; }
+/* A card with two links: the first covers the whole card, the second sits on top of it */
+.project-card--two-links { position: relative; }
+.project-card-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: auto; }
+.project-card-main { text-decoration: none; }
+.project-card-main::after { content: ""; position: absolute; inset: 0; }
+.project-card-main:focus-visible { outline: none; }
+.project-card-main:focus-visible::after { outline: 2px solid var(--c-lime); outline-offset: 3px; }
+.project-card-second { position: relative; z-index: 1; margin: -10px 0; padding: 10px 0; color: var(--c-text-2); text-decoration: underline; text-underline-offset: 4px; }
+.project-card-second:hover { color: var(--c-lime-hover); }
 
 @media (min-width: 640px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
