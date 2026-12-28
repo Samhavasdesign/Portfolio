@@ -40,18 +40,18 @@
 }
 
 /* ── What changed, and why ── */
-.evolution { margin: 0; }
-.evolution ol { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--c-border-mid); }
-.evolution li { display: grid; gap: 20px; padding: 24px 0; border-top: 1px solid var(--c-border-mid); }
-.evolution li > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.evolution li > div > p:not([class]) { font: 400 20px / 1.35 var(--font-serif); color: var(--c-text); }
-.evolution li > div:first-child > p:not([class]) { color: var(--c-text-2); }
-.evolution img { display: block; width: 100%; height: auto; margin-top: 12px; border: 1px solid var(--c-border-mid); }
-.evolution figcaption { margin-top: 12px; font-size: 15px; line-height: 1.55; color: var(--c-text-2); }
+.evolution { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
+.evolution li { min-width: 0; }
+.evolution h4 { margin: 0; font: 400 22px / 1.35 var(--font-serif); color: var(--c-text); }
+.evolution li > p { max-width: 640px; margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: var(--c-text-2); }
+.evolution li > div { display: grid; gap: 24px; margin-top: 24px; }
+.evolution figure { margin: 0; min-width: 0; }
+.evolution img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; margin-top: 10px; border: 1px solid var(--c-border-mid); }
+.evolution figcaption { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--c-text-2); }
 @media (min-width: 768px) {
-  .evolution li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr); gap: 32px; }
-  /* The first row's labels head the columns; the rest are kept for screen readers */
-  .evolution li:not(:first-child) :global(.t-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .evolution { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }
+  .evolution li:first-child { grid-column: 1 / -1; }
+  .evolution li > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ── Two readers, one result: a line runs from each into the outcome ── */

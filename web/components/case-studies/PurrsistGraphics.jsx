@@ -79,45 +79,45 @@ export function Scope() {
 
 const EVOLUTION = [
   {
-    before: "Categorizing during capture",
-    after: "Capture first, organize later",
-    why: "Reduce the cognitive effort required to save a thought.",
+    title: "Capture first, organize later",
+    text: "At first, you had to choose a priority before you could save anything. I removed that step to reduce the cognitive effort required to save a thought.",
     images: [
-      ["/images/lab/purrsist-capture-august.png", "The first capture screen: “Call the dentist” is typed, and an error asks for a tap on Must-Do, Should-Do or Quick Win before it can be added"],
-      ["/images/lab/purrsist-capture-now.png", "Capture today: “Call the dentist” in one text field, with an Add button"],
+      ["Before", "August 2026, rendered from the original code.", "/images/lab/purrsist-capture-august.png", "The first capture screen: “Call the dentist” is typed, and an error asks for a tap on Must-Do, Should-Do or Quick Win before it can be added"],
+      ["After", "One field. Type it and add it.", "/images/lab/purrsist-capture-now.png", "Capture today: “Call the dentist” in one text field, with an Add button"],
     ],
   },
   {
-    before: "Broader productivity and wellness platform",
-    after: "Focused daily planning MVP",
-    why: "Validate the core experience before expanding into fitness, mood, and analytics.",
+    title: "Focused daily planning MVP",
+    text: "The idea began as a broader productivity and wellness platform. I narrowed it to validate the core experience before expanding into fitness, mood, and analytics.",
   },
   {
-    before: "Traditional streaks",
-    after: "Accumulating rewards",
-    why: "Encourage people to return without making missed days feel like failure.",
+    title: "Accumulating rewards",
+    text: "The early concept used traditional streaks. I replaced them to encourage people to return without making missed days feel like failure.",
   },
 ];
 
-/** What changed during development. Each row reads across on wide screens and down on a phone. */
+/** What changed during development: the decision, then what it replaced and why. */
 export function Evolution() {
   return (
-    <figure className={lab.evolution}>
-      <ol>
-        {EVOLUTION.map(({ before, after, why, images }) => (
-          <li key={after}>
-            {[["Started as", before], ["Became", after], ["Why", why]].map(([label, text], i) => (
-              <div key={label}>
-                <p className="t-label">{label}</p>
-                <p className={i === 2 ? "t-small" : undefined}>{text}</p>
-                {images?.[i] && <Image src={images[i][0]} alt={images[i][1]} width={1760} height={1160} sizes="(max-width: 767px) 100vw, 380px" />}
-              </div>
-            ))}
-          </li>
-        ))}
-      </ol>
-      <figcaption>The first capture screen is rendered from the original August 2026 code.</figcaption>
-    </figure>
+    <ol className={lab.evolution}>
+      {EVOLUTION.map(({ title, text, images }) => (
+        <li key={title}>
+          <h4>{title}</h4>
+          <p>{text}</p>
+          {images && (
+            <div>
+              {images.map(([label, caption, src, alt]) => (
+                <figure key={label}>
+                  <p className="t-label">{label}</p>
+                  <Image src={src} alt={alt} width={1760} height={1160} sizes="(max-width: 767px) 100vw, 480px" />
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }
 
