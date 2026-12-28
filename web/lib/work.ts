@@ -42,7 +42,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ['EdTech', 'Design System', 'App', 'Kids', 'UXR', 'Positioning', 'Growth'],
     metric: '500,000+',
     metricLabel: 'downloads on Android alone',
-    summary: 'Designed and launched a zero-to-one social-emotional learning app for kids.',
+    summary: 'Designed a zero-to-one social-emotional learning app for kids.',
     thumbnail: '/images/work/sesame-thumb.png',
     readTime: '3 min read',
     protected: false,
@@ -59,7 +59,7 @@ export const caseStudies: CaseStudy[] = [
     heroPosition: '30% center',
     results: [
       { value: '0→1', label: 'from concept to App Store' },
-      { value: '6 months', label: 'from start to an on-schedule Q4 launch' },
+      { value: '6 months', label: 'from kickoff to final design' },
       { value: '500,000+', label: 'downloads on Android alone' },
     ],
     sections: [

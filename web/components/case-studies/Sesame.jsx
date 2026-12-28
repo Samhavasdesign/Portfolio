@@ -215,11 +215,11 @@ export default function Sesame() {
       <StorySection
         id="outcome"
         label="Outcome"
-        heading="The app launched on schedule for Q4. It’s still reaching children today."
+        heading="The app launched in 2022. It’s still reaching children today."
       >
         <Stack>
           <Body>
-            Learn with Sesame Street shipped across iOS, Android, and web, and has since reached over 500,000 downloads on Android alone. In testing, younger users understood the neighborhood significantly faster than a traditional menu, and found their way back to favorite content using spatial memory alone.
+            I led the design through 2021, and the app shipped the next year across iOS, Android, and web. It has since reached over 500,000 downloads on Android alone. In testing, younger users understood the neighborhood significantly faster than a traditional menu, and found their way back to favorite content using spatial memory alone.
           </Body>
           <Body>
             The foundation proved durable. The app has since added more content, new exclusive classes, and physical kit bundles, all built on the same core architecture.
@@ -257,7 +257,7 @@ export default function Sesame() {
         />
 
         <p className="t-small">
-          Note: the product has continued to evolve since the original 2021 launch — this case study reflects the work completed during my tenure.
+          Note: the product has continued to evolve since its 2022 launch — this case study reflects the work completed during my tenure.
         </p>
       </StorySection>
     </>
