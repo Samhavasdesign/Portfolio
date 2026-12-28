@@ -14,6 +14,10 @@ const GATHER = { length: 2000, stagger: 600 };
 // and how long each one lasts.
 const SHAKE = { first: 6000, minWait: 4000, maxWait: 10000, length: 900 };
 
+// On touch screens: how long a tap holds the dots apart, in milliseconds, how far it reaches, in sphere radii,
+// and how long and how far, in pixels, a finger can stay or drift and still count as a tap, not a swipe.
+const TAP = { hold: 320, reach: 1.15, maxPress: 400, maxDrift: 10 };
+
 type Particle = {
   x: number; y: number; // its place on the sphere, in sphere radii
   sx: number; sy: number; // where it scatters to, in sphere radii
@@ -51,6 +55,8 @@ export default function OrderInComplexity({ className, style }: OrderInComplexit
     let start = performance.now(), last = start;
     let nextShake = start + SHAKE.first;
     let mx = -1000, my = -1000;
+    let pressX = 0, pressY = 0, pressedAt = -1;
+    let tapX = 0, tapY = 0, tapEnd = 0;
     let raf = 0, visible = true, disposed = false;
     let seed = 615;
     const points: Particle[] = [];
@@ -126,7 +132,9 @@ export default function OrderInComplexity({ className, style }: OrderInComplexit
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      const reach = rad * .56;
+      const tapped = now < tapEnd;
+      const reach = rad * (tapped ? TAP.reach : .56);
+      const fromX = tapped ? tapX : mx, fromY = tapped ? tapY : my;
       const dot = Math.max(1, Math.min(1.45, rad / 280));
       const push = 1 - Math.pow(.93, dt), keep = Math.pow(.83, dt);
       let style = "";
@@ -147,7 +155,7 @@ export default function OrderInComplexity({ className, style }: OrderInComplexit
           x += Math.sin(slow) * float + Math.sin(fast) * jolt;
           y += Math.cos(slow * 1.27) * float + Math.cos(fast * 1.27) * jolt;
 
-          const dx = x + p.ox - mx, dy = y + p.oy - my;
+          const dx = x + p.ox - fromX, dy = y + p.oy - fromY;
           const dist = Math.hypot(dx, dy);
           let tx = 0, ty = 0;
           if (dist < reach && dist > .1) {
@@ -236,6 +244,25 @@ export default function OrderInComplexity({ className, style }: OrderInComplexit
       mx = -1000; my = -1000;
       wake();
     }
+    // Taps never block the page: a swipe still scrolls, and the browser then cancels the press.
+    function onPointerDown(e: PointerEvent) {
+      pressedAt = e.pointerType === "touch" && e.isPrimary ? e.timeStamp : -1;
+      pressX = e.clientX; pressY = e.clientY;
+    }
+    function onPointerCancel() {
+      pressedAt = -1;
+    }
+    function onPointerUp(e: PointerEvent) {
+      const quick = pressedAt >= 0 && e.timeStamp - pressedAt < TAP.maxPress;
+      pressedAt = -1;
+      if (!quick || reduced.matches || Math.hypot(e.clientX - pressX, e.clientY - pressY) > TAP.maxDrift) return;
+      const rect = canvas!.getBoundingClientRect();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      if (Math.hypot(x - cx, y - cy) > rad * 1.1) return;
+      tapX = x; tapY = y;
+      tapEnd = performance.now() + TAP.hold;
+      wake();
+    }
     function onMotionPreferenceChange() {
       wake();
     }
@@ -255,6 +282,9 @@ export default function OrderInComplexity({ className, style }: OrderInComplexit
     intersectionObserver.observe(scene);
     area.addEventListener("pointermove", onPointerMove);
     area.addEventListener("pointerleave", onPointerLeave);
+    area.addEventListener("pointerdown", onPointerDown);
+    area.addEventListener("pointerup", onPointerUp);
+    area.addEventListener("pointercancel", onPointerCancel);
     reduced.addEventListener("change", onMotionPreferenceChange);
     document.addEventListener("visibilitychange", onVisibilityChange);
     resize();
@@ -266,6 +296,9 @@ export default function OrderInComplexity({ className, style }: OrderInComplexit
       intersectionObserver.disconnect();
       area.removeEventListener("pointermove", onPointerMove);
       area.removeEventListener("pointerleave", onPointerLeave);
+      area.removeEventListener("pointerdown", onPointerDown);
+      area.removeEventListener("pointerup", onPointerUp);
+      area.removeEventListener("pointercancel", onPointerCancel);
       reduced.removeEventListener("change", onMotionPreferenceChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
