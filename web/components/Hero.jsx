@@ -1,6 +1,5 @@
+import OrderInComplexity from "@/components/OrderInComplexity";
 import Arrow from "@/components/ui/Arrow";
-import QuoteDemo from "@/components/QuoteDemo";
-import { showPlaceholders } from "@/lib/placeholders";
 
 const STATS = [
   { value: "7+", label: "years in product design" },
@@ -16,6 +15,7 @@ export default function Hero() {
         <span />
         <span />
       </div>
+      <OrderInComplexity className="home-hero-sphere" />
       <div className="home-hero-inner">
         <div className="home-hero-copy">
           <p className="t-label home-hero-label">Product designer / design engineer</p>
@@ -33,16 +33,15 @@ export default function Hero() {
               </li>
             ))}
           </ul>
+          {/* Small screens only: on wider ones the case studies already show below the hero. */}
+          <a href="#work" className="btn home-hero-cta">
+            View my work
+            <Arrow className="arrow--down" />
+          </a>
         </div>
-        <div className="home-hero-demo">
-          <QuoteDemo />
-          {/* Placeholder: becomes a link when the quote redesign case study exists. */}
-          {showPlaceholders && (
-            <span className="text-link home-hero-link">
-              View case study
-              <Arrow />
-            </span>
-          )}
+        {/* Empty space beside or below the text. The sphere reads its size and place from the frame. */}
+        <div className="home-hero-visual" aria-hidden="true">
+          <span className="sphere-frame" />
         </div>
       </div>
     </section>

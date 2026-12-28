@@ -181,25 +181,21 @@ h3 {
 /* ── Home hero ───────────────────────────────────────────────────── */
 .home-hero {
   position: relative;
-  padding: clamp(80px, 10vw, 96px) var(--grid-margin);
-}
-
-/* Side by side: the space flexes with the window so the logos and the AI lab heading show
-   without scrolling, 13-inch laptops included. The vw part allows for the screenshot growing. */
-@media (min-width: 1000px) {
-  .home-hero { padding-block: clamp(48px, 50vh - 16.5vw - 101px, 128px); }
+  display: grid; /* keeps the text above the dots */
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  overflow: clip;
+  padding: clamp(40px, 9vh, 80px) var(--grid-margin) 0;
 }
 
 .home-hero-inner {
-  position: relative;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 48px 88px;
+  flex-direction: column;
+  gap: 40px;
 }
 
 .home-hero-copy {
-  flex: 1 1 340px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -219,8 +215,43 @@ h3 {
   list-style: none;
 }
 
-.home-hero-demo { flex: 1.1 1 340px; min-width: 0; }
-.text-link.home-hero-link { display: block; margin-top: 24px; }
+.home-hero-cta { align-self: flex-start; margin-top: 12px; }
+
+/* On small screens the sphere sits under the text, against the right margin */
+.home-hero-visual { position: relative; height: 57vw; }
+
+/* Never seen: it only tells the sphere how big to be and where to sit. Perspective draws
+   the sphere 1.5% wider than this, so it stops 4px short of the page margin. */
+.sphere-frame {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  height: calc(100% - 44px);
+  aspect-ratio: 1;
+  visibility: hidden;
+}
+
+/* Two columns. The whole sphere shows, with a little room above and below it. */
+@media (min-width: 832px) {
+  .home-hero { padding-block: clamp(80px, 10vw, 96px); }
+  .home-hero-inner { flex-direction: row; align-items: center; gap: 88px; }
+  .home-hero-copy { flex: 1 1 340px; }
+  .btn.home-hero-cta { display: none; }
+  .home-hero-visual { position: static; flex: 1.1 1 340px; height: auto; aspect-ratio: 16 / 10; }
+  .sphere-frame {
+    /* Lined up with the page margin up to 1440px. Wider than that it moves in, so it stays near the text. */
+    right: calc(var(--grid-margin) + 4px + max(0px, (100vw - 1440px) * 0.35));
+    bottom: 0;
+    height: min(84%, 42vw);
+    margin-block: auto;
+  }
+}
+
+/* The space flexes with the window, so the logos and the Case studies heading show
+   without scrolling, 13-inch laptops included. */
+@media (min-width: 1000px) {
+  .home-hero { padding-block: clamp(48px, 50vh - 16.5vw - 101px, 128px); }
+}
 
 .home-hero-glow {
   position: absolute;
@@ -270,16 +301,17 @@ h3 {
 }
 
 .home-hero-copy > *,
-.home-hero-demo { animation: hero-enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.home-hero-sphere { animation: hero-enter 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .home-hero-copy > :nth-child(2) { animation-delay: 0.07s; }
 .home-hero-copy > :nth-child(3) { animation-delay: 0.14s; }
 .home-hero-copy > :nth-child(4) { animation-delay: 0.24s; }
-.home-hero-demo { animation-delay: 0.36s; }
+.home-hero-copy > :nth-child(5) { animation-delay: 0.3s; }
+.home-hero-sphere { animation-delay: 0.36s; }
 
 @media (prefers-reduced-motion: reduce) {
   .home-hero-glow span,
   .home-hero-copy > *,
-  .home-hero-demo { animation: none; }
+  .home-hero-sphere { animation: none; }
 }
 
 /* ── Client logo marquee (under hero) ────────────────────────────── */
@@ -483,6 +515,7 @@ a:hover .text-link { color: var(--c-lime-hover); }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.arrow--down { transform: rotate(90deg); }
 
 /* A fact, never a link: plain text with a gradient diamond, so it can’t be mistaken for a button */
 .stat-label {

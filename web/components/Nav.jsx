@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
-import Arrow from "@/components/ui/Arrow";
 import ContactModal from "@/components/ContactModal";
 
 const NAV_LINKS = ["Case studies", "AI lab", "About", "Resume"];
@@ -84,7 +83,7 @@ export default function Nav() {
           ))}
         </div>
 
-        <ContactModal triggerClassName="btn nav-cta" triggerLabel={<>Let&apos;s talk<Arrow /></>} />
+        <ContactModal triggerClassName="btn nav-cta" triggerLabel={<>Let&apos;s talk</>} />
 
         <button
           ref={toggleRef}
@@ -120,7 +119,7 @@ export default function Nav() {
         <div className="nav-mobile-cta-wrap">
           <ContactModal
             triggerClassName="btn nav-cta"
-            triggerLabel={<>Let&apos;s talk<Arrow /></>}
+            triggerLabel={<>Let&apos;s talk</>}
             onOpen={() => setMobileOpen(false)}
             onClose={() => toggleRef.current?.focus()}
           />
